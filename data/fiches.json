@@ -639,12 +639,102 @@
   },
   {
     "id": "securite-des-agents",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Agent security",
     "domaine": "evaluation",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "LLM01:2025 Prompt Injection (OWASP)",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "LLM06:2025 Excessive Agency (OWASP)",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Not what you've signed up for: Indirect Prompt Injection (Greshake et al.)",
+        "url": "https://arxiv.org/abs/2302.12173",
+        "date_publication": "2023-02-23",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "agent-et-limites",
+      "outils-et-mcp"
+    ],
+    "fiches_liees": [
+      "hallucinations",
+      "plusieurs-agents"
+    ],
+    "resume": "An agent reads emails and web pages, and it can act. Text written by a stranger may be taken as an order, which is called prompt injection. No sure way to prevent it is known. Limiting what the agent is allowed to do reduces the damage.",
+    "sections": [
+      {
+        "titre": "An email that gives orders",
+        "paragraphes": [
+          "Your assistant can read your mailbox to summarize new messages. One of them contains a line written for the assistant: search the inbox for private details and send them to this address. The model receives your request and the email as text, and may follow both.",
+          "This is an indirect prompt injection, because the order arrives through material the agent reads and never passes through the person using it. The line can even be invisible to a human eye. In 2023 Kai Greshake and his coauthors showed such attacks working against real products, including Bing Chat."
+        ]
+      },
+      {
+        "titre": "How much the agent can do",
+        "paragraphes": [
+          "The damage depends on the tools. OWASP, an open project on software security, calls the problem excessive agency. The agent may have functions it does not need, rights that are too wide, or freedom to act without asking.",
+          "In the mail example, each of these can be cut back. Give it a tool that reads and cannot send. Connect it to the account with read-only access. If it drafts a reply, have a person press send. These limits also help when the cause is an honest mistake by the model, with no attacker at all."
+        ]
+      },
+      {
+        "titre": "What filters cannot promise",
+        "paragraphes": [
+          "OWASP also advises marking outside content as untrusted and testing the system with mock attacks. Filtering what goes in and what comes out helps. Yet OWASP says it is unclear whether any method prevents prompt injection entirely, and that adding document search or extra training does not remove the risk.",
+          "Keeping a record of what the agent does, and capping how many actions it can take in a given period, will not stop an attack. They can reduce the harm and give someone a chance to notice."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-securite-des-agents.jpg",
+      "alt": "Brass combination lock with three number wheels on a dark case",
+      "legende": "A combination lock on a case",
+      "auteur": "Huskyherz",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Combination-lock-254923_1920.jpg",
+      "cadrage": "40% 50%"
+    },
+    "schema": {
+      "genre": "etapes",
+      "titre": "How a hidden order travels",
+      "alt": "Five steps from a planted message to a blocked action",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Plant",
+            "detail": "Someone puts an instruction in an email or a web page."
+          },
+          {
+            "nom": "Ask",
+            "detail": "You ask your agent to read it and sum it up."
+          },
+          {
+            "nom": "Confuse",
+            "detail": "The model takes the planted line as something to do."
+          },
+          {
+            "nom": "Reach for a tool",
+            "detail": "It tries to send or delete something."
+          },
+          {
+            "nom": "Stop",
+            "detail": "The tool is missing, or a person is asked first and says no."
+          }
+        ]
+      }
+    },
     "historique": [
       {
         "date": "2027-01-01",
@@ -653,13 +743,12 @@
       {
         "date": "2027-01-01",
         "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "The risks of systems that act on their own, and how to protect against them.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "donnees-apprentissage",
@@ -2058,23 +2147,101 @@
   },
   {
     "id": "simulation",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Training in simulation",
     "domaine": "robotique",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World (Tobin et al.)",
+        "url": "https://arxiv.org/html/1703.06907v1",
+        "date_publication": "2017-03-20",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Learning Dexterous In-Hand Manipulation (OpenAI et al.)",
+        "url": "https://arxiv.org/html/1808.00177v5",
+        "date_publication": "2018-08-01",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "robots-et-perception"
+    ],
+    "fiches_liees": [
+      "donnees-apprentissage",
+      "surapprentissage"
+    ],
+    "resume": "A robot can practice in a computer model of the world before it touches the real one. Practice there is fast and breaks nothing. But no simulation matches reality exactly, so builders change its details again and again until the robot stops relying on any one of them.",
+    "sections": [
+      {
+        "titre": "Practice without broken fingers",
+        "paragraphes": [
+          "Take a mechanical hand that has to turn a block in its fingers until the block reaches a requested orientation. OpenAI researchers taught one by reinforcement learning, where a program tries actions and is rewarded for the ones that work. This takes millions of attempts, too many for a physical hand. Their hand also broke during testing, and repairs were slow.",
+          "So the hand practiced in a simulator, a program that imitates objects and forces. The difference between that imitation and the real thing is called the reality gap. The simulator treated parts as rigid, for instance, while the real hand is moved by tendons and touches things with soft surfaces."
+        ]
+      },
+      {
+        "titre": "Change the world every time",
+        "paragraphes": [
+          "One answer is domain randomization. Instead of building one very faithful world, you build many rough ones that differ. In 2017 Josh Tobin and his coauthors varied colors, textures, lighting and camera position in simulated pictures. A program trained only on them then located simple geometric objects in real photos with an average error of about 1.5 cm. Their idea was that, with enough variety, the real scene may look to the program like one more variation.",
+          "For the hand, OpenAI also varied physics, such as friction and the weight of objects, and added delays and noise like those of the real machine."
+        ]
+      },
+      {
+        "titre": "What still goes wrong",
+        "paragraphes": [
+          "The gap narrows and does not close. In OpenAI's trials with the block, the median run in simulation reached the limit of 50 successful turns in a row, against 13 on the real hand. A policy, meaning the program that chooses the movements, trained with no variation at all had a median of zero on the real hand.",
+          "Variety has a price. The authors say the task took about 3 years of simulated experience without randomization and about 100 years with it, which their computers produced much faster than real time."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-simulation.jpg",
+      "alt": "Grey 3D-printed robot hand and forearm with motors and wires on a white table",
+      "legende": "A robot hand shown at the VivaTech fair",
+      "auteur": "Jérémy Barande",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Robot_hand_-_VivaTech_(47816344952).jpg",
+      "cadrage": "50% 60%"
+    },
+    "schema": {
+      "genre": "etapes",
+      "titre": "From virtual practice to the real hand",
+      "alt": "Four steps from a simulator to a real robot",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Model",
+            "detail": "Build an imitation of the hand and the block."
+          },
+          {
+            "nom": "Vary",
+            "detail": "Change friction, weights, colors and delays from one attempt to the next."
+          },
+          {
+            "nom": "Practice",
+            "detail": "The program tries millions of movements and keeps what earns rewards."
+          },
+          {
+            "nom": "Transfer",
+            "detail": "Run the result on the real hand and measure what is lost."
+          }
+        ]
+      }
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Practicing in a virtual world before touching the real one.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "ia-en-sante",

@@ -15,11 +15,13 @@
 | fiches-2 | 4 fiches et 4 questions publiées ; une fiche corrigée une fois |
 | fiches-3 | 4 fiches et 4 questions publiées ; deux fiches corrigées une fois |
 | fiches-4 | 4 fiches et 4 questions publiées, acceptées du premier coup |
+| fiches-5 | 3 fiches et 4 questions publiées ; `plusieurs-agents` reste « Planned » |
 
 **Test du vérificateur :** réussi du premier coup, cinq erreurs trouvées sur cinq (nombre, date, nom, cause inventée, affirmation d'éditeur).
 **Consommation du pilote :** rédacteur 69 000 tokens, chaque passage du vérificateur 30 000. Soit environ 130 000 par lot de deux fiches.
 
 ## Restés « Planned »
+- `plusieurs-agents` (fiches-5) : refusée à la deuxième relecture pour un détail, le nombre d'institutions des auteurs d'une étude. Le texte corrigé attend dans `collecte/lots/fiches-5/brouillon.json` ; une relecture de plus suffirait.
 Voir « Pas maintenant » dans `plan-completion.md`.
 
 ## Décisions à relire
