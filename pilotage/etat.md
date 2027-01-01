@@ -12,6 +12,7 @@
 - **Relecture demandée** pour la première semaine réelle (lot 3). Retirer cette ligne ensuite.
 - **Collecte mondiale, branche `collecte-mondiale` (2027-01-01), pas encore en ligne.** Elle attend le « publie » de l'utilisateur. Ensuite : fusionner dans `main`, envoyer, vérifier le site public.
 - La semaine 2026-S53 passe de 5 à 64 nouveautés : 325 sujets triés, dont les 20 en attente. C'est la première collecte élargie et elle couvre dix jours : une semaine ordinaire sera plus courte.
+- Sujets écartés de cette semaine, avec leur adresse et la raison : `pilotage/sujets-ecartes-2026-S53.md`.
 - Non publié après deux corrections : Xing4.1-Flash (China Telecom). Le tableau de ses tests est à relire avant de réessayer.
 - **Site complété et bilingue, en ligne depuis le 2027-01-01**, avec l'accord de l'utilisateur. Décisions à relire : `pilotage/completion.md`.
 - Le portfolio de l'utilisateur présente le site : fiche `project.json`, à la racine.
