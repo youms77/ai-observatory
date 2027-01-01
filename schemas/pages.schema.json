@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pages.schema.json",
-  "title": "Les sept pages",
+  "title": "Les pages du site",
   "type": "array",
   "items": {
     "allOf": [

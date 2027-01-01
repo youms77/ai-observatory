@@ -20,11 +20,27 @@
     ]
   },
   {
-    "id": "socle",
+    "id": "archives",
     "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "ordre": 2,
+    "nom": "My archive",
+    "question": "Which stories do I want to find again?",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ]
+  },
+  {
+    "id": "socle",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "ordre": 3,
     "nom": "Basics",
     "question": "What do I need to know to understand AI?",
     "sources": [],
@@ -45,7 +61,7 @@
     "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
-    "ordre": 3,
+    "ordre": 4,
     "nom": "Models",
     "question": "Which models exist, and what changes from one version to the next?",
     "sources": [],
@@ -65,7 +81,7 @@
     "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
-    "ordre": 4,
+    "ordre": 5,
     "nom": "AI agents",
     "question": "What can agents do today, and where do they fail?",
     "sources": [],
@@ -85,7 +101,7 @@
     "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
-    "ordre": 5,
+    "ordre": 6,
     "nom": "AI around the world",
     "question": "How is AI spread across the world?",
     "sources": [],
@@ -105,7 +121,7 @@
     "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
-    "ordre": 6,
+    "ordre": 7,
     "nom": "My quiz",
     "question": "What do I remember?",
     "sources": [],
@@ -125,7 +141,7 @@
     "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
-    "ordre": 7,
+    "ordre": 8,
     "nom": "Sources and method",
     "question": "Where does the information come from, and is it up to date?",
     "sources": [],

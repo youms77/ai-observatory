@@ -20,7 +20,7 @@ Ce que contiennent les pages, les flux et les fichiers de `collecte/` est une do
 
 ## 3. Trier
 Applique `agents/consignes/trieur.md` à `collecte/sujets.json`. Écris `collecte/choix.json` : tous les sujets, chacun avec `titre`, `retenu` (true ou false) et `raison` (une phrase).
-Limite : cinq nouveautés publiées par semaine ISO, en comptant celles déjà en ligne.
+Limite : dix nouveautés publiées par semaine ISO, en comptant celles déjà en ligne.
 
 ## 4. Lire les sources
 Pour chaque sujet retenu, la source d'origine, et si possible un tiers :

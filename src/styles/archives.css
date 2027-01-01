@@ -1,0 +1,31 @@
+/* Archives */
+.garder[aria-pressed=true]{background:var(--r1)}
+.garder[aria-pressed=true]:hover{background:var(--accent)}
+.sujet .garder{margin-top:20px}
+.corps .garder{margin-top:30px}
+#avis{display:flex;align-items:center;gap:16px;width:max-content}
+#avis button{min-height:40px;padding:0 6px;border:0;background:none;color:var(--hi);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#page-archives{max-width:900px}
+#page-archives .chapeau+.petit{margin-top:10px}
+#page-archives section{margin-top:52px}
+#page-archives h2{font-size:28px}
+#page-archives h2+.petit{margin-top:8px}
+#page-archives ul{list-style:none;margin-top:10px}
+#page-archives li{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+#page-archives li:first-child{border-top:0}
+#page-archives .vignette{display:block;height:146px;border-radius:10px;overflow:hidden}
+#page-archives .vignette img{width:100%;height:100%;object-fit:cover}
+#page-archives h3{font-size:22px}
+#page-archives h3 a{color:inherit;text-decoration:none}
+#page-archives h3 a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#page-archives .date{margin-top:6px}
+#page-archives .extrait{margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#page-archives .actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
+#page-archives .garder{min-height:44px;padding:0 16px}
+.retirer{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font-weight:600}
+.retirer:hover{text-decoration:underline;text-underline-offset:4px}
+#page-archives .vide{margin-top:40px;font-size:19px}
+@media (max-width:760px){
+ #page-archives li{grid-template-columns:1fr;gap:14px}
+ #page-archives .vignette{height:auto;aspect-ratio:16/9}
+}

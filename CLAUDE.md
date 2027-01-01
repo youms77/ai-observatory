@@ -4,7 +4,7 @@ Site statique public de veille sur l'IA, mis à jour chaque semaine dans Claude 
 État d'avancement et décisions : `pilotage/etat.md`. Le code, les schémas et le pilotage sont en français ; **ce que lit le visiteur est en anglais**.
 
 ## Construire
-- `python build.py` valide `data/` avec `schemas/`, puis écrit `dist/index.html`. `--verifier` valide sans écrire.
+- `python build.py` valide `data/` avec `schemas/`, puis écrit `dist/` : `index.html` et ses photos. `--verifier` valide sans écrire.
 - Python 3.12 ou plus récent, avec `jsonschema`. Ni React, ni serveur, ni base de données.
 - Polices : Google Fonts. Bibliothèques : cdnjs ou jsDelivr (`/npm/`). Aucun autre appel extérieur.
 
@@ -24,7 +24,7 @@ Site statique public de veille sur l'IA, mis à jour chaque semaine dans Claude 
 - Tout le contenu vit dans `data/`. Aucun texte de contenu dans `src/`, seulement des libellés d'interface.
 - `statut` vaut `publie` ou `prevu`. Un élément prévu porte `prevu` (contenu, source envisagée, fréquence) ; on retire ce champ en publiant.
 - Après chaque modification : mettre à jour `maj_le` et ajouter une ligne à `historique`.
-- Une nouveauté appartient à la semaine de sa `date_collecte`. Cinq nouveautés publiées par semaine au plus.
+- Une nouveauté appartient à la semaine de sa `date_collecte`. Dix nouveautés publiées par semaine au plus. « This week » ne montre que la dernière semaine publiée.
 - Chaque nouveauté publiée porte deux **photos** libres de droits dans `data/images/` : `grande` (carrousel) et `seconde` (sous le titre, autre scène, même sujet). On doit deviner l'actualité sans lire. Jamais un schéma à la place d'une photo.
 - `schema` (facultatif : `carte_europe`, `piles` ou `aiguillage`) ne s'affiche que dans l'article ouvert.
 - `resume` : un seul paragraphe, affiché dans la page. `article` : deux paragraphes, affichés au clic sur le titre. Ce qui change, l'importance et les incertitudes se disent dans les phrases, **jamais avec des intertitres** (« What changed », « Why it matters »…).
@@ -53,6 +53,7 @@ Base : `src/styles/00-base.css`. L'esprit est celui d'un site d'information, jam
 - **Basics** : une barre avec les douze domaines ; chaque domaine montre une photo, une présentation (`presentation`), puis ses notions (`data/notions.json`). Chaque notion a un dessin visible sans cliquer, deux ou trois phrases et une source. Dessins : `outils/dessins.py` (un dessin = une fonction), relancé avant `build.py`. Adresses : `#field-<domaine>` et l'identifiant d'une notion. Structure demandée par l'utilisateur le 2027-01-01 ; une mosaïque de photos a été refusée (trop de place).
 - **Détail** : un titre cliquable ouvre l'article par-dessus la page. Pas d'intertitre passe-partout, pas de badge, pas d'étiquette en capitales, pas de mur de cartes identiques.
 - **Prévu** : `suite(elements)`, trait pointillé et mot « Planned ».
+- **My archive** (choix de l'utilisateur, 2027-01-01) : chaque semaine, le visiteur garde les sujets qui l'intéressent, et seuls ceux-là restent. S'il ne choisit rien, toute la semaine est archivée. Il peut supprimer un sujet à tout moment. Ses choix vivent dans son navigateur (`src/composants/15-archives.js`) ; ne jamais retirer une ancienne nouveauté de `data/` ni changer son identifiant.
 - Contrôle à 1280 et 360 px, clavier, `prefers-reduced-motion`. Une information ne passe jamais par la couleur seule.
 
 ## Écrire une page

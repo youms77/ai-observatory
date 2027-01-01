@@ -7,7 +7,7 @@ A website that follows artificial intelligence week by week: the news, the basic
 **[Open the site](https://youms77.github.io/ai-observatory/)**
 
 ## How it works
-Python code reads public feeds and removes duplicates. Claude picks up to five stories and writes them, then a second agent checks each figure, name and date against the source. Anything it rejects stays unpublished. GitHub rebuilds the site after each update.
+Python code reads public feeds and removes duplicates. Claude picks up to ten stories and writes them, then a second agent checks each figure, name and date against the source. Anything it rejects stays unpublished. GitHub rebuilds the site after each update. Readers keep the stories they want in their own archive, saved in their browser.
 
 ## Run it
 ```

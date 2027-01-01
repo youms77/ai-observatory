@@ -5,14 +5,17 @@ const ech = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const jour = (iso, an = true) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", ...(an && { year: "numeric" }) });
 const par = (f, id) => D[f].find(x => x.id === id);
 const POIDS = { forte: 0, moyenne: 1, faible: 2 };
-const news = D.nouvelles.filter(n => n.statut === "publie").sort((a, b) => POIDS[a.importance] - POIDS[b.importance] || a.date_evenement.localeCompare(b.date_evenement));
-const lundi = (() => { const d = new Date(news.map(n => n.date_collecte).sort().at(-1) + "T12:00:00"); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
+const toutes = D.nouvelles.filter(n => n.statut === "publie").sort((a, b) => POIDS[a.importance] - POIDS[b.importance] || a.date_evenement.localeCompare(b.date_evenement));
+const lundiDe = iso => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const lundi = lundiDe(toutes.map(n => n.date_collecte).sort().at(-1));
+const news = toutes.filter(n => lundiDe(n.date_collecte) === lundi); // la semaine en cours ; les autres sont dans les archives
 const maj = Object.entries(D).filter(([k]) => !["valeurs", "fichiers", "dessins"].includes(k)).flatMap(([, v]) => v).map(x => x.maj_le).sort().at(-1);
 const sobre = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const trait = (d, t = 22, e = 1.9) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${e}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONES = {
   semaine: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8.5h5v4H7zM15 8.5h2.5M15 12.5h2.5M7 16.3h10.5"/>',
+  archives: '<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/>',
   socle: '<path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/>',
   modeles: '<path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3 12 12l8.5-4.7M12 12v9.5"/>',
   agents: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/>',
@@ -24,7 +27,7 @@ const ICONES = {
   cryptographie: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.8 12.2 20 3M15.5 7.5l3 3M18 5l2.5 2.5"/>',
   calcul: '<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M10 10h4v4h-4zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>',
   tout: '<path d="M4 5h16v11H10l-4.5 4v-4H4zM8 9h8M8 12h5"/>' };
-const photo = (g, alt = g.alt) => `<img src="${D.fichiers[g.fichier]}" alt="${ech(alt)}" style="object-position:${g.cadrage ?? "50% 50%"}">`;
+const photo = (g, alt = g.alt) => `<img src="${D.fichiers[g.fichier]}" alt="${ech(alt)}" loading="lazy" decoding="async" style="object-position:${g.cadrage ?? "50% 50%"}">`;
 /* Chaque page s'inscrit dans PAGES : { html() → texte, pret(zone) facultatif }. Chaque détail dans DETAILS : fichier → x => html. */
 const PAGES = {}, DETAILS = {}, MAISON = { nouvelles: "semaine", fiches: "socle", modeles: "modeles" };
 const publies = f => D[f].filter(x => x.statut === "publie"), prevus = f => D[f].filter(x => x.statut === "prevu");

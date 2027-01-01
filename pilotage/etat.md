@@ -11,7 +11,7 @@
 - **Pour mettre à jour :** l'utilisateur dit « mets à jour » ; suivre `.claude/skills/mets-a-jour/SKILL.md`.
 - **Relecture demandée** pour la première semaine réelle (lot 3). Retirer cette ligne ensuite.
 - Collecte du 2027-01-01 : 20 sujets en attente de tri dans `collecte/sujets.json`, sur l'ordinateur seulement.
-- À décider : la page « This week » affiche toutes les nouveautés publiées, pas seulement celles de la semaine.
+- À demander : le métier visé, pour écrire `collecte/profil.md` (sur l'ordinateur seulement) et orienter le tri.
 - Traduction française après les retours sur l'anglais.
 
 ## Lots de la V2
@@ -30,6 +30,9 @@
 | Anthropic, Artificial Analysis et Epoch AI (Substack) lus à la main | Leurs conditions d'utilisation interdisent les robots |
 | Articles complets, maquettes et `dist/` hors du dépôt | Droits d'auteur ; `dist/` se refabrique |
 | Commits avec l'adresse masquée de GitHub | Dépôt public |
+| Page « My archive » : sujets gardés par semaine, suppression possible, toute la semaine par défaut | Demande de l'utilisateur ; remplace « Past weeks » |
+| Dix sujets par semaine au plus | Demande de l'utilisateur, qui en garde quelques-uns |
+| Photos en fichiers à part dans `dist/images/` | La page de 6 Mo aurait grossi chaque semaine |
 | La vérification porte sur l'empreinte du texte exact | Un texte retouché après coup ne peut pas passer |
 
 ## Lots de la V1
@@ -73,6 +76,7 @@ En plus : l'API Eurostat (données), et deux pages sans contenu, WEF (refus 403)
 + 1 page depuis : test AA-Omniscience (définition du taux d'hallucination). Lot 3 : 2 (OpenAI, Artificial Analysis). Lot 4 : 3 (Anthropic, MCP, Spotify). Lot 5 : 1 (Epoch AI). **Total : 15 sur 15.** Les photos (Wikimedia Commons) et les données Eurostat `isoc_e_aits` sont des fichiers, non comptés.
 
 ## Points fragiles
+- Les archives dépendent du navigateur : elles ne passent pas d'un appareil à l'autre, et vider les données du site efface les choix.
 - Le taux d'hallucination d'Artificial Analysis ne porte que sur les questions ratées : incorrect / (incorrect + partiel + sans réponse). Ne pas écrire « 18 % des réponses ».
 - Photos en CC BY-SA : garder le crédit et le lien. L'image recadrée reste sous la même licence.
 - Les dates des trois nouveautés vont du 15 au 21 décembre, mais la semaine affichée est celle de la collecte (28 décembre).

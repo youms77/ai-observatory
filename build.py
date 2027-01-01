@@ -1,4 +1,4 @@
-"""Valide data/ avec schemas/, puis assemble dist/index.html (une seule page autonome).
+"""Valide data/ avec schemas/, puis assemble dist/ : index.html et ses photos.
 
 Exemples :
     python build.py                  valide puis assemble
@@ -6,11 +6,11 @@ Exemples :
     python build.py --data dossier   valide un autre dossier de données
 """
 import argparse
-import base64
 import csv
 import datetime as dt
 import json
 import re
+import shutil
 import sys
 from collections import Counter
 from pathlib import Path
@@ -20,7 +20,7 @@ from referencing import Registry, Resource
 
 RACINE = Path(__file__).resolve().parent
 TYPES = ["pages", "domaines", "fiches", "notions", "modeles", "nouvelles", "indicateurs", "test", "sources", "blocs"]
-MAX_NOUVELLES = 5  # par semaine
+MAX_NOUVELLES = 10  # par semaine
 LANGUE = "en"  # le site s'écrit en anglais ; la version française sera traduite à la fin
 # (fichier, champ, fichier visé) : tout identifiant cité doit exister
 LIENS = [
@@ -160,8 +160,7 @@ def charger(dossier=RACINE / "data"):
             donnees["valeurs"][f"valeurs/{p.name}"] = list(csv.DictReader(f))
     for p in sorted((dossier / "valeurs").glob("*.json")):  # fond de carte
         donnees["valeurs"][f"valeurs/{p.name}"] = json.loads(p.read_text(encoding="utf-8"))
-    donnees["fichiers"] = {  # photos intégrées : la page reste un seul fichier
-        p: "data:image/jpeg;base64," + base64.b64encode((dossier / p).read_bytes()).decode() for p in sorted(photos(donnees))}
+    donnees["fichiers"] = {p: p for p in sorted(photos(donnees))}  # adresses relatives : assembler() copie les photos
     return donnees
 
 
@@ -170,7 +169,7 @@ def en_script(donnees):
     return json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
-def assembler(donnees):
+def assembler(donnees, dossier=RACINE / "data"):
     src = RACINE / "src"
     lire = lambda d, ext: "\n".join(p.read_text(encoding="utf-8") for p in sorted((src / d).glob(f"*.{ext}")))
     page = (src / "base.html").read_text(encoding="utf-8")
@@ -179,7 +178,12 @@ def assembler(donnees):
         page = page.replace("{{" + cle + "}}", texte)
     sortie = RACINE / "dist" / "index.html"
     sortie.parent.mkdir(exist_ok=True)
-    sortie.write_text(page, encoding="utf-8")
+    images = sortie.parent / "images"
+    shutil.rmtree(images, ignore_errors=True)  # dist/ se refabrique toujours en entier
+    images.mkdir()
+    for p in donnees["fichiers"]:
+        shutil.copy2(dossier / p, sortie.parent / p)
+    sortie.write_text(page, encoding="utf-8", newline="\n")
     return sortie
 
 
@@ -195,5 +199,5 @@ if __name__ == "__main__":
         c = Counter(x["statut"] for x in donnees[n])
         print(f"{n:<12} {c['publie']:>3} publié(s) {c['prevu']:>3} prévu(s)")
     if not o.verifier:
-        s = assembler(donnees)
+        s = assembler(donnees, o.data)
         print(f"Page écrite : {s} ({s.stat().st_size // 1024} Ko)")

@@ -31,5 +31,5 @@ DETAILS.modeles = m => { const g = m.image;
   <dl class="minfos"><dt>Price per million tokens</dt><dd>${dollars(m.prix.entree)} read, ${dollars(m.prix.sortie)} written</dd>
     <dt>Where</dt><dd>${m.acces.map(ech).join("<br>")}</dd>
     <dt>Takes in</dt><dd>${ech(m.modalites.entree.join(", ").toLowerCase())}</dd><dt>Gives back</dt><dd>${ech(m.modalites.sortie.join(", ").toLowerCase())}</dd></dl>
-  ${ligneSources(m, news.filter(n => n.modeles_lies.includes(m.id)))}</div>`; };
+  ${ligneSources(m, toutes.filter(n => n.modeles_lies.includes(m.id)))}</div>`; };
 }

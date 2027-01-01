@@ -1,31 +1,5 @@
 [
   {
-    "id": "archive-semaines",
-    "statut": "prevu",
-    "cree_le": "2027-01-01",
-    "maj_le": "2027-01-01",
-    "page": "semaine",
-    "titre": "Past weeks",
-    "ordre": 2,
-    "genre": "module",
-    "sources": [],
-    "historique": [
-      {
-        "date": "2027-01-01",
-        "changement": "Created"
-      },
-      {
-        "date": "2027-01-01",
-        "changement": "Rewritten in English"
-      }
-    ],
-    "prevu": {
-      "contenu": "News from earlier weeks, by date.",
-      "source_envisagee": "This week's pages, kept over time",
-      "frequence": "Every week"
-    }
-  },
-  {
     "id": "bilan-mensuel",
     "statut": "prevu",
     "cree_le": "2027-01-01",

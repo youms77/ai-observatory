@@ -10,7 +10,7 @@ PAGES.semaine = { html: () => `<h1>What’s new in AI for the week of ${jour(lun
   <section class="plan" id="plan" hidden><h2>This week’s news across the fields of AI</h2><div id="reseau"></div></section></div>
 ${news.map(n => `<article class="sujet"><h2><a href="#${n.id}">${ech(n.titre)}</a></h2><p class="date">${jour(n.date_evenement)}</p>
   <a class="photo" href="#${n.id}" tabindex="-1" aria-hidden="true">${photo(n.images.seconde)}</a>
-  <p class="resume">${ech(n.resume)} <a href="#${n.id}" aria-label="Read more: ${ech(n.titre)}">Read more</a></p></article>`).join("")}
+  <p class="resume">${ech(n.resume)} <a href="#${n.id}" aria-label="Read more: ${ech(n.titre)}">Read more</a></p>${boutonGarder(n.id)}</article>`).join("")}
 ${suite([...prevus("nouvelles"), ...blocsPrevus("semaine")])}`, pret() {
 /* Carrousel : il avance tant que la souris est posée dessus */
 {
@@ -40,4 +40,4 @@ $("#voir").onclick = e => { const b = e.currentTarget, o = plan.hidden; plan.hid
   if (o) { dessine(); plan.scrollIntoView({ block: "nearest", behavior: sobre ? "auto" : "smooth" }); } };
 } };
 DETAILS.nouvelles = n => `<div class="haut">${photo(n.images.grande)}</div><div class="corps"><h2>${ech(n.titre)}</h2><p class="date">${jour(n.date_evenement)}</p><p>${ech(n.article[0])}</p>${figure(n.images.schema)}<p>${ech(n.article[1])}</p>
-  ${ligneSources(n, [...n.fiches_liees.map(i => par("fiches", i)), ...n.modeles_lies.map(i => par("modeles", i))])}</div>`;
+  ${ligneSources(n, [...n.fiches_liees.map(i => par("fiches", i)), ...n.modeles_lies.map(i => par("modeles", i))])}${boutonGarder(n.id)}</div>`;
