@@ -230,69 +230,129 @@
   },
   {
     "id": "rappels-espaces",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
-    "sources": [],
-    "historique": [
-      {
-        "date": "2027-01-01",
-        "changement": "Created"
-      }
-    ],
     "page": "test",
     "titre": "Spaced reminders",
     "ordre": 2,
     "genre": "module",
-    "prevu": {
-      "contenu": "The questions you missed come back after a few days, then a few weeks.",
-      "source_envisagee": "Your own answers, kept in the browser",
-      "frequence": "Every week"
-    }
-  },
-  {
-    "id": "suivi-des-progres",
-    "statut": "prevu",
-    "cree_le": "2027-01-01",
-    "maj_le": "2027-01-01",
-    "sources": [],
+    "contenu": {
+      "paragraphes": [
+        "A question you miss goes on a list and comes back three days later, at the start of your next quiz. If you get it right, it returns one more time after three weeks. A second right answer takes it off the list, and a wrong one starts the count again.",
+        "The list stays in this browser, so it does not follow you to another device."
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Code of the quiz page (AI Observatory)",
+        "url": "https://github.com/youms77/ai-observatory/blob/main/src/pages/test.js",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
+    ]
+  },
+  {
+    "id": "suivi-des-progres",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
     "page": "test",
     "titre": "Progress over time",
     "ordre": 3,
     "genre": "module",
-    "prevu": {
-      "contenu": "Your scores from one quiz to the next.",
-      "source_envisagee": "Your own answers, kept in the browser",
-      "frequence": "After each quiz"
-    }
-  },
-  {
-    "id": "questions-ouvertes",
-    "statut": "prevu",
-    "cree_le": "2027-01-01",
-    "maj_le": "2027-01-01",
-    "sources": [],
+    "contenu": {
+      "paragraphes": [
+        "Every quiz you finish adds a score here. Your browser keeps the last 20, and clearing its data erases them."
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Code of the quiz page (AI Observatory)",
+        "url": "https://github.com/youms77/ai-observatory/blob/main/src/pages/test.js",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
+    ]
+  },
+  {
+    "id": "questions-ouvertes",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
     "page": "test",
     "titre": "Open questions",
     "ordre": 4,
-    "genre": "module",
-    "prevu": {
-      "contenu": "You answer in your own words and compare with a model answer.",
-      "source_envisagee": "Published pages",
-      "frequence": "Every month"
-    }
+    "genre": "questions",
+    "contenu": {
+      "introduction": "Write an answer in your own words, then compare it with ours. What you type is neither saved nor graded.",
+      "questions": [
+        {
+          "enonce": "A friend says a chatbot connected to the company handbook can no longer make things up. What would you reply?",
+          "reponse": "The search step gives the model the right text to read, and that lowers the risk of invented answers. It can still fail. The search may bring back the wrong passage, the handbook may be out of date, or the model may misread a correct passage. Ask to see the passages it used, and have a person check an important decision.",
+          "fiche_liee": "rag"
+        },
+        {
+          "enonce": "You run a small shop and someone offers you an agent to answer all your customer emails. What would you ask before saying yes?",
+          "reponse": "First ask whether the work needs an agent. If every email follows the same steps, a workflow with its order written in advance may be enough. If you still want the agent, ask which actions it can take alone, what makes it stop, and who approves a refund or a deletion. Then have it tried in a closed space where no real customer is affected.",
+          "fiche_liee": "agent-et-limites"
+        },
+        {
+          "enonce": "An assistant can read your calendar and send emails through two connected tools. What could go wrong, and how would you limit it?",
+          "reponse": "The assistant could send the wrong message, or follow an instruction hidden in a text that a tool brought back. Give each tool the narrowest rights that do the job, for example reading the calendar without changing it. Connect only services you trust, and ask to confirm each email before it leaves.",
+          "fiche_liee": "outils-et-mcp"
+        },
+        {
+          "enonce": "How would you explain machine learning to someone who has only ever used a spreadsheet?",
+          "reponse": "In a spreadsheet, a person writes the formula. In machine learning, the program gets many examples with their answers and adjusts its own settings until its results fit them. A spam filter learns this way from messages already marked as spam or not. You can then give it a message it has never seen.",
+          "fiche_liee": "carte-de-l-ia"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Articles of the Basics page (AI Observatory)",
+        "url": "https://github.com/youms77/ai-observatory/blob/main/data/fiches.json",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Code of the quiz page (AI Observatory)",
+        "url": "https://github.com/youms77/ai-observatory/blob/main/src/pages/test.js",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   },
   {
     "id": "methode",
@@ -320,47 +380,81 @@
   },
   {
     "id": "etat-des-collectes",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
-    "sources": [],
-    "historique": [
-      {
-        "date": "2027-01-01",
-        "changement": "Created"
-      }
-    ],
     "page": "sources",
     "titre": "State of each source",
     "ordre": 2,
     "genre": "module",
-    "prevu": {
-      "contenu": "When each source was last read, and whether it answered.",
-      "source_envisagee": "The weekly collection log",
-      "frequence": "Every week"
-    }
-  },
-  {
-    "id": "alerte-source",
-    "statut": "prevu",
-    "cree_le": "2027-01-01",
-    "maj_le": "2027-01-01",
-    "sources": [],
+    "contenu": {
+      "paragraphes": [
+        "Each week a program goes through the sources below and looks for recent stories. The table gives the last day it managed to read each one, and whether the latest attempt worked."
+      ]
+    },
+    "sources": [
+      {
+        "titre": "List of sources read each week (AI Observatory)",
+        "url": "https://github.com/youms77/ai-observatory/blob/main/agents/sources.toml",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Code of the weekly collection (AI Observatory)",
+        "url": "https://github.com/youms77/ai-observatory/blob/main/agents/collecte.py",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Code of the sources page (AI Observatory)",
+        "url": "https://github.com/youms77/ai-observatory/blob/main/src/pages/sources.js",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
+    ]
+  },
+  {
+    "id": "alerte-source",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
     "page": "sources",
     "titre": "Alert when a source stops",
     "ordre": 3,
     "genre": "module",
-    "prevu": {
-      "contenu": "A warning when a source has not answered for two weeks.",
-      "source_envisagee": "The weekly collection log",
-      "frequence": "Every week"
-    }
+    "contenu": {
+      "paragraphes": [
+        "A source that the program has been unable to read for at least 14 days is named here. The days are counted up to our latest collection."
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Code of the sources page (AI Observatory)",
+        "url": "https://github.com/youms77/ai-observatory/blob/main/src/pages/sources.js",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   },
   {
     "id": "modeles-ouverts",

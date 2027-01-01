@@ -10,7 +10,7 @@ const lundiDe = iso => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getD
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const lundi = lundiDe(toutes.map(n => n.date_collecte).sort().at(-1));
 const news = toutes.filter(n => lundiDe(n.date_collecte) === lundi); // la semaine en cours ; les autres sont dans les archives
-const maj = Object.entries(D).filter(([k]) => !["valeurs", "fichiers", "dessins"].includes(k)).flatMap(([, v]) => v).map(x => x.maj_le).sort().at(-1);
+const maj = Object.entries(D).filter(([k]) => !["valeurs", "fichiers", "dessins", "collecte"].includes(k)).flatMap(([, v]) => v).map(x => x.maj_le).sort().at(-1);
 const sobre = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const trait = (d, t = 22, e = 1.9) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${e}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONES = {

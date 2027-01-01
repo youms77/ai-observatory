@@ -156,6 +156,87 @@
             }
           }
         }
+      },
+      {
+        "if": {
+          "required": [
+            "contenu"
+          ],
+          "properties": {
+            "genre": {
+              "const": "module"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "contenu": {
+              "type": "object",
+              "required": [
+                "paragraphes"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "paragraphes": {
+                  "$ref": "commun.schema.json#/$defs/textes"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "contenu"
+          ],
+          "properties": {
+            "genre": {
+              "const": "questions"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "contenu": {
+              "type": "object",
+              "required": [
+                "introduction",
+                "questions"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "introduction": {
+                  "$ref": "commun.schema.json#/$defs/texte"
+                },
+                "questions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "enonce",
+                      "reponse",
+                      "fiche_liee"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "enonce": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      },
+                      "reponse": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      },
+                      "fiche_liee": {
+                        "$ref": "commun.schema.json#/$defs/id"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     ],
     "required": [
@@ -187,7 +268,8 @@
           "etapes",
           "texte",
           "schema_agents",
-          "module"
+          "module",
+          "questions"
         ]
       },
       "contenu": {

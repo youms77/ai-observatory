@@ -108,6 +108,10 @@ def controler_coherence(donnees, dossier):
     for x in donnees["test"]:
         if x["statut"] == "publie" and x["bonne_reponse"] >= len(x["choix"]):
             err.append(f"test.json, élément « {x['id']} » : bonne_reponse ne désigne aucun choix")
+    for x in donnees["blocs"]:
+        for q in x.get("contenu", {}).get("questions", []):
+            if q["fiche_liee"] not in ids["fiches"]:
+                err.append(f"blocs.json, élément « {x['id']} » : fiche « {q['fiche_liee']} » absente")
     for x in donnees["indicateurs"]:
         if x["statut"] == "publie" and not (dossier / x["fichier_valeurs"]).is_file():
             err.append(f"indicateurs.json, élément « {x['id']} » : fichier {x['fichier_valeurs']} introuvable")
@@ -160,6 +164,7 @@ def charger(dossier=RACINE / "data"):
             donnees["valeurs"][f"valeurs/{p.name}"] = list(csv.DictReader(f))
     for p in sorted((dossier / "valeurs").glob("*.json")):  # fond de carte
         donnees["valeurs"][f"valeurs/{p.name}"] = json.loads(p.read_text(encoding="utf-8"))
+    donnees["collecte"] = json.loads((RACINE / "collecte" / "etat.json").read_text(encoding="utf-8"))  # état des sources, tenu par agents
     donnees["fichiers"] = {p: p for p in sorted(photos(donnees))}  # adresses relatives : assembler() copie les photos
     return donnees
 

@@ -11,3 +11,21 @@
 .essai ol{margin:20px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:18px}
 .essai li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:14px;font-size:18px}
 .essai li::before{content:counter(n);width:40px;height:40px;border-radius:50%;background:var(--hi);display:grid;place-items:center;font-weight:800}
+
+/* Rappels, notes, questions ouvertes */
+.essai .vivant{margin-top:16px}.essai .vivant p{font-size:18px}
+.rappels{list-style:none;margin-top:14px}
+.rappels li{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;border-top:1px solid var(--line);padding:11px 0;font-size:16px;line-height:1.45}
+#page-test .essai .rappels li::before{content:none}
+.rappels span:last-child{text-align:right;color:var(--grey)}
+.courbe{width:100%;height:auto;margin-top:8px}
+.courbe .grille{stroke:var(--line);stroke-width:1.5}.courbe .ligne{fill:none;stroke:var(--r4);stroke-width:3}
+.courbe circle{fill:var(--r5)}.courbe text{font-size:15px;text-anchor:end;fill:var(--grey)}
+.vivant table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.vivant th,.vivant td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
+.vivant th:last-child,.vivant td:last-child{text-align:right}
+.ouverte{margin-top:30px;display:grid;gap:12px;justify-items:start}
+.ouverte label{font-weight:700;font-size:19px;line-height:1.35}
+.ouverte textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:10px;color:var(--ink);resize:vertical}
+.ouverte textarea:focus{border-color:var(--accent)}
+.modele{background:var(--panel);border-radius:12px;padding:18px 22px}.modele p+p{margin-top:10px}
