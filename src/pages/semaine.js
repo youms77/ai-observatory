@@ -1,6 +1,6 @@
-// This week : carrousel, carte cachée, un paragraphe par nouveauté. Au-delà de PLEIN nouveautés, une ligne par sujet, deux filtres et un affichage par groupes.
+// This week : carrousel, carte cachée, un paragraphe par nouveauté. Au-delà de PLEIN nouveautés, une ligne par sujet, deux filtres et des pages de PLEIN sujets.
 {
-const PLEIN = 12, chargee = news.length > PLEIN;
+const PLEIN = 10, chargee = news.length > PLEIN;
 const REGIONS = { afrique: dit("Africa"), chine: dit("China"), inde: dit("India"), asie: dit("Rest of Asia"), "moyen-orient": dit("Middle East"), "amerique-latine": dit("Latin America"), oceanie: dit("Oceania"), europe: dit("Europe"), "amerique-du-nord": dit("North America"), monde: dit("Worldwide") };
 /* Seules la première photo du carrousel et ses voisines sont chargées ; les autres attendent leur tour. */
 const vue = (n, i, copie) => { const g = n.images.grande; return `<div class="vue"${copie ? ' aria-hidden="true" inert' : ` role="group" aria-label="${ech(n.titre)}"`}>
@@ -19,7 +19,7 @@ PAGES.semaine = { html: () => `<h1>${dit("What’s new in AI for the week of {0}
   <section class="plan" id="plan" hidden><h2>${dit("This week’s news across the fields of AI")}</h2><div id="reseau"></div></section></div>
 ${chargee ? `<form class="filtres">${choix("f-region", dit("Region"), dit("All regions"), Object.entries(REGIONS).map(([v, t]) => [v, t, compte("region", v)]).filter(x => x[2]))}
   ${choix("f-domaine", dit("Field"), dit("All fields"), D.domaines.map(d => [d.id, d.nom, compte("domaine", d.id)]).filter(x => x[2]))}<p role="status"></p></form>` : ""}
-<div id="sujets"${chargee ? ' class="serre"' : ""}>${news.map(sujet).join("")}</div>${chargee ? `<p class="plus"><button class="bouton" id="plus"></button></p>` : ""}
+<div id="sujets"${chargee ? ' class="serre"' : ""}>${news.map(sujet).join("")}</div>${chargee ? `<nav class="pages" aria-label="${dit("Pages of stories")}"></nav>` : ""}
 ${suite([...prevus("nouvelles"), ...blocsPrevus("semaine")])}`, pret() {
 /* Carrousel : il avance tant que la souris est posée dessus */
 {
@@ -45,20 +45,24 @@ ${suite([...prevus("nouvelles"), ...blocsPrevus("semaine")])}`, pret() {
   une.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) va(i % N + (dx < 0 ? 1 : -1)); });
   place(false);
 }
-/* Semaine chargée : deux filtres, puis un groupe de sujets à la fois */
-let montre = PLEIN; const plus = $("#plus"), region = $("#f-region"), domaine = $("#f-domaine");
-const liste = () => { const ok = news.filter(n => (!region.value || n.region === region.value) && (!domaine.value || n.domaine === domaine.value)), vus = new Set(ok.slice(0, montre).map(n => n.id)), reste = ok.length - vus.size;
-  $$("[data-sujet]").forEach(a => a.hidden = !vus.has(a.dataset.sujet)); plus.hidden = !reste;
-  plus.textContent = dit("Show more stories ({0} left)", reste);
-  $(".filtres [role=status]").textContent = !ok.length ? dit("No story matches both choices.") : ok.length > 1 ? dit("{0} stories", ok.length) : dit("1 story"); };
+/* Semaine chargée : deux filtres, puis une page de PLEIN sujets à la fois */
+let page = 1; const pages = $(".pages"), region = $("#f-region"), domaine = $("#f-domaine");
+const liste = () => { const ok = news.filter(n => (!region.value || n.region === region.value) && (!domaine.value || n.domaine === domaine.value)), N = Math.ceil(ok.length / PLEIN), debut = (page - 1) * PLEIN, vus = new Set(ok.slice(debut, debut + PLEIN).map(n => n.id));
+  $$("[data-sujet]").forEach(a => a.hidden = !vus.has(a.dataset.sujet)); pages.hidden = N < 2;
+  const bouton = (p, texte, attributs) => `<button data-page="${p}" ${attributs}>${texte}</button>`;
+  pages.innerHTML = bouton(page - 1, dit("Previous"), `class="pas"${page === 1 ? " disabled" : ""}`)
+    + `<ol>${Array.from({ length: N }, (_, k) => `<li>${bouton(k + 1, k + 1, `aria-label="${dit("Page {0} of {1}", k + 1, N)}"${k + 1 === page ? ' aria-current="page"' : ""}`)}</li>`).join("")}</ol>`
+    + bouton(page + 1, dit("Next"), `class="pas"${page >= N ? " disabled" : ""}`);
+  $(".filtres [role=status]").textContent = !ok.length ? dit("No story matches both choices.") : N > 1 ? dit("Stories {0} to {1} of {2}", debut + 1, debut + vus.size, ok.length) : ok.length > 1 ? dit("{0} stories", ok.length) : dit("1 story"); };
+const enHaut = () => $(".filtres").scrollIntoView({ block: "start", behavior: sobre ? "auto" : "smooth" });
 if (chargee) {
-  region.onchange = domaine.onchange = () => { montre = PLEIN; liste(); };
+  region.onchange = domaine.onchange = () => { page = 1; liste(); };
   $(".filtres").onsubmit = e => e.preventDefault();
-  plus.onclick = () => { const rang = montre; montre += PLEIN; liste(); $$("[data-sujet]:not([hidden]) h2 a")[rang]?.focus(); };
+  pages.onclick = e => { const b = e.target.closest("button"); if (!b) return; page = +b.dataset.page; liste(); $("[data-sujet]:not([hidden]) h2 a").focus({ preventScroll: true }); enHaut(); };
   liste();
 }
 const plan = $("#plan"), dessine = carteIA($("#reseau"), { photos: id => news.filter(n => n.domaine === id),
-  auGroupe: chargee && (id => { region.value = ""; domaine.value = id; montre = PLEIN; liste(); $(".filtres").scrollIntoView({ block: "start", behavior: sobre ? "auto" : "smooth" }); domaine.focus({ preventScroll: true }); }) });
+  auGroupe: chargee && (id => { region.value = ""; domaine.value = id; page = 1; liste(); enHaut(); domaine.focus({ preventScroll: true }); }) });
 $("#voir").onclick = e => { const b = e.currentTarget, o = plan.hidden; plan.hidden = !o; b.setAttribute("aria-expanded", o); $("span", b).textContent = o ? dit("Hide this view") : dit("See where this news fits in AI");
   if (o) { dessine(); plan.scrollIntoView({ block: "nearest", behavior: sobre ? "auto" : "smooth" }); } };
 } };

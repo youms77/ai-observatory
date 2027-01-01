@@ -1,4 +1,4 @@
-/* Semaine chargée (plus de douze nouveautés) : repère chiffré, filtres, une ligne par sujet */
+/* Semaine chargée (plus de dix nouveautés) : repère chiffré, filtres, une ligne par sujet */
 #page-semaine .rang{flex:1;max-width:300px;font-size:17px;font-weight:600}
 #page-semaine .rang i{display:block;height:5px;margin-top:8px;border-radius:3px;background:rgba(255,255,255,.42);overflow:hidden}
 #page-semaine .rang b{display:block;height:100%;background:var(--hi);transition:width .5s ease}
@@ -8,7 +8,14 @@
 #page-semaine .filtres select:hover{border-color:var(--accent)}
 #page-semaine .filtres p{min-height:46px;display:flex;align-items:center;color:var(--grey);font-size:16px}
 #page-semaine .sujet[hidden]{display:none}
-#page-semaine .plus{max-width:980px;margin:36px auto 0}
+#page-semaine .pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px;max-width:980px;margin:0 auto;padding-top:30px;border-top:1px solid var(--line)}
+#page-semaine .pages[hidden]{display:none}
+#page-semaine .pages ol{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none}
+#page-semaine .pages button{min-width:44px;min-height:44px;padding:0 10px;border:2px solid transparent;border-radius:8px;background:none;color:var(--accent);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+#page-semaine .pages .pas{padding:0 16px;border-color:var(--line)}
+#page-semaine .pages button:hover:not(:disabled){border-color:var(--accent)}
+#page-semaine .pages [aria-current]{background:var(--hi);color:var(--ink)}
+#page-semaine .pages :disabled{color:var(--grey);cursor:default;opacity:.55}
 .serre .sujet{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:28px;max-width:980px;margin-top:0;padding:30px 0;border-top:1px solid var(--line)}
 .serre{margin-top:22px}
 .serre .sujet>*{grid-column:2}
@@ -23,6 +30,8 @@
  #page-semaine .filtres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:40px;scroll-margin-top:84px}
  #page-semaine .filtres select{min-width:0;width:100%}
  #page-semaine .filtres p{grid-column:1/-1;min-height:0}
+ #page-semaine .pages ol{order:-1;flex-basis:100%;gap:4px}
+ #page-semaine .pages ol button{min-width:40px;padding:0 4px}
  .serre .sujet{display:block;padding:26px 0}
  .serre .sujet h2{font-size:24px}
  .serre .sujet .photo{margin:14px 0 0}

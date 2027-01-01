@@ -48,7 +48,7 @@
 | Un vérificateur par lot de huit textes ; un texte accepté et inchangé n'est pas relu | Un seul sous-agent ne suffit plus pour 60 textes |
 | L'empreinte d'un texte ne comprend pas ses photos | Le vérificateur compare à des articles, pas à des images ; les deux étapes avancent ensemble |
 | Champ `region` obligatoire pour une nouveauté publiée | Filtre de la page et alternance des régions |
-| Au-delà de 12 nouveautés : compteur, filtres, liste par 12 | La page restait illisible avec 25 sujets |
+| Au-delà de 10 nouveautés : compteur, filtres, pages numérotées de 10 sujets | Demande de l'utilisateur ; remplace le bouton « Show more stories » |
 | Photos en fichiers à part dans `dist/images/` | La page de 6 Mo aurait grossi chaque semaine |
 | La vérification porte sur l'empreinte du texte exact | Un texte retouché après coup ne peut pas passer |
 | La traduction a pour clé la phrase anglaise | Un texte modifié redevient « à traduire » : le français ne peut pas rester en retard |
