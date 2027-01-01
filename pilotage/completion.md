@@ -7,6 +7,10 @@
 |---|---|
 | quiz-et-sources | 5 modules publiés ; 3 textes corrigés après vérification |
 | pilote | 2 fiches et 2 questions publiées ; 2 textes corrigés après vérification |
+| monde-1 | 4 mesures : recherche par habitant, investissement, énergie, usage dans les entreprises |
+| monde-2 | 2 mesures : préparation des États, opinion publique |
+| fiches-1 | 4 fiches et 4 questions publiées |
+| agents | 3 blocs publiés ; la comparaison des outils, corrigée deux fois, est relue avec le lot modeles |
 
 **Test du vérificateur :** réussi du premier coup, cinq erreurs trouvées sur cinq (nombre, date, nom, cause inventée, affirmation d'éditeur).
 **Consommation du pilote :** rédacteur 69 000 tokens, chaque passage du vérificateur 30 000. Soit environ 130 000 par lot de deux fiches.
@@ -18,6 +22,15 @@ Voir « Pas maintenant » dans `plan-completion.md`.
 - Google a déplacé la documentation de Gemini de `ai.google.dev` vers `aistudio.google.com`. Sa licence ne s'affiche pas dans la page lue par script : le site n'est pas ajouté à `agents/config.toml`. Ces pages se lisent une à une dans le navigateur.
 - Quiz : une question manquée revient après 3 jours, puis 21. Les 20 dernières notes sont gardées.
 
+- Préparation des États (Oxford Insights) : tous droits réservés. Seuls les 19 pays du G20 sont repris, en points et non en carte complète.
+- Énergie : la question a été reformulée pour coller à la source, et s'affiche en barres.
+- Usage dans les entreprises : Eurostat ne couvre que l'Europe, la carte aussi.
+- Opinion publique (Pew) : valeurs recopiées à la main depuis le graphique, puis relues.
+- Comparaison des outils d'agents : uniquement les pages des quatre éditeurs, aucun test extérieur. Gemini CLI, prévu au plan, est remplacé par Antigravity CLI : Google a cessé de servir les particuliers sur l'ancien outil le 18 juin 2026.
+- Modèles ouverts : tailles et promesses tirées des pages des éditeurs sur Hugging Face.
+
 ## Points fragiles
+- La page des tarifs de Gemini CLI ne disait pas que le service était fermé aux particuliers. C'est le vérificateur qui l'a signalé : une source officielle peut être périmée.
+- fiches-1 repose presque uniquement sur les cours de Google. Certaines photos (neurones, dérive) illustrent l'idée de façon indirecte.
 - Deux vérificateurs lisant presque le même texte n'ont pas relevé les mêmes écarts : l'un a laissé passer un conseil sans source. Un texte accepté peut garder un petit écart.
 - Les réponses du réseau sont irrégulières : une lecture qui échoue (URLError) réussit souvent au second essai.

@@ -35,3 +35,14 @@
  .mtable th,.mtable td{padding-inline:4px}.mtable tbody th{padding-left:0}
  .minfos{grid-template-columns:1fr;gap:2px}.minfos dd{margin-bottom:10px}
 }
+
+/* Modèles ouverts et évolution des prix */
+#page-modeles .bloc{max-width:980px;margin:84px auto 0}
+#page-modeles .bloc h2{font-size:28px}
+#page-modeles .bloc>p:not(.petit){max-width:680px;margin-top:14px;font-size:18px;line-height:1.6}
+#page-modeles .bloc>p.petit{margin-top:14px}
+.familles{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px;margin-top:26px}
+.famille h3{font-size:20px;margin-bottom:10px}
+.famille .mbarre{grid-template-columns:32px minmax(0,1fr) 58px 92px}
+.famille .lu{color:var(--grey);font-size:15px;text-align:right;white-space:nowrap}
+@media (max-width:760px){.familles{grid-template-columns:1fr}}

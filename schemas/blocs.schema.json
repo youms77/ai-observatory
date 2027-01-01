@@ -237,6 +237,191 @@
             }
           }
         }
+      },
+      {
+        "if": {
+          "required": [
+            "contenu"
+          ],
+          "properties": {
+            "genre": {
+              "const": "cas"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "contenu": {
+              "type": "object",
+              "required": [
+                "introduction",
+                "cas"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "introduction": {
+                  "$ref": "commun.schema.json#/$defs/texte"
+                },
+                "cas": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "titre",
+                      "date",
+                      "texte"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "titre": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      },
+                      "date": {
+                        "$ref": "commun.schema.json#/$defs/date"
+                      },
+                      "texte": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "contenu"
+          ],
+          "properties": {
+            "genre": {
+              "const": "tableau"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "contenu": {
+              "type": "object",
+              "required": [
+                "introduction",
+                "colonnes",
+                "lignes"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "introduction": {
+                  "$ref": "commun.schema.json#/$defs/texte"
+                },
+                "colonnes": {
+                  "$ref": "commun.schema.json#/$defs/textes"
+                },
+                "lignes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "nom",
+                      "valeurs"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "nom": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      },
+                      "valeurs": {
+                        "$ref": "commun.schema.json#/$defs/textes"
+                      }
+                    }
+                  }
+                },
+                "note": {
+                  "$ref": "commun.schema.json#/$defs/texte"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "contenu"
+          ],
+          "properties": {
+            "genre": {
+              "const": "prix"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "contenu": {
+              "type": "object",
+              "required": [
+                "introduction",
+                "familles",
+                "note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "introduction": {
+                  "$ref": "commun.schema.json#/$defs/texte"
+                },
+                "familles": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "nom",
+                      "versions"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "nom": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      },
+                      "versions": {
+                        "type": "array",
+                        "minItems": 2,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "nom",
+                            "lu",
+                            "ecrit"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "nom": {
+                              "$ref": "commun.schema.json#/$defs/texte"
+                            },
+                            "lu": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "ecrit": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "note": {
+                  "$ref": "commun.schema.json#/$defs/texte"
+                }
+              }
+            }
+          }
+        }
       }
     ],
     "required": [
@@ -269,7 +454,10 @@
           "texte",
           "schema_agents",
           "module",
-          "questions"
+          "questions",
+          "cas",
+          "tableau",
+          "prix"
         ]
       },
       "contenu": {

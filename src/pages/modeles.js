@@ -8,12 +8,18 @@ const barresPrix = ms => { const max = Math.max(...ms.map(m => m.prix.sortie));
     <p>A token is a piece of a word. “Read” is the text you send in, “written” is the answer that comes back.</p>
     ${ms.map(m => `<div class="mligne"><strong>${ech(nom(m))}</strong><div>${barre(m.prix.entree, "lu")}${barre(m.prix.sortie, "ecrit")}</div></div>`).join("")}
     <p class="petit">US dollars, API list prices announced by ${ms.map(m => `${ech(m.fournisseur)} (${jour(m.prix.date)})`).join(", ")}. Checked ${jour(ms.map(m => m.maj_le).sort().at(-1))}.</p></figure>`; };
+/* Évolution des prix : une échelle par famille, car les écarts entre familles écraseraient les petites */
+const DESSINS = { ...BLOCS,
+  prix: c => `<p>${ech(c.introduction)}</p><div class="familles">${c.familles.map(f => { const max = Math.max(...f.versions.map(v => v.ecrit));
+    return `<div class="famille"><h3>${ech(f.nom)}</h3>${f.versions.map(v => `<div class="mbarre ecrit"><span>${ech(v.nom)}</span><i><i style="width:${v.ecrit / max * 100}%"></i></i><b>${dollars(v.ecrit)}</b><span class="lu">${dollars(v.lu)} read</span></div>`).join("")}</div>`; }).join("")}</div><p class="petit">Each family has its own scale.</p><p>${ech(c.note)}</p>` };
+const blocs = () => D.blocs.filter(b => b.page === "modeles" && b.statut === "publie" && DESSINS[b.genre]).sort((a, b) => a.ordre - b.ordre);
 PAGES.modeles = { html: () => { const ms = recents();
   return `<h1>The latest models from Anthropic, Google and OpenAI</h1>
   ${barresPrix(ms)}
   ${ms.map(m => `<article class="sujet"><h2><a href="#${m.id}">${ech(nom(m))}</a></h2><p class="date">${ech(m.fournisseur)}, ${jour(m.date_sortie)}</p>
     <a class="photo" href="#${m.id}" tabindex="-1" aria-hidden="true">${photo(m.image)}</a>
     <p class="resume">${ech(m.resume)} <a href="#${m.id}" aria-label="Read more: ${ech(nom(m))}">Read more</a></p></article>`).join("")}
+  ${blocs().map(b => `<section class="bloc"><h2>${ech(b.titre)}</h2>${DESSINS[b.genre](b.contenu)}${ligneSources(b)}</section>`).join("")}
   ${suite([...prevus("modeles"), ...blocsPrevus("modeles")])}`; } };
 
 const tableau = (m, origine, legende) => { const l = (m.comparaison ?? []).filter(c => c.origine === origine);

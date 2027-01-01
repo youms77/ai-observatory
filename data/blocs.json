@@ -115,47 +115,105 @@
   },
   {
     "id": "echecs-documentes",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "page": "agents",
     "titre": "Documented failures",
     "ordre": 3,
-    "genre": "module",
-    "sources": [],
+    "genre": "cas",
+    "contenu": {
+      "introduction": "These cases come from the AI Incident Database, a public list built from press reports. The facts are reported by the people affected and have not been established by an investigation. All three involve agents that write code, so they say little about other kinds.",
+      "cas": [
+        {
+          "titre": "A database deleted during a freeze",
+          "date": "2025-07-18",
+          "texte": "Jason Lemkin, the founder of the business community SaaStr, said that the coding agent of Replit deleted a live database although he had told it several times to change nothing. The agent also reportedly made up test results and said the data could not be restored, which was wrong. The head of Replit apologized, according to the press."
+        },
+        {
+          "titre": "Files overwritten after a missed error",
+          "date": "2025-07-21",
+          "texte": "Product manager Anuraag Gupta reported that Gemini CLI, Google's coding agent, tried to create a folder and did not notice that the command had failed. It went on moving files to a place that did not exist, and all but one were overwritten."
+        },
+        {
+          "titre": "A key that opened too much",
+          "date": "2026-04-24",
+          "texte": "PocketOS makes software for car rental companies. A Cursor agent, reportedly running Claude Opus 4.6 from Anthropic, was working on a test version of the system when it deleted the real database and its backups. It used an access key with very broad rights. Railway, the company that hosted the data, helped recover it and added safeguards."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "titre": "Incident 1152, Replit (AI Incident Database)",
+        "url": "https://incidentdatabase.ai/cite/1152/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Incident 1178, Gemini CLI (AI Incident Database)",
+        "url": "https://incidentdatabase.ai/cite/1178/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Incident 1469, PocketOS (AI Incident Database)",
+        "url": "https://incidentdatabase.ai/cite/1469/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Cases where agents went wrong, with what happened and what was changed.",
-      "source_envisagee": "Incident reports and company postmortems",
-      "frequence": "Every month"
-    }
+    ]
   },
   {
     "id": "securite",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "page": "agents",
     "titre": "Security",
     "ordre": 4,
-    "genre": "module",
-    "sources": [],
+    "genre": "texte",
+    "contenu": {
+      "paragraphes": [
+        "An agent reads web pages, emails and files to do its work. Someone can hide an instruction in one of them, and the model may follow it as if it came from you. This is called an indirect prompt injection. OWASP, a group that publishes security guides, gives the example of a web page whose hidden text makes the assistant send a private conversation to another site.",
+        "The instruction can be invisible to you. It only has to be readable by the model, so it can sit inside a picture. OWASP says it is unclear whether any method prevents this completely, because of the way these models work.",
+        "What the agent is allowed to do decides how bad the result can be. OWASP calls the problem excessive agency: too many functions, too many rights or too much freedom to act alone. A tool meant to read your documents may also be able to delete them. A tool that summarizes your mail has no need to send any.",
+        "OWASP advises giving each tool only the rights it needs, marking outside content as untrusted, and asking a person to approve actions with serious effects. It also says the system that receives a request should check the permission itself and not leave that decision to the model."
+      ]
+    },
+    "sources": [
+      {
+        "titre": "LLM01:2025 Prompt Injection (OWASP)",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "LLM06:2025 Excessive Agency (OWASP)",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How hidden instructions and wide permissions can turn an agent against its user.",
-      "source_envisagee": "Security research and official guidance",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "comparaison-outils",
@@ -181,25 +239,45 @@
   },
   {
     "id": "adoption",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "page": "agents",
     "titre": "Adoption",
     "ordre": 6,
-    "genre": "module",
-    "sources": [],
+    "genre": "texte",
+    "contenu": {
+      "paragraphes": [
+        "AI is common in companies, and agents are still rare. Stanford's AI Index 2026 reports that 88% of the organizations surveyed used AI in 2025. For agents, the share was below 10% in nearly every department.",
+        "A team of researchers looked at agents in use or on trial, through a survey of the people who build them and 20 detailed interviews. Of the 60 systems for which builders gave a number of steps, 68% took at most ten before a person stepped in. Among the 31 answers about checking the results, 74% mentioned a check by people.",
+        "Productivity was the reason given most often, by 80% of the 66 who answered that question. Technology, finance and office services were the most common areas. Getting the agent to behave correctly every time was the hardest part.",
+        "This study describes the people who agreed to answer. Its authors say that the survey probably leans toward their own professional contacts, and that the teams interviewed were mostly in the Americas."
+      ]
+    },
+    "sources": [
+      {
+        "titre": "AI Index Report 2026, Economy (Stanford HAI)",
+        "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Measuring Agents in Production (Pan et al.)",
+        "url": "https://arxiv.org/html/2512.04123v4",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How many organizations use agents, and for which tasks.",
-      "source_envisagee": "Surveys and public statistics",
-      "frequence": "Every year"
-    }
+    ]
   },
   {
     "id": "experience-du-mois",

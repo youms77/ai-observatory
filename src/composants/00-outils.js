@@ -38,6 +38,13 @@ const suite = (xs, titre = "Coming later") => xs.length ? `<section class="suite
 const blocsPrevus = page => D.blocs.filter(b => b.page === page && b.statut === "prevu").sort((a, b) => a.ordre - b.ordre);
 const ligneSources = (x, lies = []) => `<p class="petit">${x.sources.length > 1 ? "Sources" : "Source"}: ${x.sources.map(s => `<a href="${ech(s.url)}" target="_blank" rel="noopener">${ech(s.titre)}</a>`).join(", ")}.${lies.length ? `<br>Related: ${lies.map(l => `<a href="#${l.id}">${ech(nom(l))}</a>`).join(", ")}.` : ""}</p>`;
 const figure = c => c ? `<figure class="image2"><figcaption>${ech(c.titre)}</figcaption>${IMAGES[c.genre](c)}</figure>` : "";
+/* Blocs communs à plusieurs pages : des cas datés, un tableau de comparaison (empilé sur petit écran) */
+const BLOCS = {
+  texte: c => c.paragraphes.map(p => `<p>${ech(p)}</p>`).join(""),
+  cas: c => `<p>${ech(c.introduction)}</p><ul class="cas">${c.cas.map(x => `<li><p class="date">${jour(x.date)}</p><div><h3>${ech(x.titre)}</h3><p>${ech(x.texte)}</p></div></li>`).join("")}</ul>`,
+  tableau: c => `<p>${ech(c.introduction)}</p><table class="compare"><thead><tr><td></td>${c.colonnes.map(k => `<th scope="col">${ech(k)}</th>`).join("")}</tr></thead>
+    <tbody>${c.lignes.map(l => `<tr><th scope="row">${ech(l.nom)}</th>${l.valeurs.map((v, i) => `<td data-k="${ech(c.colonnes[i])}">${ech(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>${c.note ? `<p>${ech(c.note)}</p>` : ""}`,
+};
 /* Schémas, affichés seulement dans un article ouvert */
 const IMAGES = {
   etapes(c) { return `<ol class="etapes" aria-label="${ech(c.alt)}">${c.donnees.etapes.map(e => `<li><strong>${ech(e.nom)}</strong><span>${ech(e.detail)}</span></li>`).join("")}</ol>`; },

@@ -24,3 +24,7 @@
  #page-agents .decide dl{grid-template-columns:1fr;gap:0}
  #page-agents .decide dd{margin-bottom:8px}
 }
+
+#page-agents .cas,#page-agents .tableau table{max-width:980px}
+#page-agents .bloc.cas{display:block}
+#page-agents .bloc.cas>p:not(.petit),#page-agents .bloc.tableau>p:not(.petit){max-width:680px;margin-top:14px;font-size:18px;line-height:1.6}

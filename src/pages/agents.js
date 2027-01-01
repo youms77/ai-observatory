@@ -4,7 +4,7 @@ const blocs = () => D.blocs.filter(b => b.page === "agents" && b.statut === "pub
 const DESSINS = {
   schema_agents: c => `<ol class="decide">${c.types.map(t => `<li><h3>${ech(t.nom)}</h3><p class="qui"><span>Next step</span>${ech(t.qui_decide)}</p>
     <dl><dt>Tools</dt><dd>${ech(t.outils)}</dd><dt>Example</dt><dd>${ech(t.exemple)}</dd><dt>Weak point</dt><dd>${ech(t.limite)}</dd></dl></li>`).join("")}</ol>`,
-  texte: c => c.paragraphes.map(p => `<p>${ech(p)}</p>`).join(""),
+  ...BLOCS,
 };
 PAGES.agents = { html: () => { const page = par("pages", "agents"), fiches = publies("fiches").filter(f => f.domaine === "agents");
   return `<h1>${ech(page.nom)}</h1>

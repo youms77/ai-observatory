@@ -170,3 +170,17 @@ h1{font-size:clamp(27px,2.9vw,38px)}
 #trouve{margin-top:14px}#trouve ul{list-style:none}
 #trouve a{display:flex;justify-content:space-between;gap:16px;padding:11px 6px;border-top:1px solid var(--line);text-decoration:none}
 #trouve a:hover strong{text-decoration:underline}#trouve span{color:var(--grey);font-size:15px;white-space:nowrap}
+
+/* Cas datés et tableau de comparaison */
+.cas{list-style:none;margin-top:20px}
+.cas li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding:18px 0}
+.cas .date{margin-top:3px}.cas h3{font-size:21px}.cas h3+p{margin-top:6px}
+.compare{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px;line-height:1.45}
+.compare th,.compare td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-bottom:1px solid var(--line)}
+.compare thead th{color:var(--grey);font-weight:600}.compare tbody th{width:22%;font-weight:800;font-size:17px;line-height:1.3}
+@media (max-width:760px){
+ .cas li{grid-template-columns:1fr;gap:4px}
+ .compare thead{position:absolute;left:-999px}
+ .compare tr,.compare tbody th,.compare td{display:block;width:auto}.compare tr{border-bottom:1px solid var(--line);padding:16px 0}
+ .compare tbody th,.compare td{border:0;padding:4px 0}.compare td::before{content:attr(data-k);display:block;color:var(--grey);font-size:15px}
+}
