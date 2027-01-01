@@ -1836,23 +1836,106 @@
   },
   {
     "id": "memoire-des-agents",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Memory in agents",
     "domaine": "agents",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "MemGPT: Towards LLMs as Operating Systems (Packer et al.)",
+        "url": "https://arxiv.org/html/2310.08560v2",
+        "date_publication": "2023-10-12",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Generative Agents: Interactive Simulacra of Human Behavior (Park et al.)",
+        "url": "https://arxiv.org/html/2304.03442v2",
+        "date_publication": "2023-04-07",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "agent-et-limites",
+      "fenetre-de-contexte"
+    ],
+    "fiches_liees": [
+      "rag",
+      "plusieurs-agents"
+    ],
+    "resume": "A language model can only read a limited amount of text at once. An agent that works over a long stretch therefore saves information outside the model and brings pieces back when they are needed. The hard part is picking the right piece.",
+    "sections": [
+      {
+        "titre": "A desk that fills up",
+        "paragraphes": [
+          "Suppose you told an assistant last month that you don't eat meat, and today you ask it to suggest a restaurant. The model behind it reads its input inside a context window, a fixed amount of text it can take in at once. A long history doesn't fit, and what falls outside is invisible to the model.",
+          "MemGPT, a system described in 2023 by Charles Packer and his coauthors, treats this like a computer that has a small fast memory and a large disk. The context window is the small memory. Everything else is kept in databases that the model cannot see until something is copied back in."
+        ]
+      },
+      {
+        "titre": "Who decides what to keep",
+        "paragraphes": [
+          "In MemGPT the model manages this itself, by asking the program to run commands such as save this fact or search old messages. A short block of notes stays in view, for things like a user's preferences. When the window is nearly full, the model receives a warning so it can save what matters. Older messages then leave the window and are replaced by a summary, while the full text stays searchable.",
+          "Joon Sung Park and his coauthors tried another design on 25 simulated characters living in a small virtual town. Each one keeps a running list of what it has seen and done, written in ordinary sentences. To choose what to reread, the program scores each entry on how recent it is, how important it is and how closely it relates to the present situation. The characters also write reflections, which are broader conclusions drawn from many entries."
+        ]
+      },
+      {
+        "titre": "Saved is different from remembered",
+        "paragraphes": [
+          "A fact can be on disk and still be missed. Park's team reports that characters sometimes failed to retrieve the right memory, or retrieved only part of it. One knew what he meant to discuss at a party, yet was unsure whether the party existed. They also added details that nobody had told them.",
+          "The MemGPT authors saw a related weakness when the model had to search through documents. Results came back a page at a time, and the system often stopped turning pages before it had seen them all. If the useful passage sat further down, it was never read."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-memoire-des-agents.jpg",
+      "alt": "Three grey notebooks stacked on a round white table",
+      "legende": "Notebooks with the words \"Write something awesome\" on the cover",
+      "auteur": "Baron Fig baronfig",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Baron_Fig_2017-01-12_(Unsplash).jpg",
+      "cadrage": "45% 50%"
+    },
+    "schema": {
+      "genre": "etapes",
+      "titre": "How an agent gets a fact back",
+      "alt": "Five steps from saving a fact to using it later",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Notice",
+            "detail": "The user says something worth keeping."
+          },
+          {
+            "nom": "Write it down",
+            "detail": "The agent saves it outside the context window."
+          },
+          {
+            "nom": "Move on",
+            "detail": "The conversation grows and older messages leave the window."
+          },
+          {
+            "nom": "Search",
+            "detail": "A later question sends the agent looking through what it saved."
+          },
+          {
+            "nom": "Read again",
+            "detail": "What it finds is copied back into the window, and the model answers with it."
+          }
+        ]
+      }
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How an agent keeps track of what it has already done.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "plusieurs-agents",

@@ -814,5 +814,157 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-memoire-des-agents",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "memoire-des-agents",
+    "sources": [
+      {
+        "titre": "MemGPT: Towards LLMs as Operating Systems (Packer et al.)",
+        "url": "https://arxiv.org/html/2310.08560v2",
+        "date_publication": "2023-10-12",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Generative Agents: Interactive Simulacra of Human Behavior (Park et al.)",
+        "url": "https://arxiv.org/html/2304.03442v2",
+        "date_publication": "2023-04-07",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "An agent saved a user's allergy last week. Today it recommends a dish that contains it. What could explain this even though the note is still stored?",
+    "choix": [
+      "Saved notes are erased whenever a new conversation starts",
+      "The search did not bring the note back into the context window",
+      "The model retrained itself and dropped the allergy"
+    ],
+    "bonne_reponse": 1,
+    "explication": "The model only reads what is in its context window. A note that stays in a database has no effect on the answer until a search brings it back.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-plusieurs-agents",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "plusieurs-agents",
+    "sources": [
+      {
+        "titre": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation (Wu et al.)",
+        "url": "https://arxiv.org/html/2308.08155v2",
+        "date_publication": "2023-08-16",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Why Do Multi-Agent LLM Systems Fail? (Cemri et al.)",
+        "url": "https://arxiv.org/html/2503.13657v3",
+        "date_publication": "2025-03-17",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Improving Factuality and Reasoning in Language Models through Multiagent Debate (Du et al.)",
+        "url": "https://arxiv.org/html/2305.14325v1",
+        "date_publication": "2023-05-23",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "Three copies of a model debate a question and all end up giving the same answer. What can you conclude?",
+    "choix": [
+      "The answer is correct, since three agents checked it",
+      "The answer may still be wrong, and needs checking against something outside the group",
+      "The debate failed, since agents should never agree"
+    ],
+    "bonne_reponse": 1,
+    "explication": "Agreement does not prove an answer. The authors of the debate study saw groups agree on wrong answers with confidence.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-securite-des-agents",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "securite-des-agents",
+    "sources": [
+      {
+        "titre": "LLM01:2025 Prompt Injection (OWASP)",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "LLM06:2025 Excessive Agency (OWASP)",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Not what you've signed up for: Indirect Prompt Injection (Greshake et al.)",
+        "url": "https://arxiv.org/abs/2302.12173",
+        "date_publication": "2023-02-23",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "An assistant only needs to summarize incoming mail. Which setup does the most to limit the harm from a malicious message?",
+    "choix": [
+      "Tell the model in its instructions to be careful, and let it keep the send tool",
+      "Give it read-only access to the mailbox, with no way to send",
+      "Record everything it sends so that you can look later"
+    ],
+    "bonne_reponse": 1,
+    "explication": "Instructions can be overridden and records only help afterwards. An agent with no way to send cannot forward your mail, whatever the message says.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-simulation",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "simulation",
+    "sources": [
+      {
+        "titre": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World (Tobin et al.)",
+        "url": "https://arxiv.org/html/1703.06907v1",
+        "date_publication": "2017-03-20",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Learning Dexterous In-Hand Manipulation (OpenAI et al.)",
+        "url": "https://arxiv.org/html/1808.00177v5",
+        "date_publication": "2018-08-01",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A robot arm works perfectly in its simulator, where the lighting and friction never change. It fails in the workshop. What change to training is most likely to help?",
+    "choix": [
+      "Vary lighting and friction in the simulator from one attempt to the next",
+      "Repeat the same simulation many more times",
+      "Remove the camera so that lighting no longer matters to anyone"
+    ],
+    "bonne_reponse": 0,
+    "explication": "More of the same world teaches the robot to count on its exact details. Varying them pushes it to find behavior that also holds under conditions it has not seen.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]
