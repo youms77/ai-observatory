@@ -2737,23 +2737,82 @@
   },
   {
     "id": "surveiller-une-application",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Watching an application in use",
     "domaine": "ingenierie",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Production ML systems: monitoring pipelines (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Introduction to Model Monitoring (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Log requests and responses (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/request-response-logging",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "evaluer-un-modele"
+    ],
+    "fiches_liees": [
+      "derive-des-donnees",
+      "biais-et-equite"
+    ],
+    "resume": "A model that passed its tests can get worse once real people use it, because what they send changes over time. Watching it means keeping records of what goes in and what comes out, checking speed and results, and setting limits that raise an alert when something moves too far.",
+    "sections": [
+      {
+        "titre": "What to write down",
+        "paragraphes": [
+          "Picture a filter that sorts incoming email into spam and wanted mail. Once it is live, Google's machine learning course advises tracking how long it takes to respond, how many requests it answers each second, how much memory it uses and how long ago it was last retrained. It also suggests tracking something users experience, such as comparing the filter's verdicts with the messages people report as spam.",
+          "You can also keep the requests and the replies themselves. Google Cloud offers this for language models, for all requests or for a sample such as one in ten, to save storage. Each record can hold the full request, which means what people typed is stored. Google labels this feature a preview, which may have limited support."
+        ]
+      },
+      {
+        "titre": "Noticing that the inputs have changed",
+        "paragraphes": [
+          "Drift is the gap that opens between the data a model sees today and the data it was built on. Spammers might start writing in a new way, for instance. A monitoring tool compares the spread of recent values with a baseline, either the training data or earlier live data, and sends an alert past a threshold you choose. Google Cloud's tool does this for models that work on tables of data.",
+          "An alert reports that something moved. Google says you can then test the model again or retrain it."
+        ]
+      },
+      {
+        "titre": "What the dashboard can miss",
+        "paragraphes": [
+          "A good average can hide a bad corner. A model may do well overall and poorly for one region or one group of users, so Google advises measuring those slices separately.",
+          "The harder problem is knowing whether answers are right. Live data often comes without the correct answer attached. The course suggests asking people to label some examples, watching what users report, and giving a new version of the model only a share of the requests before switching everyone."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-surveiller-une-application.jpg",
+      "alt": "An office with rows of screens and a large wall display showing network maps",
+      "legende": "A network operations center at Indiana University",
+      "auteur": "Alan Levine from United States",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:NOC-IUPUI.jpg",
+      "cadrage": "50% 50%"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "What to record once real people rely on it.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "puces-graphiques",
@@ -2777,23 +2836,113 @@
   },
   {
     "id": "cout-d-une-requete",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "What one request costs",
     "domaine": "infrastructures",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Pricing (Anthropic)",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Text generation (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/send-chat-prompts-gemini",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Thinking (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/thinking",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Context caching overview (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "tokens"
+    ],
+    "fiches_liees": [
+      "fenetre-de-contexte",
+      "energie-des-centres"
+    ],
+    "resume": "A company that sells access to a model usually charges by the token, a small piece of text. What you send in has one price and what the model writes has a higher one. The bill for a request is each count multiplied by its price, and long conversations or hidden reasoning can make the counts much larger than they look.",
+    "sections": [
+      {
+        "titre": "Two counts and two prices",
+        "paragraphes": [
+          "Prices are listed per million tokens. On January 1, 2027, Anthropic listed Claude Sonnet 5.6 at $2 for a million tokens read and $10 for a million written. Suppose your request holds 1,000 tokens and the reply 500. Reading costs 0.2 cents, writing costs 0.5 cents, and the total is 0.7 cents.",
+          "Other models have other prices. Sellers change them, which is why the example carries a date."
+        ]
+      },
+      {
+        "titre": "What you don't see on screen",
+        "paragraphes": [
+          "In a chat, your third question does not travel alone. Google's documentation says the earlier messages are sent again with each new one, or are loaded on its own servers, and are billed as input either way. The input cost of each message therefore grows as the conversation gets longer.",
+          "Some models also produce thinking tokens, reasoning written out before the answer. Google says these are billed. A short visible reply can sit on top of a much longer piece of reasoning."
+        ]
+      },
+      {
+        "titre": "Paying less, and comparing fairly",
+        "paragraphes": [
+          "Caching means the provider keeps text it has already processed. Google gives a discount on cached input that a later request reuses, and advises putting large shared material at the start of the request. Keeping or creating a cache can have its own charges.",
+          "A lower price per token does not always mean a lower bill. Anthropic says its models from version 4.7 onward cut text into tokens differently and produce about 30% more of them for the same text than earlier ones, with the exact figure depending on the content. The same request can therefore be counted differently by two models."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-cout-d-une-requete.jpg",
+      "alt": "An old black taxi meter with counters for fares, miles and extras",
+      "legende": "A fare meter in a London taxi at the London Bus Museum in Brooklands",
+      "auteur": "EVERYMAN FILMS LTD (EVERYMAN FILMS LTD) from EVERYMAN FILMS LTD , EVERYMAN FILMS LTD",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:LONDON_TAXI_METER_(8668806724).jpg",
+      "cadrage": "50% 50%"
+    },
+    "schema": {
+      "genre": "etapes",
+      "titre": "Working out the price of a request",
+      "alt": "Four steps to calculate the price of one request, with an example",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Count what goes in",
+            "detail": "Your question, plus any instructions, files and earlier messages. Here 1,000 tokens."
+          },
+          {
+            "nom": "Count what comes out",
+            "detail": "The reply, plus thinking tokens if the model produces them. Here 500 tokens."
+          },
+          {
+            "nom": "Apply each price",
+            "detail": "At $2 and $10 per million tokens, that is 0.2 cents in and 0.5 cents out."
+          },
+          {
+            "nom": "Add them up",
+            "detail": "The request costs 0.7 cents."
+          }
+        ]
+      }
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How the price of a question is worked out.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "energie-des-centres",

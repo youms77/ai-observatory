@@ -1294,5 +1294,137 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-puces-graphiques",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "puces-graphiques",
+    "sources": [
+      {
+        "titre": "The Hardware Lottery (Sara Hooker)",
+        "url": "https://arxiv.org/html/2009.06489v2",
+        "date_publication": "2020-09-14",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM (Narayanan et al.)",
+        "url": "https://arxiv.org/html/2104.04473v5",
+        "date_publication": "2021-04-09",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Introduction to Cloud TPU (Google Cloud)",
+        "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A team has a new kind of model whose calculations keep branching and involve little matrix work. It runs it on a chip built for AI and it is slow. What is the most likely reason?",
+    "choix": [
+      "The chip is built to do large, regular matrix calculations side by side, and this model does not offer them",
+      "The model was never trained on pictures",
+      "The chip can only run models designed by the company that made it",
+      "Any newer chip is slower than an ordinary processor"
+    ],
+    "bonne_reponse": 0,
+    "explication": "GPUs and TPUs gain their speed on work that splits into many similar operations. Google says its TPUs suit matrix-heavy models and do badly with frequent branching. Hooker makes the wider point that an unusual design can look weak because the hardware was tuned for something else.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-cout-d-une-requete",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "cout-d-une-requete",
+    "sources": [
+      {
+        "titre": "Pricing (Anthropic)",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Text generation (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/send-chat-prompts-gemini",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Thinking (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/thinking",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Context caching overview (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "You keep one chat open and ask short questions, one after another, and the replies are short too. Why can the twentieth question cost more than the first?",
+    "choix": [
+      "The earlier messages are processed again with it and billed as input",
+      "The model raises its price per token after a number of questions",
+      "Short questions are charged at the output price",
+      "The model retrains itself after each reply, and you pay for that"
+    ],
+    "bonne_reponse": 0,
+    "explication": "The price per token stays the same. The amount of text processed grows, because the conversation so far goes along with each new message. A cache discount can soften this.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-surveiller-une-application",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "surveiller-une-application",
+    "sources": [
+      {
+        "titre": "Production ML systems: monitoring pipelines (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Introduction to Model Monitoring (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Log requests and responses (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/request-response-logging",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A support chatbot's overall rate of good answers is the same as last month, yet users writing in Spanish complain much more. What should the team do first?",
+    "choix": [
+      "Measure the results for Spanish-language requests separately from the rest",
+      "Wait, since the overall figure shows that nothing has changed",
+      "Retrain at once on whatever data is at hand",
+      "Stop recording requests so that the complaints are not stored"
+    ],
+    "bonne_reponse": 0,
+    "explication": "One overall figure can stay flat while a smaller group gets worse results. Measuring that slice on its own shows whether the complaint is real and how large the gap is, which is needed before choosing a fix.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]
