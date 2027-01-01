@@ -1,5 +1,6 @@
 # prendre.py LARGEUR DOSSIER "Titre|nom" ... : vignette + fiche de licence
 import sys,json,urllib.request,urllib.parse,re,time,os
+sys.stdout.reconfigure(encoding="utf-8")
 W,D=sys.argv[1:3];os.makedirs(D,exist_ok=True)
 H={"User-Agent":"static-site-image-search/1.0"}
 def get(u):

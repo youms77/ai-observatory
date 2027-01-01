@@ -44,8 +44,8 @@ Si une grande entreprise a sorti un nouveau modèle principal ou changé un prix
 ## 6. Choisir les photos
 Les étapes 6 et 7 peuvent avancer en même temps : le vérificateur ne reçoit pas les photos.
 Deux par nouveauté (`<id>` et `<id>-2`), une par modèle.
-1. `python -I outils/commons_categorie.py collecte/photos "nom|Nom de catégorie"`. Une requête toutes les trois secondes ; en cas d'erreur 429, attends et réessaie plus tard.
-2. `python -I outils/photo_commons.py 1920 collecte/photos "Titre exact.jpg|<id>"`.
+1. Écris `collecte/photos/demandes.txt`, une ligne par photo voulue : `nom|Catégorie Commons;Autre catégorie`. Puis `python outils/planche_photos.py chercher collecte/photos/essai collecte/photos/demandes.txt`, en arrière-plan : compte dix secondes environ par photo. Le programme écrit des planches de candidats numérotés.
+2. Regarde les planches, écris `collecte/photos/choix.txt` (`<id>|nom numéro`, et `<id>-2|…` pour la seconde), puis `python outils/planche_photos.py prendre collecte/photos/essai collecte/photos/choix.txt`. Une ligne vide sur une planche : essaie une autre catégorie. Ne lance jamais deux téléchargements en même temps.
 3. Regarde l'image : on doit deviner l'actualité sans lire. Pas de photo prise dans une situation privée.
 4. `python -m agents --photo <id>` donne le crédit à copier ; ajoute `alt` et `legende` (ce qu'on voit, le lieu, l'année).
 

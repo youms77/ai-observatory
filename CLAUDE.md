@@ -67,4 +67,4 @@ Base : `src/styles/00-base.css`. L'esprit est celui d'un site d'information, jam
 - Tous les fichiers partagent une seule portée : entourer les constantes propres à une page de `{ }`. Exemple complet : `src/pages/semaine.js`.
 - Outils disponibles (`00-outils.js`, `20-carte-ia.js`) : `D` (données), `$`, `$$`, `ech`, `jour`, `par(fichier, id)`, `publies(f)`, `prevus(f)`, `blocsPrevus(page)`, `nom(x)`, `photo(p)`, `figure(schema)`, `ligneSources(x, lies)`, `suite(xs, titre)`, `trait`, `garde`, `dit(texte, …)`, `FR`, `LOCALE`, `pourcent(v)`, `carteIA(zone, options)`.
 - Un lien `#identifiant` d'une nouveauté, d'une fiche ou d'un modèle ouvre son détail.
-- Photos libres : `python -I outils/photo_commons.py 1920 <dossier> "Titre exact sur Commons.jpg|nom"` ; lecture d'une page web enregistrée : `python -I outils/texte.py fichier.html 0 20000`.
+- Photos libres, pour plusieurs sujets : `python outils/planche_photos.py` (planches de candidats, puis téléchargement des choix). Pour une seule : `python -I outils/photo_commons.py 1920 <dossier> "Titre exact sur Commons.jpg|nom"` ; lecture d'une page web enregistrée : `python -I outils/texte.py fichier.html 0 20000`.
