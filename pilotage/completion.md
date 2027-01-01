@@ -17,6 +17,7 @@
 | fiches-4 | 4 fiches et 4 questions publiées, acceptées du premier coup |
 | fiches-5 | 3 fiches et 4 questions publiées ; `plusieurs-agents` reste « Planned » |
 | fiches-6 | 4 fiches et 4 questions publiées ; la fiche santé corrigée une fois |
+| fiches-7 | 4 fiches et 4 questions publiées ; trois fiches corrigées une fois |
 
 **Test du vérificateur :** réussi du premier coup, cinq erreurs trouvées sur cinq (nombre, date, nom, cause inventée, affirmation d'éditeur).
 **Consommation du pilote :** rédacteur 69 000 tokens, chaque passage du vérificateur 30 000. Soit environ 130 000 par lot de deux fiches.
@@ -35,6 +36,7 @@
 - Opinion publique (Pew) : valeurs recopiées à la main depuis le graphique, puis relues.
 - Comparaison des outils d'agents : uniquement les pages des quatre éditeurs, aucun test extérieur. Gemini CLI, prévu au plan, est remplacé par Antigravity CLI : Google a cessé de servir les particuliers sur l'ancien outil le 18 juin 2026.
 - Modèles ouverts : tailles et promesses tirées des pages des éditeurs sur Hugging Face.
+- Droit d'auteur : les règles de l'Union européenne, du Japon et du Royaume-Uni sont tirées du rapport américain de mai 2025, pas des lois elles-mêmes. Les jugements rendus depuis ne sont pas couverts ; la fiche le dit.
 
 ## Points fragiles
 - La page des tarifs de Gemini CLI ne disait pas que le service était fermé aux particuliers. C'est le vérificateur qui l'a signalé : une source officielle peut être périmée.

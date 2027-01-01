@@ -1832,23 +1832,108 @@
   },
   {
     "id": "score-de-credit",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Credit scoring",
     "domaine": "predictifs",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "What's in your credit score? (myFICO)",
+        "url": "https://www.myfico.com/credit-education/whats-in-your-credit-score",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Equality of Opportunity in Supervised Learning (Hardt, Price and Srebro)",
+        "url": "https://arxiv.org/abs/1610.02413",
+        "date_publication": "2016-10-07",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Deep Generative Models for Reject Inference in Credit Scoring (Mancisidor et al.)",
+        "url": "https://arxiv.org/abs/1904.11376",
+        "date_publication": "2019-04-12",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia",
+      "regression-et-classification"
+    ],
+    "fiches_liees": [
+      "biais-et-equite",
+      "derive-des-donnees"
+    ],
+    "resume": "A credit score turns your record with loans and cards into one number that a lender reads when you ask to borrow. Scoring models built only from accepted requests can be skewed, because nobody knows how the refused people would have repaid. A rule that never looks at race can still treat groups unequally.",
+    "sections": [
+      {
+        "titre": "What goes into one number",
+        "paragraphes": [
+          "You ask a bank for a loan. It may look at a score calculated from your credit report, which is a record of your accounts and of how you paid them. FICO makes such scores, which are widely used in the United States. Its consumer site groups the data into five categories. Payment history counts for 35% and amounts owed for 30%. Length of credit history counts for 15%, new credit and the mix of credit types for 10% each. The company says the weight of each category can differ from one person to another.",
+          "FICO says its score leaves out age, race, sex, salary and where a person lives. A lender may still look at income or your job when it decides. The score is one input to that decision."
+        ]
+      },
+      {
+        "titre": "The people a model never sees",
+        "paragraphes": [
+          "A scoring model learns from past loans: who paid back and who did not. A lender can only watch that happen for loans it granted. For a refused request, the outcome is unknown.",
+          "This can skew the model. Trying to guess how the refused applicants would have repaid is called reject inference. In 2019 Rogelio Mancisidor and coauthors proposed a method for it, and reported that in their experiments it did better than the models they compared it with."
+        ]
+      },
+      {
+        "titre": "Leaving race out does not settle fairness",
+        "paragraphes": [
+          "Moritz Hardt, Eric Price and Nathan Srebro studied 301,536 US credit scores from 2003. They counted a person as in default after failing to pay a debt for at least 90 days on at least one account, over the following 18 to 24 months.",
+          "Then they simulated a lender that uses the same score cut-off for everyone. Black borrowers who would have repaid were much less likely to qualify than white or Asian borrowers who would have repaid. The scores also predicted repayment less accurately for minority groups than for white people. The authors propose a test that compares, group by group, the share of reliable borrowers who get a loan. They warn that passing it is no proof that a system is fair."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "From payments to a decision",
+      "alt": "Four steps from a credit report to a lender's decision",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Credit report",
+            "detail": "It records accounts, payments made on time and payments missed."
+          },
+          {
+            "nom": "Score",
+            "detail": "A formula turns the report into one number. It changes when the report changes."
+          },
+          {
+            "nom": "Decision",
+            "detail": "The lender reads the score and may add other facts, such as income."
+          },
+          {
+            "nom": "Repayment",
+            "detail": "If the loan is granted, the way it is paid goes into the record."
+          }
+        ]
+      }
+    },
+    "image": {
+      "fichier": "images/fiche-score-de-credit.jpg",
+      "alt": "Several bank cards spread like a fan on a dark table",
+      "legende": "Payment cards laid out on a table",
+      "cadrage": "50% 60%",
+      "auteur": "Yuri Samoilov",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Bunch_of_credit_cards_(49860171753).jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How past repayments are used to judge a new request.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "derive-des-donnees",
@@ -2825,42 +2910,155 @@
   },
   {
     "id": "ia-et-emploi",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "AI and jobs",
     "domaine": "economie",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Generative AI and Jobs: A Refined Global Index of Occupational Exposure (ILO)",
+        "url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure",
+        "date_publication": "2025-05-20",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models (Eloundou et al.)",
+        "url": "https://arxiv.org/abs/2303.10130",
+        "date_publication": "2023-03-17",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Generative AI at Work (Brynjolfsson, Li and Raymond)",
+        "url": "https://arxiv.org/abs/2304.11771",
+        "date_publication": "2023-04-23",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "agent-et-limites",
+      "droits-d-auteur"
+    ],
+    "resume": "A job is made of many tasks. Studies ask which of them generative AI, the kind of software behind chatbots, could change. One world estimate finds that one worker in four is in a job with some exposure. Exposure describes what could happen. It does not count jobs lost.",
+    "sections": [
+      {
+        "titre": "Counting tasks",
+        "paragraphes": [
+          "A person in customer support reads a question, looks up an account, writes a reply and calms an upset client. A program may help with some of these and not with others. So researchers look at jobs task by task.",
+          "In 2023 Tyna Eloundou and coauthors did this for the United States. People and the model GPT-4 judged whether a large language model, a program that writes text, could halve the time a task takes without lowering quality, either directly or through software built on it. Such a task was called exposed. In a measure that gives half weight to the tasks needing extra software, the authors estimated that about 80% of workers have at least 10% of their tasks exposed, and about 19% have at least half. The word does not say whether the model helps the worker or replaces them, and the authors gave no date by which any of this would happen."
+        ]
+      },
+      {
+        "titre": "A world estimate",
+        "paragraphes": [
+          "In May 2025 the International Labour Organization, a UN agency, published an index built from a survey of workers, discussions among experts and predictions by an AI model. It finds that one worker in four worldwide is in an occupation with some exposure to generative AI, and 3.3% of employment is in the most exposed category. That category holds 4.7% of employed women and 2.4% of employed men. Exposure is higher in rich countries, and clerical jobs rank highest.",
+          "Because most occupations contain tasks that still need a person, the ILO expects jobs to be transformed more than removed. This is its judgment about what is likely."
+        ]
+      },
+      {
+        "titre": "One workplace, measured",
+        "paragraphes": [
+          "Erik Brynjolfsson, Danielle Li and Lindsey Raymond followed 5,172 support agents at a large software company as it introduced a chat assistant that suggests replies. Agents with the assistant resolved 15% more issues per hour on average.",
+          "The average hides a split. Less experienced agents became faster and did better work. The most experienced gained a little speed and lost a little quality. This is one company and one kind of work, so it cannot tell you what happens to another job, or to the number of jobs in a country."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-ia-et-emploi.jpg",
+      "alt": "A woman wearing a headset looks at a computer screen at her desk",
+      "legende": "An operator at a customer service center",
+      "cadrage": "50% 45%",
+      "auteur": "MÁV Zrt.",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Callcenter03.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Which tasks change, and what the studies can and cannot show.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "droits-d-auteur",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Copyright and training",
     "domaine": "economie",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Copyright and Artificial Intelligence (U.S. Copyright Office)",
+        "url": "https://www.copyright.gov/ai/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Copyright and Artificial Intelligence, Part 3: Generative AI Training, pre-publication version (U.S. Copyright Office)",
+        "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf",
+        "date_publication": "2025-05-09",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia",
+      "donnees-apprentissage"
+    ],
+    "fiches_liees": [
+      "modeles-de-diffusion",
+      "ia-et-emploi"
+    ],
+    "resume": "AI models learn from large amounts of text, images and other works, many of them protected by copyright. Whether this needs the owner's permission depends on the country. In the United States it turns on a rule called fair use, judged case by case. In May 2025 the US Copyright Office said some training is likely to qualify and some is not.",
+    "sections": [
+      {
+        "titre": "Copies are made along the way",
+        "paragraphes": [
+          "A novelist's book is online, and a company wants its model to learn from it. To build a training set, developers download works, move them, convert them and keep edited versions. The US Copyright Office says these steps make copies, which is something copyright reserves to the owner. The argument is about whether the law excuses it."
+        ]
+      },
+      {
+        "titre": "The United States and fair use",
+        "paragraphes": [
+          "Fair use is a US rule that allows some uses without permission. It is written in section 107 of the Copyright Act of 1976. A court weighs four things: the purpose of the use, the kind of work, how much was taken, and the effect on the market for the work.",
+          "The Office's report of May 9, 2025 gives no verdict on any particular case. It expects that a model used for analysis or research is unlikely to replace the works it learned from. It says that commercial use of huge collections to produce content competing with those works goes beyond fair use, especially when the works were obtained illegally. It also noted that licensing deals were appearing and saw no need yet for the government to step in.",
+          "The report was released as a pre-publication version, and dozens of lawsuits were pending at the time. It does not cover what courts have decided since."
+        ]
+      },
+      {
+        "titre": "Other countries, other rules",
+        "paragraphes": [
+          "The same report describes rules elsewhere. A European Union directive of 2019 allows text and data mining, meaning the automated analysis of digital material. Research organizations may do it for science on works they can lawfully access. Others may too, unless the owner has reserved the right in an appropriate way, such as a signal that machines can read for online content. The EU AI Act of 2024 requires model makers to have a policy for respecting these reservations. How all this applies to generative AI was still disputed.",
+          "In Japan, the law as amended up to 2024 allows use for AI development when the aim is not to enjoy what the work expresses, unless it would unreasonably harm the owner. The United Kingdom had a narrower exception, dating from 1988, limited to non-commercial research."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-droits-d-auteur.jpg",
+      "alt": "A hand turns the page of an open publication lying in a book scanner",
+      "legende": "A document being digitized on a book scanner at the National Library of the Czech Republic",
+      "cadrage": "50% 45%",
+      "auteur": "Skot",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Book_scanner_digitization_National_library_of_the_Czech_republic.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "The dispute over the works used to train models.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   }
 ]

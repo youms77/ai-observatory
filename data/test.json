@@ -1218,5 +1218,81 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-ia-et-emploi",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "ia-et-emploi",
+    "sources": [
+      {
+        "titre": "Generative AI and Jobs: A Refined Global Index of Occupational Exposure (ILO)",
+        "url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure",
+        "date_publication": "2025-05-20",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models (Eloundou et al.)",
+        "url": "https://arxiv.org/abs/2303.10130",
+        "date_publication": "2023-03-17",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Generative AI at Work (Brynjolfsson, Li and Raymond)",
+        "url": "https://arxiv.org/abs/2304.11771",
+        "date_publication": "2023-04-23",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A study reports that half the tasks in an occupation are exposed to AI. What can you conclude?",
+    "choix": [
+      "Half the people in that occupation will lose their job",
+      "AI could change how much of the work is done, but the figure alone does not say what happens to the jobs",
+      "The other half of the tasks will never be affected"
+    ],
+    "bonne_reponse": 1,
+    "explication": "Exposure measures what the technology might do to a task. Whether workers are helped or replaced, and when, is a separate question.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-droits-d-auteur",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "droits-d-auteur",
+    "sources": [
+      {
+        "titre": "Copyright and Artificial Intelligence (U.S. Copyright Office)",
+        "url": "https://www.copyright.gov/ai/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Copyright and Artificial Intelligence, Part 3: Generative AI Training, pre-publication version (U.S. Copyright Office)",
+        "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf",
+        "date_publication": "2025-05-09",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "Under the EU directive of 2019, a photographer does not want a company to mine the pictures on her website. What does the rule let her do?",
+    "choix": [
+      "Nothing, because anything online may be mined",
+      "Reserve that right with a signal that machines can read",
+      "Rely on the US rule of fair use"
+    ],
+    "bonne_reponse": 1,
+    "explication": "The general exception applies unless the owner has reserved the right. A separate exception for research organizations has its own conditions, and other countries follow other rules.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]
