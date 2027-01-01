@@ -633,25 +633,84 @@
   },
   {
     "id": "modeles-ouverts",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "page": "modeles",
     "titre": "Open models",
     "ordre": 1,
-    "genre": "module",
-    "sources": [],
+    "genre": "tableau",
+    "contenu": {
+      "introduction": "The makers of these models let anyone download them. You can run one on your own machines, so your text does not have to leave them. Size is counted in parameters, the numbers a model adjusts during training, and a larger model needs more powerful equipment.",
+      "colonnes": [
+        "Size",
+        "License",
+        "Worth knowing"
+      ],
+      "lignes": [
+        {
+          "nom": "Qwen4-35B-A3B (Qwen)",
+          "valeurs": [
+            "35 billion parameters, 3 billion of them used at a time, plus 22 billion in add-on parts",
+            "Apache 2.0",
+            "Its makers say it can take in a text of a million tokens (pieces of words)."
+          ]
+        },
+        {
+          "nom": "DeepSeek-V4.1-Flash-1214 (DeepSeek)",
+          "valeurs": [
+            "552 billion parameters, 16 billion of them used at a time when writing, plus 196 billion in a memory add-on",
+            "MIT",
+            "DeepSeek says it matches open models several times its size, and that it is still behind the best closed ones."
+          ]
+        },
+        {
+          "nom": "Mistral Large 4 (Mistral)",
+          "valeurs": [
+            "About 1 trillion parameters, 52 billion of them used at a time",
+            "Mistral's own open license. A company that wants to sell access to the model needs a separate agreement.",
+            "Mistral says it speaks more than 160 languages."
+          ]
+        }
+      ],
+      "note": "The figures and claims come from the makers' own pages on Hugging Face, a site where models are shared, as read on January 1, 2027. The sizes given for DeepSeek are those of the first V4.1-Flash, which the 1214 version builds on. Apache 2.0 and MIT are two widely used licenses that allow commercial use."
+    },
+    "sources": [
+      {
+        "titre": "Qwen4-35B-A3B (Hugging Face)",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "DeepSeek-V4.1-Flash-1214 (Hugging Face)",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "DeepSeek-V4.1-Flash, first version (Hugging Face)",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Mistral Large 4 (Hugging Face)",
+        "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "DeepSeek, Qwen and Mistral: models you can download and run yourself.",
-      "source_envisagee": "The makers’ model pages",
-      "frequence": "With each new version"
-    }
+    ]
   },
   {
     "id": "comparaison-par-tache",

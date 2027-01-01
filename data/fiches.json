@@ -1492,23 +1492,88 @@
   },
   {
     "id": "ecrire-un-prompt",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Writing a good prompt",
     "domaine": "ingenierie",
-    "sources": [],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "fenetre-de-contexte",
+      "fine-tuning",
+      "hallucinations"
+    ],
+    "resume": "A prompt is the text you give a model. Saying who the answer is for, what kind of document you want and what it should achieve tends to get a better reply. Adding examples can help too. Even a careful prompt does not guarantee a correct answer.",
+    "sections": [
+      {
+        "titre": "From vague to clear",
+        "paragraphes": [
+          "Google's writing course gives the example \"Describe the Carambola app\". The model has to guess who is reading. \"Describe the Carambola app to new hires on my team responsible for maintaining the app\" leaves much less to guess.",
+          "The course also advises naming the kind of document, such as an email, and what the reader should be able to do after reading it. A test it suggests: if you gave the same request to a person, would they know what you are asking for?"
+        ]
+      },
+      {
+        "titre": "Give material and examples",
+        "paragraphes": [
+          "A model cannot know about the code you wrote this morning unless you put it in the prompt or attach it. You can also ask it to use only the text you supply, which Google says can reduce made-up answers.",
+          "Examples show the form you expect. If you write \"plum: drupe\", \"pear: pome\" and then \"lemon:\", the model can see that you want the type of fruit. This is called few-shot prompting. In 2020, OpenAI researchers reported that their model GPT-3 correctly answered 64.3% of one set of trivia questions with no example, 68.0% with one, and 71.2% with as many as they could fit in the prompt, usually 10 to 100. The same paper lists tasks where examples still did not get it very far."
+        ]
+      },
+      {
+        "titre": "Check, then revise",
+        "paragraphes": [
+          "The first prompt rarely gives the ideal result, so adjust it and try again. Read the answer with care, since it can contain factual errors. When a reply is very good but not perfect, Google's course notes that editing it yourself can be quicker than rewriting the prompt again."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Using large language models in technical writing, Technical Writing Two (Google)",
+        "url": "https://developers.google.com/tech-writing/two/llms",
+        "date_publication": "2025-09-30",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Fine-tuning, distillation, and prompt engineering, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+        "date_publication": "2025-12-03",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Language Models are Few-Shot Learners (Brown et al.)",
+        "url": "https://arxiv.org/html/2005.14165v4",
+        "date_publication": "2020-05-28",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-ecrire-un-prompt.jpg",
+      "alt": "A woman, head resting on one hand, writes at a wooden table in front of a window",
+      "legende": "Looking for the right words",
+      "auteur": "Aidan Meyer aidanjjmeyer",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Aidan_Meyer_2017-01-03_(Unsplash).jpg",
+      "cadrage": "50% 45%"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Giving a model clear instructions and useful examples.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "surveiller-une-application",
