@@ -11,8 +11,9 @@
 - **Pour mettre à jour :** l'utilisateur dit « mets à jour » ; suivre `.claude/skills/mets-a-jour/SKILL.md`.
 - **Relecture demandée** pour la première semaine réelle (lot 3). Retirer cette ligne ensuite.
 - Collecte du 2027-01-01 : 20 sujets en attente de tri dans `collecte/sujets.json`, sur l'ordinateur seulement.
-- **Site complété sur la branche `completer`, pas encore en ligne.** L'utilisateur relit, puis dit « publie » : suivre la fin de `.claude/skills/complete-le-site/SKILL.md`. Bilan et décisions à relire : `pilotage/completion.md`.
-- Plus aucun élément « Planned ». Deux cartes retirées : rapport du Forum économique mondial, bilan du mois (raisons dans `pilotage/plan-completion.md`).
+- **Site complété et bilingue, en ligne depuis le 2027-01-01**, avec l'accord de l'utilisateur. Décisions à relire : `pilotage/completion.md`.
+- Le portfolio de l'utilisateur présente le site : fiche `project.json`, à la racine.
+- Plus aucun élément « Planned ». Le rapport du Forum économique mondial est publié (PDF fourni par l'utilisateur). Une carte retirée : bilan du mois.
 - Site en anglais et en français (`langues.py`, `data/fr/`, `src/fr.json`). Bleu plus foncé à l'essai : commit `811371c`.
 - À la première mise à jour : Gemini 4 Carbon (Google) figure dans le classement Arena mais pas dans la page Models ; vérifier.
 - Tri : l'utilisateur choisit lui-même ce qu'il garde, au ressenti. Proposer varié, ne pas deviner son métier.
@@ -23,8 +24,8 @@
 | 0 | Dépôt git, `agents/`, configuration, journal | Fait |
 | 1 | Collecte et doublons | Fait : 20 sujets, puis 0 à la seconde exécution |
 | 2 | Procédure « mets à jour », publication contrôlée, site en ligne | Fait, pas encore essayée sur une vraie semaine |
-| Compléter | 33 fiches et leurs questions, 6 mesures, page AI agents, page Models, quiz qui se souvient, état des sources | Fait sur `completer`, à publier |
-| Français | Version française complète, bouton de langue, traduction contrôlée à chaque construction | Fait sur `completer`, à publier |
+| Compléter | 33 fiches et leurs questions, 6 mesures, page AI agents, page Models, quiz qui se souvient, état des sources | En ligne |
+| Français | Version française complète, bouton de langue, traduction contrôlée à chaque construction | En ligne |
 | 3 à 6 | Voir `passage-v2/PROMPT_V2.md` | À faire |
 
 **Décisions de la V2 (2027-01-01)**

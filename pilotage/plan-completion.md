@@ -47,7 +47,7 @@ Réglé le 2027-01-01 : plus aucun élément « Planned ».
 |---|---|
 | GPT-6.3 Astra, en nouveauté | Publié |
 | Comparison by task | Publié avec le jeu de données ouvert d'Arena (CC BY 4.0) |
-| World Economic Forum report | Carte retirée. Le site refuse les robots ; à traiter si l'utilisateur colle le texte de la page |
+| World Economic Forum report | Publié à partir du PDF fourni par l'utilisateur |
 | The month in review | Carte retirée. À proposer après un mois de nouveautés |
 
 ## Retiré : l'analyse spatiale

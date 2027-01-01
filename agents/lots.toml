@@ -61,5 +61,5 @@ blocs = ["modeles-ouverts", "evolution-des-prix"]
 [hors-lots]
 titre = "Traités à part"
 blocs = ["comparaison-par-tache"]
-nouvelles = ["gpt-6-3-astra-sortie"]
-raisons = { comparaison-par-tache = "publiée le 2027-01-01 avec les votes d'Arena", gpt-6-3-astra-sortie = "publiée le 2027-01-01" }
+nouvelles = ["gpt-6-3-astra-sortie", "wef-emploi-2027"]
+raisons = { comparaison-par-tache = "publiée le 2027-01-01 avec les votes d'Arena", gpt-6-3-astra-sortie = "publiée le 2027-01-01", wef-emploi-2027 = "publiée le 2027-01-01, rapport fourni en PDF par l'utilisateur" }

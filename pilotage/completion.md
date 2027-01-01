@@ -26,7 +26,7 @@
 **Contrôle final :** un vérificateur neuf a relu deux fiches, une mesure et un bloc déjà publiés, sans trouver d'écart. Les 8 pages et toutes les fiches ont été parcourues à 1280 et 360 px.
 
 ## Restés « Planned »
-Aucun. Deux cartes ont été retirées, avec leur raison, dans « Pas maintenant » de `plan-completion.md`.
+Aucun. Une carte a été retirée, le bilan du mois : raison dans « Pas maintenant » de `plan-completion.md`.
 
 ## Décisions à relire
 - Bleu des liens et du menu plus foncé, à l'essai. Pour revenir : `--accent:#1b4fc4` dans `src/styles/00-base.css`.

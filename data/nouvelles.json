@@ -377,5 +377,69 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "wef-emploi-2027",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "date_collecte": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Big employers now put AI skills at the top of their list",
+    "titre_court": "AI skills lead employers' lists",
+    "domaine": "economie",
+    "date_evenement": "2026-12-03",
+    "importance": "moyenne",
+    "preuve": "confirme_tiers",
+    "fiches_liees": [
+      "ia-et-emploi"
+    ],
+    "modeles_lies": [],
+    "sources": [
+      {
+        "titre": "Future of Jobs Report 2027 (World Economic Forum)",
+        "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/",
+        "date_publication": "2026-12-03",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Report: AI leads the forces reshaping work (DC Velocity)",
+        "url": "https://www.dcvelocity.com/editorial/featured/report-ai-leads-the-forces-reshaping-work",
+        "date_publication": "2026-12-08",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "images": {
+      "grande": {
+        "fichier": "images/wef-emploi-2027.jpg",
+        "alt": "Two smiling young men and a young woman holding papers talk with an exhibitor across a stand at a busy job fair",
+        "legende": "A job fair at the Bella Center in Copenhagen, in 2022",
+        "auteur": "News Oresund",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:20220309_Jobmesse_Bella_Center_50A9909_(51988961277).jpg",
+        "cadrage": "50% 35%"
+      },
+      "seconde": {
+        "fichier": "images/wef-emploi-2027-2.jpg",
+        "alt": "Three young people sit around a wooden table, two of them with laptops open in front of them",
+        "legende": "A training workshop of the Yakro wiki club, in 2024",
+        "auteur": "Akouame53",
+        "licence": "CC0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "page": "https://commons.wikimedia.org/wiki/File:Atelier_de_formation_club_wiki_yakro.jpg",
+        "cadrage": "50% 50%"
+      }
+    },
+    "resume": "In a World Economic Forum survey of more than 1,500 large employers, 53% name AI literacy, or being at ease with AI tools, as a core skill for their staff in 2027. No other skill ranks higher. The same employers expect AI to create about as many jobs as it removes by 2032. These are forecasts by company leaders, and small businesses weren't asked.",
+    "article": [
+      "The Forum asked employers to pick the skills their staff need today from a list of 34. AI literacy came first with 53%, just ahead of AI, automation and data application, a more technical group of skills, with 52%. Resilience and flexibility follow with 46%, then analytical thinking with 45%. Programming moved the other way: 13% call it a core skill, down from 17% in the previous edition. Looking ahead to 2032, 82% expect AI literacy to matter even more.",
+      "On jobs, the report estimates that AI will create 19 million and remove 18 million by 2032, more movement than any other trend it studied. The near balance hides a lot of change, because the people who lose a job aren't always the ones who can take a new one. The figures come from what executives told the Forum between May and September 2026, combined with world employment data. The survey was aimed at companies with at least 500 employees, so it says nothing about small firms or informal work, meaning jobs outside official registration."
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]
