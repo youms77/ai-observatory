@@ -324,5 +324,175 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-temperature",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "temperature",
+    "sources": [
+      {
+        "titre": "Introduction to Large Language Models, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/resources/intro-llms",
+        "date_publication": "2026-01-09",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "The Curious Case of Neural Text Degeneration (Holtzman et al.)",
+        "url": "https://arxiv.org/html/1904.09751v2",
+        "date_publication": "2019-04-22",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Using large language models in technical writing, Technical Writing Two (Google)",
+        "url": "https://developers.google.com/tech-writing/two/llms",
+        "date_publication": "2025-09-30",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A model keeps giving the same wrong date. Someone lowers the temperature to fix it. What should they expect?",
+    "choix": [
+      "The date becomes correct, because the model takes fewer risks",
+      "The answers vary less, and the wrong date may come up even more often",
+      "The model looks the date up before answering"
+    ],
+    "bonne_reponse": 1,
+    "explication": "A low temperature favors what the model already finds likely. It adds no information, so a likely mistake stays likely.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-fenetre-de-contexte",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "fenetre-de-contexte",
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Introduction to Large Language Models, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/resources/intro-llms",
+        "date_publication": "2026-01-09",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Lost in the Middle: How Language Models Use Long Contexts (Liu et al.)",
+        "url": "https://arxiv.org/html/2307.03172v3",
+        "date_publication": "2023-07-06",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A long report fits inside a model's context window. The one sentence you need is halfway through, and the answer comes back wrong. What is a plausible reason?",
+    "choix": [
+      "Models often use information in the middle of a long input less well",
+      "The model only reads the first page of any input",
+      "Anything inside the window is used perfectly, so the report must be wrong"
+    ],
+    "bonne_reponse": 0,
+    "explication": "A 2023 study found that models often did better when the useful passage was near the start or end. Fitting in the window does not mean being used well.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-hallucinations",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "hallucinations",
+    "sources": [
+      {
+        "titre": "Why Language Models Hallucinate (Kalai et al.)",
+        "url": "https://arxiv.org/html/2509.04664v1",
+        "date_publication": "2025-09-04",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A test gives one point for a right answer and zero for both a wrong answer and \"I don't know\". What does it encourage?",
+    "choix": [
+      "Saying \"I don't know\" when unsure",
+      "Guessing when unsure",
+      "Answering only the easy questions"
+    ],
+    "bonne_reponse": 1,
+    "explication": "A guess can earn a point and costs nothing if it misses. A model tuned to do well on such tests is pushed to guess.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-ecrire-un-prompt",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "ecrire-un-prompt",
+    "sources": [
+      {
+        "titre": "Using large language models in technical writing, Technical Writing Two (Google)",
+        "url": "https://developers.google.com/tech-writing/two/llms",
+        "date_publication": "2025-09-30",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Fine-tuning, distillation, and prompt engineering, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+        "date_publication": "2025-12-03",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Language Models are Few-Shot Learners (Brown et al.)",
+        "url": "https://arxiv.org/html/2005.14165v4",
+        "date_publication": "2020-05-28",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "You ask a model to describe your team's new tool and get a generic answer. Which change is most likely to help?",
+    "choix": [
+      "Add \"please answer well\" to the request",
+      "Say who will read it, what they need to do with it, and paste in the notes about the tool",
+      "Send the same short request with more exclamation marks"
+    ],
+    "bonne_reponse": 1,
+    "explication": "The model can't know about your tool unless you tell it. Naming the reader and the goal leaves it less to guess.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]

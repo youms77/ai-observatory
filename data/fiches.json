@@ -765,43 +765,186 @@
   },
   {
     "id": "hallucinations",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Made-up answers",
     "domaine": "generatifs",
-    "sources": [],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "rag",
+      "temperature",
+      "evaluer-un-modele"
+    ],
+    "resume": "A language model can state something false in the same assured way it states something true. This is called a hallucination. One 2025 paper argues that it follows from how models are trained, and that common tests make it worse by rewarding a guess over \"I don't know\".",
+    "sections": [
+      {
+        "titre": "A birthday, three times wrong",
+        "paragraphes": [
+          "Researchers from OpenAI and Georgia Tech asked a model called DeepSeek-V3 for the birthday of one of the authors, and told it to answer only if it knew. In three separate tries it gave three dates. All were wrong.",
+          "Google's glossary defines a hallucination as output that seems plausible but is factually wrong, presented as a statement about the real world."
+        ]
+      },
+      {
+        "titre": "Why a model guesses",
+        "paragraphes": [
+          "Some things follow patterns, such as spelling, and models rarely get those wrong. A person's birthday follows no pattern. If it appears only once in the training text, the model has little to go on. The authors give a theoretical estimate: if 20% of birthday facts appear exactly once, a freshly trained model should be expected to get at least 20% of birthday questions wrong.",
+          "Their analysis says errors would appear even if the training text contained no mistakes."
+        ]
+      },
+      {
+        "titre": "Tests that reward bluffing",
+        "paragraphes": [
+          "Models are often scored like students on a multiple choice exam: one point for a right answer, nothing for a wrong one or for \"I don't know\". Under that rule, guessing always pays at least as well as admitting doubt. The authors propose stating in the question that wrong answers lose points, and changing the main tests in this way. It is a proposal, and three of its four authors work at OpenAI, which builds these models.",
+          "Giving a model search results does not settle the matter either. The authors say their analysis also applies to models that search before they answer."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Why Language Models Hallucinate (Kalai et al.)",
+        "url": "https://arxiv.org/html/2509.04664v1",
+        "date_publication": "2025-09-04",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-hallucinations.jpg",
+      "alt": "Flat desert where two dark mounds seem to float above water",
+      "legende": "A mirage in the Egyptian desert looks like water",
+      "auteur": "Ashabot",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Desert_mirage,_Egypt.jpg",
+      "cadrage": "50% 40%"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Why a model can state false things with confidence.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "temperature",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Temperature and randomness",
     "domaine": "generatifs",
-    "sources": [],
+    "prerequis": [
+      "tokens"
+    ],
+    "fiches_liees": [
+      "hallucinations",
+      "ecrire-un-prompt"
+    ],
+    "resume": "A language model gives a probability to each possible next piece of text, and one of them is then picked. That pick can involve chance, so the same question may get two different answers. Temperature is the setting that controls how much chance there is.",
+    "sections": [
+      {
+        "titre": "A draw at each step",
+        "paragraphes": [
+          "Take the sentence \"When I hear rain on my roof, I ___ in my kitchen.\" Google's course shows a model giving \"cook soup\" a probability of 9.4% and \"warm up a kettle\" 5.2%, with other endings below them. A program can always take the top one, or it can draw among the likely ones at random.",
+          "A model writes piece by piece. These pieces are called tokens, and a token can be a word or part of a word. If one draw goes another way, the text that follows can go another way too. This is why asking the same thing twice often gives two replies."
+        ]
+      },
+      {
+        "titre": "What the setting changes",
+        "paragraphes": [
+          "Temperature reshapes the probabilities before the draw. A low value gives even more weight to the tokens that were already likely, so the output varies less. A higher value gives rarer tokens a better chance, and the output varies more. Google notes that the right value depends on what the application is for."
+        ]
+      },
+      {
+        "titre": "Where turning the dial stops helping",
+        "paragraphes": [
+          "A low temperature has a cost. Ari Holtzman and colleagues, who studied how machines generate text, found that always chasing the most probable words can give bland text that repeats itself. In their tests with a model called GPT-2, lowering the temperature also increased repetition. Drawing freely from all the probabilities had the opposite problem: the text drifted into nonsense. They proposed another method, which draws only among the most probable tokens.",
+          "The setting also adds no knowledge. It changes how the model chooses among its own probabilities. If the likeliest continuation is wrong, a low temperature will pick that wrong one more often."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "How the next word is picked",
+      "alt": "Four steps from probabilities to the chosen token",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Score the options",
+            "detail": "The model gives a probability to each possible next token."
+          },
+          {
+            "nom": "Apply the temperature",
+            "detail": "Low values favor the likely tokens more. High values even things out."
+          },
+          {
+            "nom": "Draw one",
+            "detail": "A token is picked, with some chance involved."
+          },
+          {
+            "nom": "Start again",
+            "detail": "The picked token joins the text, and the model scores the next one."
+          }
+        ]
+      }
+    },
+    "sources": [
+      {
+        "titre": "Introduction to Large Language Models, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/resources/intro-llms",
+        "date_publication": "2026-01-09",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "The Curious Case of Neural Text Degeneration (Holtzman et al.)",
+        "url": "https://arxiv.org/html/1904.09751v2",
+        "date_publication": "2019-04-22",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Using large language models in technical writing, Technical Writing Two (Google)",
+        "url": "https://developers.google.com/tech-writing/two/llms",
+        "date_publication": "2025-09-30",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-temperature.jpg",
+      "alt": "White dice with colored dots scattered on a dark cloth",
+      "legende": "Dice, a familiar source of chance",
+      "auteur": "P2u111",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lots_of_dice_01.jpg",
+      "cadrage": "50% 50%"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Why the same question can get two different answers.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "tokens",
@@ -878,23 +1021,81 @@
   },
   {
     "id": "fenetre-de-contexte",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "The context window",
     "domaine": "langage",
-    "sources": [],
+    "prerequis": [
+      "tokens"
+    ],
+    "fiches_liees": [
+      "rag",
+      "memoire-des-agents"
+    ],
+    "resume": "The context window is the amount of text a model can process in one request, counted in tokens. A larger window lets you give it more to work from. It does not follow that the model uses every part of that text equally well.",
+    "sections": [
+      {
+        "titre": "Counting what goes in",
+        "paragraphes": [
+          "Suppose you want a model to answer questions about a long contract. The contract has to go into the request, which is called the prompt, along with your question. Models measure that text in tokens, which are words or pieces of words. In English, Google's course puts 400 tokens at roughly 300 words.",
+          "With a larger window, the model can take in more information and use it to keep its answers consistent."
+        ]
+      },
+      {
+        "titre": "Lost in the middle",
+        "paragraphes": [
+          "In 2023, Nelson Liu and colleagues tested what happens when the useful passage moves around inside a long input. The models often did best when it sat at the start or at the end, and clearly worse when it was in the middle. This also happened with models built for long inputs. In one test, GPT-3.5-Turbo did worse with the answer buried in the middle of several documents than with no documents at all.",
+          "These results come from models of that period. Newer ones may behave differently, so a large advertised window is worth testing on your own documents before you rely on it."
+        ]
+      },
+      {
+        "titre": "More text is a trade-off",
+        "paragraphes": [
+          "Adding material can help, because the answer may be in it. It also gives the model more to sift through. In a study that fetched Wikipedia passages to answer questions, going from 20 passages to 50 improved the two models tested by only about 1 to 1.5%."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Introduction to Large Language Models, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/resources/intro-llms",
+        "date_publication": "2026-01-09",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Lost in the Middle: How Language Models Use Long Contexts (Liu et al.)",
+        "url": "https://arxiv.org/html/2307.03172v3",
+        "date_publication": "2023-07-06",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-fenetre-de-contexte.jpg",
+      "alt": "A woman reads a handwritten register on the screen of a microfilm reader",
+      "legende": "A microfilm reader shows one part of a long reel at a time",
+      "auteur": "Valerie from Atlanta",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2011_microfilm_reader_5416631525.jpg",
+      "cadrage": "50% 40%"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How much text a model can take into account at once.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "classification-images",
