@@ -646,5 +646,173 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-classification-images",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "classification-images",
+    "sources": [
+      {
+        "titre": "ImageNet Large Scale Visual Recognition Challenge (Russakovsky et al.)",
+        "url": "https://arxiv.org/html/1409.0575",
+        "date_publication": "2014-09-01",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Visualizing and Understanding Convolutional Networks (Zeiler and Fergus)",
+        "url": "https://arxiv.org/html/1311.2901",
+        "date_publication": "2013-11-12",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "ImageNet-trained CNNs are biased towards texture (Geirhos et al.)",
+        "url": "https://arxiv.org/html/1811.12231",
+        "date_publication": "2018-11-29",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Do ImageNet Classifiers Generalize to ImageNet? (Recht et al.)",
+        "url": "https://arxiv.org/abs/1902.10811",
+        "date_publication": "2019-02-13",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A classifier is shown a picture with the outline of a cat and the skin of an elephant, and answers elephant. What does this suggest?",
+    "choix": [
+      "It has never been shown a cat",
+      "It relies more on surface texture than on outline",
+      "The picture is too small for any network to read",
+      "Someone wrote a rule saying grey things are elephants"
+    ],
+    "bonne_reponse": 1,
+    "explication": "Geirhos and colleagues found that networks trained on ImageNet leaned on texture, while people mostly went by shape. Nobody gave the network such a rule.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-reconnaissance-vocale",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "reconnaissance-vocale",
+    "sources": [
+      {
+        "titre": "Robust Speech Recognition via Large-Scale Weak Supervision (Radford et al.)",
+        "url": "https://arxiv.org/html/2212.04356",
+        "date_publication": "2022-12-06",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Careless Whisper: Speech-to-Text Hallucination Harms (Koenecke et al.)",
+        "url": "https://arxiv.org/html/2402.08021",
+        "date_publication": "2024-02-12",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A transcript of an interview with many long silences contains a clear, fluent sentence about a knife. What is the sensible reaction?",
+    "choix": [
+      "Trust it, since fluent sentences come from clear audio",
+      "Check it against the recording, because the model may have invented it",
+      "Assume the speaker whispered it during a silence",
+      "Delete every sentence that follows a pause"
+    ],
+    "bonne_reponse": 1,
+    "explication": "Koenecke and colleagues found that Whisper sometimes wrote sentences absent from the audio, more often where there was little speech. A fluent sentence is no proof that it was said.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-reconnaissance-faciale",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "reconnaissance-faciale",
+    "sources": [
+      {
+        "titre": "FaceNet: A Unified Embedding for Face Recognition and Clustering (Schroff et al.)",
+        "url": "https://arxiv.org/html/1503.03832",
+        "date_publication": "2015-03-12",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "NIST Study Evaluates Effects of Race, Age, Sex on Face Recognition Software (NIST)",
+        "url": "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software",
+        "date_publication": "2019-12-19",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "About Face: A Survey of Facial Recognition Evaluation (Raji and Fried)",
+        "url": "https://arxiv.org/html/2102.00813",
+        "date_publication": "2021-02-01",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A system that searches a large photo collection is set to accept less similar faces as matches. What is the likely trade-off?",
+    "choix": [
+      "It misses fewer true matches but names more wrong people",
+      "It becomes more accurate in every way",
+      "It stops behaving differently across groups of people",
+      "It no longer needs stored photos"
+    ],
+    "bonne_reponse": 0,
+    "explication": "A looser threshold lets through more pairs. That includes pairs of the same person it would have missed, and pairs of strangers. In a search, a wrong match can point suspicion at someone.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-robots-et-perception",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "robots-et-perception",
+    "sources": [
+      {
+        "titre": "Perseverance Rover Components (NASA)",
+        "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "A Survey on Deep Learning Techniques for Stereo-based Depth Estimation (Laga et al.)",
+        "url": "https://arxiv.org/html/2006.02535",
+        "date_publication": "2020-06-01",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Past, Present, and Future of Simultaneous Localization And Mapping (Cadena et al.)",
+        "url": "https://arxiv.org/html/1606.05830",
+        "date_publication": "2016-06-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A robot drives down one of two identical corridors and decides it is back in the first one. What is the risk?",
+    "choix": [
+      "None, because identical places are interchangeable on a map",
+      "The wrong match distorts its map and its idea of where it is",
+      "Its cameras lose the ability to measure distance",
+      "It can no longer count its wheel turns"
+    ],
+    "bonne_reponse": 1,
+    "explication": "This is perceptual aliasing. Recognizing a known place helps correct errors only when the place really is the same.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]

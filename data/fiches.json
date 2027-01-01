@@ -1372,63 +1372,294 @@
   },
   {
     "id": "classification-images",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Recognizing images",
     "domaine": "vision",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "ImageNet Large Scale Visual Recognition Challenge (Russakovsky et al.)",
+        "url": "https://arxiv.org/html/1409.0575",
+        "date_publication": "2014-09-01",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Visualizing and Understanding Convolutional Networks (Zeiler and Fergus)",
+        "url": "https://arxiv.org/html/1311.2901",
+        "date_publication": "2013-11-12",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "ImageNet-trained CNNs are biased towards texture (Geirhos et al.)",
+        "url": "https://arxiv.org/html/1811.12231",
+        "date_publication": "2018-11-29",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Do ImageNet Classifiers Generalize to ImageNet? (Recht et al.)",
+        "url": "https://arxiv.org/abs/1902.10811",
+        "date_publication": "2019-02-13",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "reseaux-de-neurones",
+      "donnees-apprentissage"
+    ],
+    "fiches_liees": [
+      "reconnaissance-faciale",
+      "robots-et-perception",
+      "surapprentissage"
+    ],
+    "resume": "An image classifier is a program that looks at a photo and picks a name from a fixed list, such as cat or truck. Nobody writes rules about whiskers or wheels. The program adjusts itself on many photos that people have labeled, and it can then lean on clues a person would not use.",
+    "sections": [
+      {
+        "titre": "Where the examples come from",
+        "paragraphes": [
+          "Suppose you want software that sorts holiday photos into dogs, boats and bicycles. You first need photos where someone has already written down what is in them. During training, the program guesses, compares its guess with the label and adjusts its internal numbers to be less wrong next time.",
+          "A well known collection of this kind is used in the ImageNet challenge, a contest run yearly from 2010. Its classification task has 1,000 categories and about 1.2 million training photos, gathered from Flickr and search engines. People labeled them by hand, many of them through Amazon Mechanical Turk, an online crowdsourcing service."
+        ]
+      },
+      {
+        "titre": "What the layers pick up",
+        "paragraphes": [
+          "The usual tool was a convolutional network, a neural network that slides small filters over an image and passes the results through a stack of layers. In 2013 Matthew Zeiler and Rob Fergus drew what the layers of one such network responded to.",
+          "An early layer reacted to corners and to places where colors or edges meet. The next one picked up textures such as mesh patterns. Deeper layers reacted to parts like dogs' faces and birds' legs, and the fifth to whole objects."
+        ]
+      },
+      {
+        "titre": "Where it goes wrong",
+        "paragraphes": [
+          "Robert Geirhos and colleagues made pictures that mix two things, for example the outline of a cat filled with elephant skin. People tended to say cat. Networks trained on ImageNet leaned toward elephant, because they relied heavily on texture. Training on versions of the photos repainted in artistic styles pushed a network toward shape and made it cope better with distorted images.",
+          "A high score on the contest's test photos can also flatter a program. In 2019 Benjamin Recht and colleagues gathered new test photos, closely following the original method. Accuracy on ImageNet models dropped by 11% to 14%. The authors suggest the new pictures were slightly harder and the models did not carry over to them."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-classification-images.jpg",
+      "alt": "Two tabby cats sitting near metal food bowls",
+      "legende": "Two cats, the kind of subject a classifier is asked to name",
+      "cadrage": "50% 50%",
+      "auteur": "Clintacc",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Cute_cats_at_home.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How a program learns to name what is in a photo.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "reconnaissance-vocale",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Speech recognition",
     "domaine": "vision",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Robust Speech Recognition via Large-Scale Weak Supervision (Radford et al.)",
+        "url": "https://arxiv.org/html/2212.04356",
+        "date_publication": "2022-12-06",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Careless Whisper: Speech-to-Text Hallucination Harms (Koenecke et al.)",
+        "url": "https://arxiv.org/html/2402.08021",
+        "date_publication": "2024-02-12",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "reseaux-de-neurones"
+    ],
+    "fiches_liees": [
+      "hallucinations",
+      "tokens",
+      "classification-images"
+    ],
+    "resume": "Speech recognition turns a recording into written text, as when you dictate a message to your phone. Recent systems learn this from huge amounts of audio that comes with a transcript. They can be very accurate, but noise and less common languages make them worse, and one of them has been caught writing sentences nobody said.",
+    "sections": [
+      {
+        "titre": "From sound to words",
+        "paragraphes": [
+          "Take Whisper, a model that OpenAI described in 2022. It learned from 680,000 hours of audio paired with text found on the internet. The team filtered out many poor transcripts, including ones that other software had evidently written.",
+          "Whisper works on pieces of 30 seconds. Each piece is first turned into a spectrogram, a table showing how strong each range of pitches is from one instant to the next. One part of the network reads that table. A second part writes the text bit by bit, guided by the sound and by the words it has already written."
+        ]
+      },
+      {
+        "titre": "What makes it harder",
+        "paragraphes": [
+          "Added noise, such as the chatter of a crowded pub, pushes the error rate up as it gets louder. In OpenAI's tests this happened to every model compared, including Whisper, although Whisper held up better than the others under heavy pub noise.",
+          "Language matters too. The more audio Whisper had in a language, the better it did. Its training data leaned heavily toward English, and OpenAI reported that performance was still quite poor in many languages."
+        ]
+      },
+      {
+        "titre": "Sentences that were never spoken",
+        "paragraphes": [
+          "Allison Koenecke and colleagues ran 13,140 short clips through Whisper's online service in 2023. Most transcripts were accurate, but about 1% contained whole phrases or sentences that were not in the audio. Some of them mentioned violence or made up names.",
+          "This happened more often with speakers who have aphasia, a condition that makes speaking difficult, than with the comparison group. Long pauses and stretches without speech went along with the invented text. A later check in December 2023 found that most of the affected clips no longer produced it, though some still did. The authors say users should be told that a transcript can contain invented passages."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "How Whisper writes down a recording",
+      "alt": "Four steps from a recording to written text",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Cut the audio",
+            "detail": "The recording is handled in pieces of 30 seconds."
+          },
+          {
+            "nom": "Make a spectrogram",
+            "detail": "Each piece becomes a table of pitch strength over time."
+          },
+          {
+            "nom": "Read it",
+            "detail": "One part of the network turns the table into an internal summary."
+          },
+          {
+            "nom": "Write",
+            "detail": "Another part produces the text bit by bit."
+          }
+        ]
+      }
+    },
+    "image": {
+      "fichier": "images/fiche-reconnaissance-vocale.jpg",
+      "alt": "A studio microphone against a dark background",
+      "legende": "A studio microphone",
+      "cadrage": "50% 50%",
+      "auteur": "Ben Koorengevel benkoorengevel",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Ben_Koorengevel_2017-03-17_(Unsplash).jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How spoken words become written text.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "reconnaissance-faciale",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Face recognition",
     "domaine": "vision",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "FaceNet: A Unified Embedding for Face Recognition and Clustering (Schroff et al.)",
+        "url": "https://arxiv.org/html/1503.03832",
+        "date_publication": "2015-03-12",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "NIST Study Evaluates Effects of Race, Age, Sex on Face Recognition Software (NIST)",
+        "url": "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software",
+        "date_publication": "2019-12-19",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "About Face: A Survey of Facial Recognition Evaluation (Raji and Fried)",
+        "url": "https://arxiv.org/html/2102.00813",
+        "date_publication": "2021-02-01",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "classification-images"
+    ],
+    "fiches_liees": [
+      "biais-et-equite",
+      "donnees-apprentissage",
+      "classification-images"
+    ],
+    "resume": "Face recognition software measures how alike two face photos are. It can check that you are who you claim to be, or search a collection of photos for a match. Errors happen in both cases and do not fall equally on everyone. It is also contested because a face can be captured and stored without the person agreeing.",
+    "sections": [
+      {
+        "titre": "Turning a face into numbers",
+        "paragraphes": [
+          "Think of a phone that unlocks when you look at it. In the approach Google researchers published in 2015, called FaceNet, a network turns each face photo into a short list of numbers. Photos of the same person are meant to get lists that are close together, and photos of different people lists that are far apart.",
+          "The software then measures the distance and compares it with a threshold, a limit chosen in advance. Below the limit it says same person. Moving the limit changes the balance between wrongly accepting a stranger and wrongly turning away the right person."
+        ]
+      },
+      {
+        "titre": "Two tasks and two kinds of error",
+        "paragraphes": [
+          "Checking a phone owner or a passport holder compares one photo with one other. Searching for an unknown person compares one photo with many. NIST, a US government measurement agency, points out that a false negative (a missed match) on your phone can often be fixed by trying again, while a false positive (a wrong match) in a search can put an innocent person on a list of suspects.",
+          "In 2019 NIST tested 189 algorithms from 99 developers and found that most performed differently from one demographic group to another. In one-to-one checks, false positives were often 10 to 100 times more frequent for Asian and African American faces than for white faces, depending on the algorithm. In searches of a police photo database, they were higher for African American women. Some algorithms showed much smaller gaps, and those were also among the most accurate. NIST tested algorithms, not finished commercial products."
+        ]
+      },
+      {
+        "titre": "Why people argue about it",
+        "paragraphes": [
+          "Deborah Raji and Genevieve Fried studied more than 100 face datasets built between 1976 and 2019. As the collections grew, many took pictures from the web or from surveillance cameras, often without consent. The authors also note that the technology was first developed for police and military uses.",
+          "They report that test scores in research can look near perfect while trials in real settings have failed. By the time of their survey, several cities had banned its use by public authorities."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "Comparing two faces",
+      "alt": "Four steps from two photos to a yes or no",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Take the photos",
+            "detail": "A new picture and one already stored."
+          },
+          {
+            "nom": "Turn each into numbers",
+            "detail": "A trained network gives each face its own list."
+          },
+          {
+            "nom": "Measure the distance",
+            "detail": "Close lists suggest the same person."
+          },
+          {
+            "nom": "Apply the threshold",
+            "detail": "A limit set in advance turns the distance into yes or no."
+          }
+        ]
+      }
+    },
+    "image": {
+      "fichier": "images/fiche-reconnaissance-faciale.jpg",
+      "alt": "Two security cameras on the corner of a stone wall",
+      "legende": "Security cameras on a building",
+      "cadrage": "50% 50%",
+      "auteur": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:AxisCCTV3.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "What it can do, where it errs and why it is contested.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "regression-et-classification",
@@ -1645,23 +1876,82 @@
   },
   {
     "id": "robots-et-perception",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "How a robot sees",
     "domaine": "robotique",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Perseverance Rover Components (NASA)",
+        "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "A Survey on Deep Learning Techniques for Stereo-based Depth Estimation (Laga et al.)",
+        "url": "https://arxiv.org/html/2006.02535",
+        "date_publication": "2020-06-01",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Past, Present, and Future of Simultaneous Localization And Mapping (Cadena et al.)",
+        "url": "https://arxiv.org/html/1606.05830",
+        "date_publication": "2016-06-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "classification-images"
+    ],
+    "fiches_liees": [
+      "simulation",
+      "apprentissage-par-renforcement"
+    ],
+    "resume": "A robot gets pictures and sensor readings, and has to work out how far things are and where it is. Two cameras can give distance. A method called SLAM builds a map while tracking the robot's place in it. Plain walls, repeated patterns and moving objects can all mislead these systems.",
+    "sections": [
+      {
+        "titre": "Distance from two cameras",
+        "paragraphes": [
+          "NASA's Perseverance rover has two navigation cameras high on its mast, about 42 centimeters apart. It also stops often while driving to take paired pictures of the ground ahead with its hazard cameras. From these 3D views it can choose a route around rocks and trenches without asking Earth about each move.",
+          "The principle is matching. Software finds which point in the left picture is the same point in the right one. The shift between the two positions, called disparity, can be converted into distance."
+        ]
+      },
+      {
+        "titre": "A map and a position at once",
+        "paragraphes": [
+          "Imagine a cleaning robot in a house it has never visited. It needs a map to know where it is, and it needs to know where it is to draw the map. SLAM, short for simultaneous localization and mapping, works out both together from the sensor readings.",
+          "Counting wheel turns to track movement drifts quickly. Recognizing a place seen before, called loop closure, lets the robot correct the accumulated error and learn that two paths connect. Perseverance also has a mode where it works out distance from wheel turns without checking whether the wheels slip, and cameras are used beforehand to make sure the path is safe."
+        ]
+      },
+      {
+        "titre": "What fools it",
+        "paragraphes": [
+          "Matching points between two pictures struggles where there is nothing to hold on to, such as a blank surface, and where a pattern repeats. Things that hide part of the scene are another difficulty.",
+          "Two different places can look the same to the sensors. Researchers call this perceptual aliasing, and a wrong match of this kind distorts the map and the position estimate. Many SLAM methods also assume that the world holds still, which people walking past and furniture being moved do not respect."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-robots-et-perception.jpg",
+      "alt": "A grey robot vacuum cleaner on a dark wooden floor",
+      "legende": "A robot vacuum cleaner made by Neato",
+      "cadrage": "50% 50%",
+      "auteur": "Autopilot",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Neato_XV-11.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Turning camera and sensor readings into a picture of the room.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "apprentissage-par-renforcement",

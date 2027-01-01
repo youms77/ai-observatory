@@ -1,0 +1,8 @@
+{"heure": "2027-01-01T09:07:00+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "fiches", "element": "classification-images"}}
+{"heure": "2027-01-01T09:07:00+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "fiches", "element": "reconnaissance-vocale"}}
+{"heure": "2027-01-01T09:07:00+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "fiches", "element": "reconnaissance-faciale"}}
+{"heure": "2027-01-01T09:07:00+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "fiches", "element": "robots-et-perception"}}
+{"heure": "2027-01-01T09:07:00+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "test", "element": "q-classification-images"}}
+{"heure": "2027-01-01T09:07:00+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "test", "element": "q-reconnaissance-vocale"}}
+{"heure": "2027-01-01T09:07:00+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "test", "element": "q-reconnaissance-faciale"}}
+{"heure": "2027-01-01T09:07:00+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "test", "element": "q-robots-et-perception"}}
