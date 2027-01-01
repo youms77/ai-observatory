@@ -379,7 +379,7 @@
   },
   {
     "id": "ocde",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "sources": [],
@@ -387,6 +387,10 @@
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published as a source read by hand"
       }
     ],
     "nom": "OECD",
@@ -394,11 +398,9 @@
     "type": "statistique_publique",
     "mode_collecte": "page",
     "frequence": "Every week",
-    "prevu": {
-      "contenu": "To be added once its terms of use have been read.",
-      "source_envisagee": "OECD",
-      "frequence": "Every week"
-    }
+    "derniere_verification": "2027-01-01",
+    "etat": "refuse",
+    "remarque": "The page with its terms of use refuses automated reading, so a person has to read it."
   },
   {
     "id": "oxford-insights",
@@ -471,5 +473,26 @@
     "frequence": "Every week",
     "derniere_verification": "2027-01-01",
     "etat": "accessible"
+  },
+  {
+    "id": "arena",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "nom": "Arena",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "type": "mesure_independante",
+    "mode_collecte": "CSV",
+    "frequence": "Every month",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "remarque": "Only the ranking files published on Hugging Face are used."
   }
 ]

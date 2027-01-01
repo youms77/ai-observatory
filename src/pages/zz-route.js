@@ -5,7 +5,7 @@
   const affiche = id => { if (courante === id) return; courante = id; const p = par("pages", id);
     zone.innerHTML = `<div id="page-${id}">${PAGES[id] ? PAGES[id].html() : `<h1>${ech(p.nom)}</h1>`}</div>`; PAGES[id]?.pret?.(zone); scrollTo(0, 0);
     $$("#menu a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-    document.title = `${p.nom} | AI Observatory`; document.body.classList.remove("menu-ouvert"); etatBarre(); };
+    document.title = `${p.nom} | ${dit("AI Observatory")}`; document.body.classList.remove("menu-ouvert"); etatBarre(); };
   /* Basics : #field-<domaine> ouvre un domaine, l'identifiant d'une notion ouvre son domaine et descend jusqu'à elle */
   const socle = id => { const n = D.notions.find(x => x.id === id), d = n ? n.domaine : id.startsWith("field-") && par("domaines", id.slice(6))?.id;
     if (!d) return false; if (boite.open) boite.close(); affiche("socle"); PAGES.socle.ouvre(d, n && id); document.body.classList.remove("menu-ouvert"); etatBarre(); return true; };
@@ -14,7 +14,7 @@
     if (!t) { if (boite.open) boite.close(); return affiche(D.pages.some(p => p.id === id) ? id : courante || "semaine"); }
     const [f, x] = t; if (!courante) affiche(MAISON[f]);
     boite.setAttribute("aria-label", nom(x));
-    boite.innerHTML = `<button class="icone fermer" aria-label="Close">${trait('<path d="M6 6l12 12M18 6 6 18"/>', 24, 2.2)}</button>${x.statut === "publie" ? DETAILS[f](x) : `<div class="corps"><ul class="prevus seul">${carteprevue(x)}</ul></div>`}`;
+    boite.innerHTML = `<button class="icone fermer" aria-label="${dit("Close")}">${trait('<path d="M6 6l12 12M18 6 6 18"/>', 24, 2.2)}</button>${x.statut === "publie" ? DETAILS[f](x) : `<div class="corps"><ul class="prevus seul">${carteprevue(x)}</ul></div>`}`;
     $(".fermer", boite).onclick = () => boite.close();
     if (!boite.open) boite.showModal(); boite.scrollTop = 0; document.body.classList.add("lecture"); europe(); };
   let profondeur = 0;

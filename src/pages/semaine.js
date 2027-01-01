@@ -2,15 +2,15 @@
 const vue = (n, copie) => { const g = n.images.grande; return `<div class="vue"${copie ? ' aria-hidden="true" inert' : ` role="group" aria-label="${ech(n.titre)}"`}>
   <img src="${D.fichiers[g.fichier]}" alt="${ech(g.alt)}" style="object-position:${g.cadrage ?? "50% 50%"}">
   <a href="#${n.id}"><span class="rub">${ech(par("domaines", n.domaine).nom)}</span><strong>${ech(n.titre)}</strong></a></div>`; };
-PAGES.semaine = { html: () => `<h1>What’s new in AI for the week of ${jour(lundi)}</h1>
-<section class="une" aria-roledescription="carousel" aria-label="This week’s headlines"><div class="piste">${news.map(n => vue(n)).join("")}${vue(news[0], true)}</div>
+PAGES.semaine = { html: () => `<h1>${dit("What’s new in AI for the week of {0}", jour(lundi))}</h1>
+<section class="une" aria-roledescription="${dit("carousel")}" aria-label="${dit("This week’s headlines")}"><div class="piste">${news.map(n => vue(n)).join("")}${vue(news[0], true)}</div>
   <div class="cmd"><div class="traits">${news.map((n, i) => `<button data-i="${i}" aria-label="${ech(n.titre)}"><i></i></button>`).join("")}</div>
-  <button class="icone" id="avant" aria-label="Previous headline">${trait('<path d="m14.5 5-7 7 7 7"/>', 22, 2.4)}</button><button class="icone" id="apres" aria-label="Next headline">${trait('<path d="m9.5 5 7 7-7 7"/>', 22, 2.4)}</button></div></section>
-<div class="ouvre"><button class="bouton" id="voir" aria-expanded="false" aria-controls="plan">${trait(ICONES.agents)}<span>See where this news fits in AI</span></button>
-  <section class="plan" id="plan" hidden><h2>This week’s news across the fields of AI</h2><div id="reseau"></div></section></div>
+  <button class="icone" id="avant" aria-label="${dit("Previous headline")}">${trait('<path d="m14.5 5-7 7 7 7"/>', 22, 2.4)}</button><button class="icone" id="apres" aria-label="${dit("Next headline")}">${trait('<path d="m9.5 5 7 7-7 7"/>', 22, 2.4)}</button></div></section>
+<div class="ouvre"><button class="bouton" id="voir" aria-expanded="false" aria-controls="plan">${trait(ICONES.agents)}<span>${dit("See where this news fits in AI")}</span></button>
+  <section class="plan" id="plan" hidden><h2>${dit("This week’s news across the fields of AI")}</h2><div id="reseau"></div></section></div>
 ${news.map(n => `<article class="sujet"><h2><a href="#${n.id}">${ech(n.titre)}</a></h2><p class="date">${jour(n.date_evenement)}</p>
   <a class="photo" href="#${n.id}" tabindex="-1" aria-hidden="true">${photo(n.images.seconde)}</a>
-  <p class="resume">${ech(n.resume)} <a href="#${n.id}" aria-label="Read more: ${ech(n.titre)}">Read more</a></p>${boutonGarder(n.id)}</article>`).join("")}
+  <p class="resume">${ech(n.resume)} <a href="#${n.id}" aria-label="${dit("Read more: {0}", ech(n.titre))}">${dit("Read more")}</a></p>${boutonGarder(n.id)}</article>`).join("")}
 ${suite([...prevus("nouvelles"), ...blocsPrevus("semaine")])}`, pret() {
 /* Carrousel : il avance tant que la souris est posée dessus */
 {
@@ -36,7 +36,7 @@ ${suite([...prevus("nouvelles"), ...blocsPrevus("semaine")])}`, pret() {
 }
 
 const plan = $("#plan"), dessine = carteIA($("#reseau"), { photos: id => news.filter(n => n.domaine === id) });
-$("#voir").onclick = e => { const b = e.currentTarget, o = plan.hidden; plan.hidden = !o; b.setAttribute("aria-expanded", o); $("span", b).textContent = o ? "Hide this view" : "See where this news fits in AI";
+$("#voir").onclick = e => { const b = e.currentTarget, o = plan.hidden; plan.hidden = !o; b.setAttribute("aria-expanded", o); $("span", b).textContent = o ? dit("Hide this view") : dit("See where this news fits in AI");
   if (o) { dessine(); plan.scrollIntoView({ block: "nearest", behavior: sobre ? "auto" : "smooth" }); } };
 } };
 DETAILS.nouvelles = n => `<div class="haut">${photo(n.images.grande)}</div><div class="corps"><h2>${ech(n.titre)}</h2><p class="date">${jour(n.date_evenement)}</p><p>${ech(n.article[0])}</p>${figure(n.images.schema)}<p>${ech(n.article[1])}</p>

@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-barre="capsule">
+<html lang="{{LANGUE}}" data-barre="capsule">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Observatory</title>
+<title>{{TITRE}}</title>
+<link rel="alternate" hreflang="en" href="{{RACINE}}index.html">
+<link rel="alternate" hreflang="fr" href="{{RACINE}}fr/index.html">
+<script>/* Le lecteur qui a choisi le français le retrouve à sa visite suivante */
+if (document.documentElement.lang === "en") try { if (localStorage.getItem("langue") === "fr") location.replace("fr/index.html" + location.hash); } catch { /* sans mémoire, la page reste en anglais */ }
+</script>
 <meta name="claude:search" content="AI Observatory: weekly AI news, AI basics, models, agents, world maps of AI use and computing power, quiz">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +18,13 @@
 </style>
 </head>
 <body>
-<a class="saut" href="#contenu" onclick="event.preventDefault();document.getElementById('contenu').focus()">Skip to content</a>
+<a class="saut" href="#contenu" onclick="event.preventDefault();document.getElementById('contenu').focus()">{{PASSER}}</a>
 <div class="cadre">
 <header class="barre" id="barre"></header>
 <main id="contenu" tabindex="-1"></main>
 </div>
 <dialog id="article"></dialog>
-<dialog id="recherche" aria-label="Search"></dialog>
+<dialog id="recherche" aria-label="{{CHERCHER}}"></dialog>
 <script type="application/json" id="donnees">{{DONNEES}}</script>
 <script>
 {

@@ -1,0 +1,202 @@
+{
+ "n-donnees": {
+  "Training data": "Données d'entraînement",
+  "A model learns from examples, and it only knows what they show. If every cat in the photos is orange, a black cat may confuse it.": "Un modèle apprend à partir d'exemples et ne connaît que leur contenu. Si tous les chats des photos sont roux, un chat noir peut le mettre en échec.",
+  "Five orange cats go into a model, which then hesitates in front of a black cat": "Cinq chats roux entrent dans un modèle, qui hésite ensuite devant un chat noir"
+ },
+ "n-neurones": {
+  "Neural networks": "Réseaux de neurones",
+  "Small calculations are arranged in layers, and each layer passes its results to the next one. Training adjusts the strength of the connections.": "De petits calculs sont organisés en couches, et chaque couche transmet ses résultats à la suivante. L'entraînement ajuste la force des connexions.",
+  "Circles in four columns, each linked to all the circles of the next column": "Cercles disposés en quatre colonnes, chacun relié à tous les cercles de la colonne suivante"
+ },
+ "n-surapprentissage": {
+  "Overfitting": "Surapprentissage",
+  "The model has learned its examples by heart, noise included. It looks perfect on them and fails on new cases.": "Le modèle a mémorisé ses exemples, bruit compris. Il paraît parfait sur ces exemples et échoue sur des cas nouveaux.",
+  "Two charts with the same points: a smooth curve follows the trend, a wavy curve touches every point": "Deux graphiques comportant les mêmes points : une courbe lisse suit la tendance, une courbe ondulée passe par tous les points"
+ },
+ "n-carte": {
+  "The AI map": "Carte de l'IA",
+  "The fields of AI overlap. This site sorts them into twelve, which is our own choice, so that you can see where a piece of news belongs.": "Les domaines de l'IA se recoupent. Ce site en distingue douze, selon un découpage qui lui est propre, afin de situer chaque actualité.",
+  "Twelve linked dots, with Language, Vision, Agents and Robotics named": "Douze points reliés entre eux, dont Langage, Vision, Agents et Robotique sont nommés"
+ },
+ "n-diffusion": {
+  "Diffusion models": "Modèles de diffusion",
+  "The model learns to remove noise from a picture. To make a new one, it starts from pure noise and cleans it up a little at a time.": "Le modèle apprend à retirer le bruit d'une image. Pour en créer une nouvelle, il part d'un bruit pur et le nettoie progressivement.",
+  "Four frames, from random dots to a landscape with a sun": "Quatre vignettes, de points aléatoires à un paysage ensoleillé"
+ },
+ "n-rlhf": {
+  "Learning from human feedback": "Apprentissage par retour humain",
+  "People compare answers and say which one is better. The model is then adjusted to give more answers like the ones they preferred. This is called RLHF.": "Des personnes comparent des réponses et indiquent la meilleure. Le modèle est ensuite ajusté pour produire davantage de réponses proches de celles qu'elles préfèrent. Cette méthode porte le nom de RLHF.",
+  "Two answers, the second one is chosen by a person and sent back to the model": "Deux réponses, dont la seconde est choisie par une personne puis renvoyée au modèle"
+ },
+ "n-hallucinations": {
+  "Made-up answers": "Réponses inventées",
+  "A model can state something false in a perfectly confident tone. It was trained to produce likely text, and nothing in the sentence tells you it is wrong.": "Un modèle peut énoncer une information fausse avec une parfaite assurance. Il a été entraîné à produire un texte vraisemblable, et rien dans la phrase ne signale l'erreur.",
+  "A chat where the model answers Sydney when asked for the capital of Australia, which is Canberra": "Conversation où le modèle répond Sydney à une question sur la capitale de l'Australie, qui est Canberra"
+ },
+ "n-temperature": {
+  "Temperature": "Température",
+  "This setting controls how much chance goes into the answer. Low, the model nearly always picks the likeliest word. High, it takes more risks.": "Ce réglage détermine la part du hasard dans la réponse. À basse température, le modèle choisit presque toujours le mot le plus probable. À haute température, il prend plus de risques.",
+  "Two bar charts for the next word: one tall bar at low temperature, similar bars at high temperature": "Deux diagrammes en barres du mot suivant : une grande barre à basse température, des barres proches à haute température"
+ },
+ "n-tokens": {
+  "Tokens": "Tokens",
+  "A model doesn't read whole words. It reads tokens, which can be a word, a part of a word or a single character.": "Un modèle ne lit pas des mots entiers. Il lit des tokens, qui peuvent être un mot, une partie de mot ou un seul caractère.",
+  "The word unbelievable cut into three pieces, each with a number": "Le mot anglais unbelievable découpé en trois morceaux, chacun associé à un numéro"
+ },
+ "n-embeddings": {
+  "Embeddings": "Embeddings",
+  "Each text becomes a list of numbers, like a position on a map. Texts that mean similar things end up close together.": "Chaque texte est converti en une liste de nombres, comparable à une position sur une carte. Les textes de sens proche se retrouvent voisins.",
+  "Cat and dog close together on a map, bus and train close together further away": "Chat et chien proches sur une carte, bus et train proches l'un de l'autre, plus loin"
+ },
+ "n-mot-suivant": {
+  "How an LLM writes": "Génération de texte par un LLM",
+  "A large language model works out which word is likely to come next, adds one, and starts again with the longer sentence.": "Un grand modèle de langage calcule le mot suivant le plus probable, l'ajoute, puis recommence avec la phrase allongée.",
+  "The sentence The cat sat on the, followed by three possible words with bars of different lengths": "La phrase « Le chat dort sur le », suivie de trois mots possibles avec des barres de longueurs différentes"
+ },
+ "n-contexte": {
+  "The context window": "Fenêtre de contexte",
+  "This is how much text the model can take in at once, counted in tokens. Even inside that limit, it finds details less reliably when there is a lot to read.": "La fenêtre de contexte est la quantité de texte que le modèle peut traiter en une fois, comptée en tokens. Même en deçà de cette limite, il repère moins bien les détails lorsque le texte est long.",
+  "A long conversation with a frame around the recent part, the older part is out of view": "Longue conversation dont la partie récente est encadrée, la partie ancienne étant hors champ"
+ },
+ "n-rag": {
+  "RAG": "RAG",
+  "Before answering, the system looks for useful passages in documents you chose and gives them to the model along with the question.": "Avant de répondre, le système recherche des passages utiles dans des documents choisis et les transmet au modèle avec la question.",
+  "A question goes to a search in documents, the passages found go to the model, which answers": "Une question déclenche une recherche dans des documents, les passages trouvés sont transmis au modèle, qui répond"
+ },
+ "n-images": {
+  "Recognizing images": "Reconnaissance d'images",
+  "The program receives a grid of colored dots and returns a name. It learned the link from photos that people had already labeled.": "Le programme reçoit une grille de points colorés et renvoie un nom. Il a appris cette correspondance à partir de photos déjà étiquetées par des personnes.",
+  "A cat drawn in large pixels, then three names with bars, cat being the longest": "Chat dessiné en gros pixels, puis trois noms avec des barres, la plus longue étant celle de chat"
+ },
+ "n-voix": {
+  "Speech recognition": "Reconnaissance vocale",
+  "A recording goes in and written words come out. Models like Whisper learned this from large amounts of audio that already had a transcript.": "Un enregistrement entre, un texte écrit sort. Des modèles comme Whisper ont appris cette conversion à partir de grandes quantités d'audio déjà transcrit.",
+  "A sound wave turning into the words Good morning": "Onde sonore convertie en texte : Bonjour"
+ },
+ "n-visages": {
+  "Face recognition": "Reconnaissance faciale",
+  "Checking that you are the owner of a phone compares two photos. Finding someone in a crowd compares one photo with many, and a mistake there can point at the wrong person.": "La vérification du propriétaire d'un téléphone compare deux photos. La recherche d'une personne dans une foule compare une photo à un grand nombre d'autres, et une erreur peut y désigner la mauvaise personne.",
+  "On the left one face compared with one face, on the right one face compared with six": "À gauche, un visage comparé à un autre ; à droite, un visage comparé à six autres"
+ },
+ "n-regression": {
+  "Regression and classification": "Régression et classification",
+  "Regression predicts a number, such as the price of a house. Classification predicts a category, such as spam or not spam.": "La régression prédit un nombre, comme le prix d'un logement. La classification prédit une catégorie, comme message indésirable ou non.",
+  "On the left a line through points, on the right a border between two groups of points": "À gauche, une droite passant parmi des points ; à droite, une frontière entre deux groupes de points"
+ },
+ "n-credit": {
+  "Credit scoring": "Score de crédit",
+  "Past payments and debts are turned into one number. A lender uses it to judge a new request, along with its own rules.": "Les paiements passés et les dettes sont résumés en un seul nombre. Le prêteur s'en sert pour évaluer une nouvelle demande, en complément de ses propres règles.",
+  "A list of past payments leads to a gauge, then to a lender": "Une liste de paiements passés mène à une jauge, puis à un prêteur"
+ },
+ "n-derive": {
+  "Data drift": "Dérive des données",
+  "The world changes and the model doesn't. Once today's data stops looking like the data it learned from, its predictions get worse.": "Le monde change, le modèle non. Lorsque les données actuelles s'éloignent de celles de l'entraînement, ses prédictions se dégradent.",
+  "Two bell curves, the one for today has moved to the right of the one used for training": "Deux courbes en cloche, celle d'aujourd'hui étant décalée vers la droite par rapport à celle de l'entraînement"
+ },
+ "n-boucle": {
+  "What an agent is": "Définition d'un agent",
+  "The model chooses an action, uses a tool, looks at what came back and decides again. It stops when the goal or a limit is reached.": "Le modèle choisit une action, utilise un outil, examine le résultat et décide de nouveau. Il s'arrête lorsque l'objectif ou une limite est atteint.",
+  "A loop with three steps: decide, use a tool, look at the result": "Boucle à trois étapes : décision, utilisation d'un outil, examen du résultat"
+ },
+ "n-outils": {
+  "Tools and MCP": "Outils et MCP",
+  "A tool is a function the model can ask a program to run. MCP is a shared standard for plugging tools and data into AI applications.": "Un outil est une fonction dont le modèle peut demander l'exécution à un programme. MCP est un standard partagé pour relier des outils et des données aux applications d'IA.",
+  "An assistant connected through MCP to a calendar, files and a database": "Assistant relié par MCP à un agenda, à des fichiers et à une base de données"
+ },
+ "n-memoire": {
+  "Memory in agents": "Mémoire des agents",
+  "A long job doesn't fit in the context window. So the agent writes notes outside it and reads them again when it needs them.": "Une tâche longue dépasse la fenêtre de contexte. L'agent prend donc des notes à l'extérieur et les relit en cas de besoin.",
+  "An agent writes in a notebook, then reads it again later": "Un agent écrit dans un carnet, puis le relit plus tard"
+ },
+ "n-equipe": {
+  "Several agents together": "Systèmes multi-agents",
+  "A lead agent splits the question between helpers that work at the same time, then puts their answers together. It costs far more tokens than one chat.": "Un agent principal répartit la question entre des agents auxiliaires qui travaillent en parallèle, puis rassemble leurs réponses. Cette organisation consomme beaucoup plus de tokens qu'une simple conversation.",
+  "One lead agent linked to three helpers, whose results join in one answer": "Un agent principal relié à trois agents auxiliaires, dont les résultats forment une seule réponse"
+ },
+ "n-capteurs": {
+  "How a robot sees": "Vision des robots",
+  "Two cameras side by side give a sense of distance, as our eyes do. NASA's Perseverance rover uses this kind of view to avoid rocks.": "Deux caméras placées côte à côte donnent une perception de la distance, comme les yeux humains. Le rover Perseverance de la NASA utilise ce type de vision pour éviter les rochers.",
+  "A rover with two lines of sight, one of them hits a rock and the path goes around it": "Rover avec deux lignes de visée, dont l'une touche un rocher que la trajectoire contourne"
+ },
+ "n-essais": {
+  "Learning by trial and error": "Apprentissage par essais et erreurs",
+  "The machine tries something and gets a reward when it works. After many attempts it keeps the actions that pay off. This is reinforcement learning.": "La machine essaie une action et reçoit une récompense en cas de succès. Après de nombreux essais, elle conserve les actions les plus profitables. Cette méthode porte le nom d'apprentissage par renforcement.",
+  "A small maze with two dead ends and one path that reaches a star": "Petit labyrinthe avec deux impasses et un chemin menant à une étoile"
+ },
+ "n-simulation": {
+  "Training in simulation": "Entraînement en simulation",
+  "The robot practices in a virtual world where nothing breaks. Changing the colors and lighting each time helps it cope with the real room later.": "Le robot s'exerce dans un monde virtuel où rien ne casse. La variation des couleurs et de l'éclairage à chaque essai le prépare à l'environnement réel.",
+  "Three simulated rooms in different colors, then one real room": "Trois pièces simulées de couleurs différentes, puis une pièce réelle"
+ },
+ "n-sante": {
+  "AI in health": "IA en santé",
+  "Software can point to a suspicious spot on a scan. WHO says people should stay in control of medical decisions.": "Un logiciel peut signaler une zone suspecte sur une image médicale. Selon l'OMS, les décisions médicales doivent rester sous contrôle humain.",
+  "A lung scan with a circled spot, then a doctor who decides": "Radiographie des poumons avec une zone entourée, puis un médecin qui décide"
+ },
+ "n-agriculture": {
+  "AI in farming": "IA en agriculture",
+  "A photo of a leaf taken with a phone can be enough to suggest a disease. Results in a field are harder to get right than in a lab.": "La photo d'une feuille prise avec un téléphone peut suffire à suggérer une maladie. De bons résultats sont plus difficiles à obtenir au champ qu'en laboratoire.",
+  "A phone framing a leaf with brown spots": "Téléphone cadrant une feuille tachée de brun"
+ },
+ "n-proteines": {
+  "Predicting protein shapes": "Prédiction de la forme des protéines",
+  "A protein is a chain that folds into a shape, and the shape largely decides what it does. AlphaFold predicts that shape from the chain.": "Une protéine est une chaîne qui se replie, et sa forme détermine en grande partie sa fonction. AlphaFold prédit cette forme à partir de la chaîne.",
+  "A straight chain of beads, then the same beads folded into a compact shape": "Chaîne de perles droite, puis les mêmes perles repliées en une forme compacte"
+ },
+ "n-prompt": {
+  "Writing a good prompt": "Rédaction d'un prompt",
+  "The clearer the request, the more useful the answer. Say who it is for, what you want and what it should look like.": "Une demande claire produit une réponse plus utile. Elle précise le destinataire, le contenu attendu et la forme souhaitée.",
+  "A vague request next to a clear one that gives the reader, the length and the tone": "Une demande vague à côté d'une demande claire qui précise le lecteur, la longueur et le ton"
+ },
+ "n-fine-tuning": {
+  "Fine-tuning": "Fine-tuning",
+  "You take a model that already knows a lot and train it a bit more on examples of one task, such as answering medical questions.": "Le fine-tuning prolonge l'entraînement d'un modèle déjà généraliste avec des exemples d'une tâche précise, comme la réponse à des questions médicales.",
+  "A general model plus a stack of examples gives a specialized model": "Un modèle général et une pile d'exemples donnent un modèle spécialisé"
+ },
+ "n-surveillance": {
+  "Watching an application in use": "Surveillance d'une application en service",
+  "Once people rely on it, you track what goes in and what comes out. An alert tells you when something moves too far from normal.": "Une fois l'application en service, ses entrées et ses sorties sont suivies. Une alerte signale tout écart trop important par rapport à la normale.",
+  "A line that stays in a normal range, then leaves it and triggers an alert": "Courbe restant dans une plage normale, puis en sortant et déclenchant une alerte"
+ },
+ "n-gpu": {
+  "Graphics chips": "Puces graphiques",
+  "An ordinary processor does a few things at a time. A graphics chip, or GPU, does thousands of small calculations at once, which is what a neural network needs.": "Un processeur ordinaire effectue quelques opérations à la fois. Une puce graphique, ou GPU, effectue des milliers de petits calculs simultanément, ce qui correspond aux besoins d'un réseau de neurones.",
+  "On the left a chip with four large blocks, on the right a chip with many small ones": "À gauche, une puce à quatre grands blocs ; à droite, une puce à nombreux petits blocs"
+ },
+ "n-cout": {
+  "What one request costs": "Coût d'une requête",
+  "You pay for the tokens the model reads and for those it writes, which cost more. Here is a short request to Claude Opus 5.6 at its December 2026 price.": "La facture porte sur les tokens lus par le modèle et sur ceux qu'il écrit, plus chers. L'exemple présente une requête courte adressée à Claude Opus 5.6, au prix de décembre 2026.",
+  "1,000 tokens read cost 0.4 cents and 500 tokens written cost 1 cent, so 1.4 cents in total": "1 000 tokens lus coûtent 0,4 centime et 500 tokens écrits coûtent 1 centime, soit 1,4 centime au total"
+ },
+ "n-energie": {
+  "Energy and data centers": "Énergie et centres de données",
+  "Data centers used about 1.5% of the world's electricity in 2024. The IEA expects their use to more than double by 2030, and AI is the main reason.": "Les centres de données ont consommé environ 1,5 % de l'électricité mondiale en 2024. L'AIE prévoit que leur consommation fera plus que doubler d'ici à 2030, principalement à cause de l'IA.",
+  "A grid of 200 squares with three of them colored, which makes 1.5%": "Grille de 200 carrés dont trois sont colorés, soit 1,5 %"
+ },
+ "n-mesurer": {
+  "Testing a model": "Test d'un modèle",
+  "You keep some examples aside and never show them during training. The score on those is the one that counts.": "Une partie des exemples est mise de côté et n'intervient jamais dans l'entraînement. Le score obtenu sur ces exemples est celui qui compte.",
+  "A row of examples, most are for training and the last ones are kept for the test": "Rangée d'exemples, dont la plupart servent à l'entraînement et les derniers au test"
+ },
+ "n-securite": {
+  "Agent security": "Sécurité des agents",
+  "A web page can hide an instruction meant for the agent reading it. This is called prompt injection. Asking a person to approve sensitive actions limits the damage.": "Une page web peut dissimuler une instruction destinée à l'agent qui la lit. Cette attaque porte le nom d'injection de prompt. L'approbation des actions sensibles par une personne limite les dommages.",
+  "A web page with a hidden order reaches an agent, a person blocks the email it was about to send": "Une page web contenant un ordre caché atteint un agent, une personne bloque le courriel qu'il allait envoyer"
+ },
+ "n-equite": {
+  "Bias and fairness": "Biais et équité",
+  "A good average can hide a group for which the system is often wrong. You only see it by counting the errors group by group.": "Une bonne moyenne peut masquer un groupe pour lequel le système se trompe souvent. Seul un décompte des erreurs groupe par groupe le révèle.",
+  "Two groups of twenty dots, with one error in the first and six in the second": "Deux groupes de vingt points, avec une erreur dans le premier et six dans le second"
+ },
+ "n-emploi": {
+  "AI and jobs": "IA et emploi",
+  "A job is made of many tasks, and AI reaches some of them. The ILO finds that one worker in four has a job with some exposure, and expects jobs to change more than disappear.": "Un métier se compose de nombreuses tâches, et l'IA en concerne certaines. Selon l'OIT, un travailleur sur quatre occupe un emploi exposé à des degrés divers, et les emplois devraient se transformer plus que disparaître.",
+  "Four figures with one colored, next to a job cut into tasks of which two are colored": "Quatre silhouettes dont une colorée, à côté d'un métier découpé en tâches dont deux sont colorées"
+ },
+ "n-auteurs": {
+  "Copyright and training": "Droit d'auteur et entraînement",
+  "Models learn from books, images and music made by people. Whether that needs permission or payment is still being argued, and the answer depends on the country.": "Les modèles apprennent à partir de livres, d'images et de musiques créés par des personnes. La nécessité d'une autorisation ou d'une rémunération reste débattue, et la réponse dépend du pays.",
+  "A book, a picture and a song go into a model, with a question mark on the way": "Un livre, une image et une chanson entrent dans un modèle, avec un point d'interrogation sur le trajet"
+ }
+}

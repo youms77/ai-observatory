@@ -1,4 +1,4 @@
-"""Valide data/ avec schemas/, puis assemble dist/ : index.html et ses photos.
+"""Valide data/ avec schemas/, puis assemble dist/ : index.html (anglais), fr/index.html (français) et leurs photos.
 
 Exemples :
     python build.py                  valide puis assemble
@@ -18,10 +18,12 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
+import langues
+
 RACINE = Path(__file__).resolve().parent
 TYPES = ["pages", "domaines", "fiches", "notions", "modeles", "nouvelles", "indicateurs", "test", "sources", "blocs"]
 MAX_NOUVELLES = 10  # par semaine
-LANGUE = "en"  # le site s'écrit en anglais ; la version française sera traduite à la fin
+TITRES = {"en": "AI Observatory", "fr": "Observatoire de l'IA"}  # le site s'écrit en anglais ; le français vient de data/fr/ (voir langues.py)
 # (fichier, champ, fichier visé) : tout identifiant cité doit exister
 LIENS = [
     ("nouvelles", "domaine", "domaines"), ("nouvelles", "fiches_liees", "fiches"), ("nouvelles", "modeles_lies", "modeles"),
@@ -122,17 +124,17 @@ def controler_coherence(donnees, dossier):
     return err
 
 
-def typographie(v, cle=None):
+def typographie(v, langue="en", cle=None):
     """Apostrophes et guillemets courbes, plus les espaces insécables en français. Ni adresses, ni identifiants."""
     if isinstance(v, dict):
-        return {k: typographie(x, k) for k, x in v.items()}
+        return {k: typographie(x, langue, k) for k, x in v.items()}
     if isinstance(v, list):
-        return [typographie(x, cle) for x in v]
-    if not isinstance(v, str) or cle in ("url", "id", "fichier_valeurs", "fichier", "page", "licence_url"):
+        return [typographie(x, langue, cle) for x in v]
+    if not isinstance(v, str) or cle in ("url", "id", "fichier_valeurs", "fichier", "page", "licence_url", "code", "d"):
         return v
     v = re.sub(r"(?<=\w)'(?=\w)", "’", v)
     v = re.sub(r"\b(Opus|Sonnet|Gemini|GPT|December|January) (?=\d)", "\\1\u00a0", v)  # nom et numéro restent ensemble
-    if LANGUE == "en":
+    if langue == "en":
         return re.sub(r'"', "”", re.sub(r'(^|(?<=[\s(]))"', "“", v))
     v = re.sub(r" (?=[;?!])", "\u202f", v)
     v = re.sub(r" (?=[:%»$€])", "\u00a0", v)
@@ -156,7 +158,6 @@ def charger(dossier=RACINE / "data"):
         for e in err:
             print("  - " + e, file=sys.stderr)
         sys.exit(1)
-    donnees = typographie(donnees)
     donnees["dessins"] = {x["dessin"]["fichier"]: (dossier / x["dessin"]["fichier"]).read_text(encoding="utf-8").strip() for x in donnees["notions"]}
     donnees["valeurs"] = {}
     for p in sorted((dossier / "valeurs").glob("*.csv")):
@@ -169,27 +170,48 @@ def charger(dossier=RACINE / "data"):
     return donnees
 
 
+def dans_la_langue(donnees, langue):
+    """Données prêtes à afficher : traduites s'il le faut, puis mises en typographie."""
+    if langue == "fr":
+        fr = langues.charger()
+        donnees, _ = langues.traduire(donnees, fr)
+        donnees = donnees | {"libelles": fr["interface"], "fichiers": {k: "../" + p for k, p in donnees["fichiers"].items()}}
+    brut = {k: donnees[k] for k in ("dessins", "valeurs", "collecte", "fichiers")}
+    if langue == "fr":
+        brut["dessins"] = {k: re.sub(r">([^<>]+)</text>", lambda m: f">{typographie(m[1], 'fr')}</text>", v) for k, v in brut["dessins"].items()}
+        donnees["libelles"] = {en: typographie(f, "fr") for en, f in donnees["libelles"].items()}
+        brut["libelles"] = donnees["libelles"]  # les clés gardent leur forme exacte
+    return {k: typographie(v, langue) for k, v in donnees.items() if k not in brut} | brut
+
+
 def en_script(donnees):
     """JSON inséré dans une balise <script> sans pouvoir la refermer."""
     return json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
-def assembler(donnees, dossier=RACINE / "data"):
+def page(donnees, langue):
     src = RACINE / "src"
     lire = lambda d, ext: "\n".join(p.read_text(encoding="utf-8") for p in sorted((src / d).glob(f"*.{ext}")))
     page = (src / "base.html").read_text(encoding="utf-8")
-    for cle, texte in {"STYLES": lire("styles", "css"), "DONNEES": en_script(donnees),
-                       "SCRIPTS": lire("composants", "js") + "\n" + lire("pages", "js")}.items():
+    for cle, texte in {"LANGUE": langue, "TITRE": typographie(TITRES[langue]), "RACINE": "../" if langue == "fr" else "", "PASSER": "Aller au contenu" if langue == "fr" else "Skip to content", "CHERCHER": "Recherche" if langue == "fr" else "Search",
+                       "STYLES": lire("styles", "css"),
+                       "DONNEES": en_script(dans_la_langue(donnees, langue)), "SCRIPTS": lire("composants", "js") + "\n" + lire("pages", "js")}.items():
         page = page.replace("{{" + cle + "}}", texte)
-    sortie = RACINE / "dist" / "index.html"
-    sortie.parent.mkdir(exist_ok=True)
-    images = sortie.parent / "images"
+    return page
+
+
+def assembler(donnees, dossier=RACINE / "data", sortie=RACINE / "dist"):
+    """Écrit dist/index.html, dist/fr/index.html et dist/images/. Renvoie les deux pages."""
+    images = sortie / "images"
     shutil.rmtree(images, ignore_errors=True)  # dist/ se refabrique toujours en entier
-    images.mkdir()
+    images.mkdir(parents=True)
     for p in donnees["fichiers"]:
-        shutil.copy2(dossier / p, sortie.parent / p)
-    sortie.write_text(page, encoding="utf-8", newline="\n")
-    return sortie
+        shutil.copy2(dossier / p, sortie / p)
+    pages = {"en": sortie / "index.html", "fr": sortie / "fr" / "index.html"}
+    for langue, f in pages.items():
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(page(donnees, langue), encoding="utf-8", newline="\n")
+    return list(pages.values())
 
 
 if __name__ == "__main__":
@@ -204,5 +226,9 @@ if __name__ == "__main__":
         c = Counter(x["statut"] for x in donnees[n])
         print(f"{n:<12} {c['publie']:>3} publié(s) {c['prevu']:>3} prévu(s)")
     if not o.verifier:
-        s = assembler(donnees, o.data)
-        print(f"Page écrite : {s} ({s.stat().st_size // 1024} Ko)")
+        manque, revoir = langues.bilan()
+        if manque or revoir:
+            n = sum(len(t) for ids in manque.values() for t in ids.values())
+            sys.exit(f"ÉCHEC : la version française n'est pas à jour ({n} texte(s) à traduire, {len(revoir)} à revoir). Détail : python langues.py")
+        for s in assembler(donnees, o.data):
+            print(f"Page écrite : {s} ({s.stat().st_size // 1024} Ko)")

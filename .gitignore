@@ -17,6 +17,7 @@ journal/essais/
 # Articles complets d'autres sites : gardés sur l'ordinateur, jamais rediffusés
 pilotage/sources/
 data/brut/*.html
+data/brut/*.parquet
 collecte/*
 !collecte/vues.json
 !collecte/etat.json

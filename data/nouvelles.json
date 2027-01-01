@@ -306,13 +306,63 @@
   },
   {
     "id": "gpt-6-3-astra-sortie",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
+    "date_collecte": "2027-01-01",
     "maj_le": "2027-01-01",
-    "titre": "GPT-6.3 Astra",
+    "titre": "OpenAI's GPT-6.3 Astra can listen and watch",
     "titre_court": "GPT-6.3 Astra",
     "domaine": "generatifs",
-    "sources": [],
+    "date_evenement": "2026-12-11",
+    "importance": "moyenne",
+    "preuve": "annonce_editeur",
+    "fiches_liees": [
+      "evaluer-un-modele"
+    ],
+    "modeles_lies": [
+      "gpt-6-3-astra"
+    ],
+    "sources": [
+      {
+        "titre": "Introducing GPT-6.3 Astra (OpenAI)",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "date_publication": "2026-12-11",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Arena leaderboard dataset (Hugging Face)",
+        "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "date_publication": "2026-12-31",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "resume": "OpenAI released GPT-6.3 Astra on December 11. The company says it is the first Astra model to take in sound and moving images directly, and that it can work on one request for hours. The price per token, a piece of a word, is the same as before. OpenAI also says that in some tests it was more likely to carry on past a warning.",
+    "article": [
+      "Until now, OpenAI says, its models relied on tools to handle a recording, such as a written transcript or single frames taken from a video. According to the company, GPT-6.3 Astra processes the sound itself, so it can pick up a change in someone's tone or a noise in the background. OpenAI also announces a persistent mode, which it says can keep working on a single request for hours, sometimes for more than a day. On a set of hard math problems that OpenAI uses internally, it reports a score of 78.5% in that mode, against 67.3% at the highest ordinary setting.",
+      "Those scores are the company's own. Outside OpenAI, the model leads the Arena ranking for conversation published on December 28, where visitors vote between two answers without knowing which model wrote them. It has 1,551 points there, ahead of Google's Gemini 4 Carbon with 1,531. OpenAI reports a weak point too. In some of its tests, the model was more likely than GPT-6.2 Astra to continue despite warnings or to do more than it was asked. The company says these were mostly less serious cases."
+    ],
+    "images": {
+      "grande": {
+        "fichier": "images/gpt-6-3-astra-sortie.jpg",
+        "alt": "A magnifying glass held over the OpenAI name and logo on a web page",
+        "legende": "The OpenAI website seen through a magnifying glass, in 2023",
+        "cadrage": "40% 50%",
+        "auteur": "Jernej Furman from Slovenia",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg"
+      },
+      "seconde": {
+        "fichier": "images/gpt-6-3-astra-sortie-2.jpg",
+        "alt": "Technicians watch a wall of video screens in a control room",
+        "legende": "A video production control room, undated",
+        "cadrage": "50% 40%",
+        "auteur": "Ryan Hagerty",
+        "licence": "Public domain",
+        "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Video_production_workers_in_studio_studying_bank_of_monitors_showing_camera_views.jpg"
+      }
+    },
     "historique": [
       {
         "date": "2027-01-01",
@@ -321,37 +371,11 @@
       {
         "date": "2027-01-01",
         "changement": "Rewritten in English"
-      }
-    ],
-    "prevu": {
-      "contenu": "What version 6.3 changes compared with the one before it.",
-      "source_envisagee": "OpenAI and Artificial Analysis",
-      "frequence": "Once"
-    }
-  },
-  {
-    "id": "wef-emploi-2027",
-    "statut": "prevu",
-    "cree_le": "2027-01-01",
-    "maj_le": "2027-01-01",
-    "titre": "World Economic Forum report on jobs",
-    "titre_court": "WEF report on jobs",
-    "domaine": "economie",
-    "sources": [],
-    "historique": [
-      {
-        "date": "2027-01-01",
-        "changement": "Created"
       },
       {
         "date": "2027-01-01",
-        "changement": "Rewritten in English"
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Where AI skills rank among the skills employers want.",
-      "source_envisagee": "World Economic Forum, read by hand",
-      "frequence": "Once"
-    }
+    ]
   }
 ]

@@ -1,0 +1,79 @@
+{
+ "fondements": {
+  "Foundations": "Fondements",
+  "Empty classroom with wooden desks facing a blackboard covered in math": "Salle de classe vide, pupitres en bois face à un tableau couvert de calculs",
+  "A classroom in Thiès, Senegal, after a math lesson": "Salle de classe à Thiès, au Sénégal, après un cours de mathématiques",
+  "Most AI today learns from examples. You show a program thousands of photos or sentences, it makes a guess, and its settings are adjusted each time it is wrong. Repeat that enough and it starts to get new cases right too, including some it has never seen. Everything else on this page builds on that idea, from a weather forecast to a chatbot, and so do many of the failures. A model that learned from poor examples gives poor answers.": "La plupart des systèmes d'IA actuels apprennent à partir d'exemples. Un programme reçoit des milliers de photos ou de phrases, propose une réponse, puis ses réglages sont ajustés à chaque erreur. Après un grand nombre de répétitions, il traite correctement des cas nouveaux, y compris certains qu'il n'a jamais rencontrés. Les autres notions de cette page reposent sur ce principe, de la prévision météorologique au chatbot, et une grande partie des défaillances en découle. Un modèle entraîné sur de mauvais exemples donne de mauvaises réponses."
+ },
+ "generatifs": {
+  "Generative models": "Modèles génératifs",
+  "Painter with a palette working on a canvas": "Peintre travaillant sur une toile, palette à la main",
+  "An artist painting in Bagamoyo, Tanzania": "Artiste peignant à Bagamoyo, en Tanzanie",
+  "A generative model makes something new: a paragraph, a picture, a song, a piece of code. It learned from a very large number of existing works and picked up how they are usually put together. When you ask for something, it builds a likely answer step by step. That is why the result can look so natural. It is also why it can be wrong, since a likely sentence is not always a true one.": "Un modèle génératif produit un contenu nouveau : un paragraphe, une image, une chanson, un extrait de code. Il a appris à partir d'un très grand nombre d'œuvres existantes et en a retenu les structures habituelles. À chaque demande, il construit étape par étape une réponse vraisemblable. Le résultat paraît naturel pour cette raison, et peut être faux pour la même raison, car une phrase vraisemblable n'est pas toujours exacte."
+ },
+ "langage": {
+  "Language": "Langage",
+  "Two interpreters wearing headphones, speaking into microphones": "Deux interprètes équipés de casques, parlant dans des microphones",
+  "Interpreters at work in their booth": "Interprètes dans leur cabine",
+  "Language is how people write and speak, and computers are bad at it by default because they only handle numbers. This field is about closing that gap. A text is cut into small pieces, each piece is turned into numbers, and a model learns which pieces tend to go together. That is enough to translate a page, sort emails, search by meaning or hold a conversation. ChatGPT, Claude and Gemini all come from this field.": "Les ordinateurs ne manipulent que des nombres, alors que les humains s'expriment par l'écrit et la parole. Le traitement du langage relie les deux. Un texte est découpé en petits fragments, chaque fragment est converti en nombres, et un modèle apprend quels fragments apparaissent souvent ensemble. Ce procédé suffit pour traduire une page, trier des courriels, rechercher par le sens ou tenir une conversation. ChatGPT, Claude et Gemini sont issus de ce domaine."
+ },
+ "vision": {
+  "Vision and perception": "Vision et perception",
+  "Vision": "Vision",
+  "White driverless car covered in sensors on a steep city street": "Voiture blanche sans conducteur, couverte de capteurs, dans une rue en forte pente",
+  "A Waymo driverless car on California Street in San Francisco, in 2022": "Voiture sans conducteur de Waymo dans California Street, à San Francisco, en 2022",
+  "To a computer, a photo is a grid of colored dots and a voice is a line that goes up and down. Vision and perception is the work of finding something meaningful in there: a face, a road sign, a tumor, a spoken word. Phones use it to unlock, cars use it to follow the road and hospitals use it on scans. It depends a lot on the examples used for training, so it can do well on some people or places and badly on others.": "Pour un ordinateur, une photo est une grille de points colorés et une voix est une courbe. La vision et la perception consistent à y repérer un élément porteur de sens : un visage, un panneau routier, une tumeur, un mot prononcé. Les téléphones s'en servent pour se déverrouiller, les voitures pour suivre la route, les hôpitaux pour lire des examens d'imagerie. Les résultats dépendent fortement des exemples d'entraînement : ils peuvent être bons pour certaines personnes ou certains lieux, et mauvais pour d'autres."
+ },
+ "predictifs": {
+  "Predictive systems": "Systèmes prédictifs",
+  "Prediction": "Prédiction",
+  "The eye of a hurricane seen from above": "Œil d'un ouragan vu du dessus",
+  "Hurricane Florence seen from the International Space Station in 2018": "Ouragan Florence vu de la Station spatiale internationale en 2018",
+  "This is the oldest and most common use of machine learning, and you probably know it from statistics. You take past data, find the patterns in it and use them to estimate something you don't know yet: tomorrow's temperature, the price of a house, the chance that a loan is repaid. The result is an estimate, so it comes with an error. It also assumes that tomorrow looks like yesterday, which is where many of these systems go wrong.": "La prédiction est l'usage le plus ancien et le plus répandu de l'apprentissage automatique, dans la continuité de la statistique. Elle part de données passées, y repère des régularités et s'en sert pour estimer une valeur inconnue : la température du lendemain, le prix d'un logement, la probabilité de remboursement d'un prêt. Le résultat est une estimation, donc assortie d'une erreur. La méthode suppose aussi que l'avenir ressemble au passé, hypothèse à l'origine de nombreux échecs."
+ },
+ "agents": {
+  "Agents": "Agents",
+  "Air traffic controller in silhouette above an airport": "Silhouette d'un contrôleur aérien au-dessus d'un aéroport",
+  "An air traffic controller in the tower at Amsterdam Schiphol": "Contrôleur aérien dans la tour de l'aéroport d'Amsterdam-Schiphol",
+  "A chatbot answers and stops. An agent keeps going: it is given a goal, picks a tool, looks at the result and decides what to do next. It can search the web, edit files or run a program along the way. This works well when nobody can write down the steps in advance. The price is that one early mistake can spread to everything that follows, so people still set limits and check the work.": "Un chatbot répond puis s'arrête. Un agent poursuit : il reçoit un objectif, choisit un outil, examine le résultat et décide de l'étape suivante. Il peut chercher sur le web, modifier des fichiers ou exécuter un programme. Cette méthode convient aux tâches dont les étapes ne peuvent pas être écrites à l'avance. En contrepartie, une erreur précoce peut se propager à toute la suite, d'où la nécessité de fixer des limites et de contrôler le travail."
+ },
+ "robotique": {
+  "Robotics": "Robotique",
+  "White robot arms behind glass in an exhibition": "Bras robotisés blancs derrière une vitre dans une exposition",
+  "Robot arms on show at Le Vaisseau in Strasbourg, France": "Bras robotisés exposés au Vaisseau, à Strasbourg",
+  "A robot has to deal with the real world, where floors are slippery and objects are never quite where you expect them. AI helps it in two ways. It turns what the cameras and sensors pick up into a picture of the surroundings, and it chooses the next movement. Learning on a real machine is slow and things break, so a good part of the training happens in a simulator first.": "Un robot agit dans le monde réel, où les sols glissent et où les objets ne se trouvent jamais exactement à l'endroit attendu. L'IA intervient à deux niveaux. Elle transforme les données des caméras et des capteurs en une représentation de l'environnement, puis elle choisit le mouvement suivant. L'apprentissage sur une machine réelle est lent et provoque des dégâts, si bien qu'une bonne partie de l'entraînement se déroule d'abord dans un simulateur."
+ },
+ "scientifique": {
+  "AI in science and industry": "IA dans les sciences et l'industrie",
+  "Science and industry": "Sciences et industrie",
+  "Gloved hands next to a microscope and a rack of test tubes": "Mains gantées près d'un microscope et d'un portoir de tubes à essai",
+  "Lab work with a microscope and test tubes": "Travail de laboratoire avec un microscope et des tubes à essai",
+  "Here AI is used by people who already have a job to do: a doctor reading a scan, a farmer looking at a sick plant, a biologist studying a protein. The methods are the same as in the other fields. What changes is the cost of being wrong, and the need for someone who knows the subject to check the result. A model that works in one hospital or one country may not work in the next.": "L'IA sert ici des professionnels dans leur métier : un médecin qui lit un examen, un agriculteur face à une plante malade, un biologiste qui étudie une protéine. Les méthodes sont celles des autres domaines. Le coût d'une erreur est plus élevé, et un spécialiste du sujet doit contrôler le résultat. Un modèle performant dans un hôpital ou dans un pays peut échouer dans un autre."
+ },
+ "ingenierie": {
+  "Engineering": "Ingénierie",
+  "Three people leaning over the same laptop": "Trois personnes penchées sur le même ordinateur portable",
+  "A team at a hackathon in Korçë, Albania": "Équipe lors d'un hackathon à Korçë, en Albanie",
+  "Having a good model is only the start. Someone has to write the instructions, connect the model to the right data, decide what happens when it fails and keep an eye on it once people use it. That is the engineering side. It looks a lot like ordinary software work, with one difference: the same question can get two different answers, so you test many cases where you would normally test one.": "Disposer d'un bon modèle ne suffit pas. Il faut rédiger les instructions, relier le modèle aux bonnes données, prévoir la conduite à tenir en cas d'échec et surveiller l'application une fois en service. Ce travail d'ingénierie ressemble au développement logiciel ordinaire, à une différence près : la même question peut recevoir deux réponses différentes, ce qui oblige à tester de nombreux cas là où un seul suffirait d'habitude."
+ },
+ "infrastructures": {
+  "Computing and costs": "Calcul et coûts",
+  "Wall of servers lit in blue": "Rangée de serveurs éclairés en bleu",
+  "Servers in a BalticServers data center": "Serveurs d'un centre de données de BalticServers",
+  "Behind every answer there is a building full of computers. Training a large model keeps thousands of chips busy, and every question asked afterwards uses some of them again. This field covers the chips, the data centers, the electricity and the bill. It explains why a few companies lead, why prices are counted in tokens and why AI now comes up in debates about energy.": "Chaque réponse mobilise un bâtiment rempli d'ordinateurs. L'entraînement d'un grand modèle occupe des milliers de puces, et chaque question posée ensuite en utilise de nouveau une partie. Ce domaine couvre les puces, les centres de données, l'électricité et la facture. Il explique l'avance de quelques entreprises, le décompte des prix en tokens et la place de l'IA dans les débats sur l'énergie."
+ },
+ "evaluation": {
+  "Testing, safety and law": "Évaluation, sûreté et droit",
+  "Testing and law": "Évaluation et droit",
+  "Crash test dummy with one arm raised in a car seat": "Mannequin d'essai de choc, un bras levé, dans un siège de voiture",
+  "A crash test dummy after a simulated frontal crash": "Mannequin après la simulation d'un choc frontal",
+  "How do you know a model is any good, and that it won't cause harm? You test it on cases it has never seen, you look at who it gets wrong and you try to break it before someone else does. Laws add their own rules, depending on the country and on what the system is used for. A single score never tells the whole story, so always ask who ran the test and on what.": "L'évaluation mesure la qualité d'un modèle et les dommages qu'il peut causer. Elle consiste à le tester sur des cas nouveaux, à identifier les personnes pour lesquelles il se trompe et à chercher ses failles avant que d'autres ne les exploitent. Le droit ajoute ses propres règles, selon le pays et l'usage du système. Un score isolé reste insuffisant : son interprétation dépend de l'auteur du test et des données utilisées."
+ },
+ "economie": {
+  "Economy, work and society": "Économie, travail et société",
+  "Economy and society": "Économie et société",
+  "Busy open-air market with sellers and shoppers": "Marché en plein air, vendeurs et clients",
+  "The Mfoundi market in Yaoundé, Cameroon": "Marché du Mfoundi à Yaoundé, au Cameroun",
+  "AI changes things well outside computing: how companies work, which tasks people do all day, how students learn, who gets paid for what was written or drawn. Research here moves more slowly than the announcements. Many studies measure what AI could do in a job, which is different from what has actually happened in that job. It helps to keep the two apart when you read a headline.": "Les effets de l'IA dépassent largement l'informatique : fonctionnement des entreprises, tâches quotidiennes des salariés, apprentissage des élèves, rémunération des auteurs et des artistes. La recherche avance ici plus lentement que les annonces. De nombreuses études mesurent le potentiel de l'IA dans un métier, ce qui diffère des effets réellement observés dans ce métier. Cette distinction aide à lire un titre de presse."
+ }
+}

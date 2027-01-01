@@ -1,31 +1,5 @@
 [
   {
-    "id": "bilan-mensuel",
-    "statut": "prevu",
-    "cree_le": "2027-01-01",
-    "maj_le": "2027-01-01",
-    "page": "semaine",
-    "titre": "The month in review",
-    "ordre": 3,
-    "genre": "module",
-    "sources": [],
-    "historique": [
-      {
-        "date": "2027-01-01",
-        "changement": "Created"
-      },
-      {
-        "date": "2027-01-01",
-        "changement": "Rewritten in English"
-      }
-    ],
-    "prevu": {
-      "contenu": "What turned out to matter this month, and what turned out to be wrong.",
-      "source_envisagee": "This week's pages, kept over time",
-      "frequence": "Every month"
-    }
-  },
-  {
     "id": "schema-agents",
     "statut": "publie",
     "cree_le": "2027-01-01",
@@ -714,25 +688,90 @@
   },
   {
     "id": "comparaison-par-tache",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "page": "modeles",
     "titre": "Comparison by task",
     "ordre": 2,
-    "genre": "module",
-    "sources": [],
+    "genre": "tableau",
+    "sources": [
+      {
+        "titre": "Arena leaderboard dataset (Hugging Face)",
+        "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "date_publication": "2026-12-31",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "contenu": {
+      "introduction": "On the Arena website, visitors send a request, get answers from two models without knowing their names, and vote for the one they prefer. The votes are turned into a score. The table gives the best-placed model from each company for six kinds of task, with its score.",
+      "colonnes": [
+        "OpenAI",
+        "Anthropic",
+        "Google"
+      ],
+      "lignes": [
+        {
+          "nom": "Conversation",
+          "valeurs": [
+            "GPT-6.3 Astra (Max), 1,551",
+            "Claude Fable 5 (High), 1,504",
+            "Gemini 4 Carbon (High), 1,531"
+          ]
+        },
+        {
+          "nom": "Creative writing",
+          "valeurs": [
+            "GPT-6.3 Astra (Max), 1,547",
+            "Claude Fable 5.2 (Max), 1,524",
+            "Gemini 4 Carbon (High), 1,547"
+          ]
+        },
+        {
+          "nom": "Building web pages",
+          "valeurs": [
+            "GPT-6.3 Astra (Max), 1,933",
+            "Claude Opus 5.6 (Max), 1,914",
+            "Gemini 4 Neon (xHigh), 1,760"
+          ]
+        },
+        {
+          "nom": "Questions about documents",
+          "valeurs": [
+            "GPT-6.3 Astra (Max), 1,578",
+            "Claude Fable 5.1 (Max), 1,513",
+            "Gemini 3.7 Flash (High), 1,484"
+          ]
+        },
+        {
+          "nom": "Questions about images",
+          "valeurs": [
+            "GPT-6.3 Astra (Max), 1,361",
+            "Claude Fable 5 (High), 1,309",
+            "Gemini 3.8 Flash (High), 1,294"
+          ]
+        },
+        {
+          "nom": "Making images",
+          "valeurs": [
+            "GPT-Image-2.5 Sunburst, 1,429",
+            "No model in this ranking",
+            "Gemini Nano Banana 3, 1,338"
+          ]
+        }
+      ],
+      "note": "Rankings published on December 28 and 29, 2026. Compare scores within a row only, because each task has its own scale. The word in brackets is the effort setting used. Small gaps mean little: in creative writing, OpenAI and Google are level, and OpenAI's score for documents rests on 533 votes. A vote says which answer people liked, and a pleasant answer can still contain mistakes."
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How the models do on writing, code, documents and images, test by test.",
-      "source_envisagee": "Artificial Analysis",
-      "frequence": "Every month"
-    }
+    ]
   },
   {
     "id": "evolution-des-prix",

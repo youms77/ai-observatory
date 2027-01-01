@@ -2,7 +2,10 @@
 const D = JSON.parse(document.getElementById("donnees").textContent);
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ech = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const jour = (iso, an = true) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", ...(an && { year: "numeric" }) });
+/* Langue de la page. dit(libellé anglais, valeur…) le rend dans cette langue ; les traductions sont dans src/fr.json. */
+const FR = document.documentElement.lang === "fr", LOCALE = FR ? "fr-FR" : "en-US";
+const dit = (t, ...v) => (D.libelles?.[t] ?? t).replace(/\{(\d)\}/g, (_, i) => v[i]);
+const jour = (iso, an = true) => new Date(iso + "T12:00:00").toLocaleDateString(LOCALE, { month: "long", day: "numeric", ...(an && { year: "numeric" }) }).replace(/^1 (?=\p{L})/u, FR ? "1er " : "1 ");
 const par = (f, id) => D[f].find(x => x.id === id);
 const POIDS = { forte: 0, moyenne: 1, faible: 2 };
 const toutes = D.nouvelles.filter(n => n.statut === "publie").sort((a, b) => POIDS[a.importance] - POIDS[b.importance] || a.date_evenement.localeCompare(b.date_evenement));
@@ -10,7 +13,7 @@ const lundiDe = iso => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getD
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const lundi = lundiDe(toutes.map(n => n.date_collecte).sort().at(-1));
 const news = toutes.filter(n => lundiDe(n.date_collecte) === lundi); // la semaine en cours ; les autres sont dans les archives
-const maj = Object.entries(D).filter(([k]) => !["valeurs", "fichiers", "dessins", "collecte"].includes(k)).flatMap(([, v]) => v).map(x => x.maj_le).sort().at(-1);
+const maj = Object.entries(D).filter(([k]) => !["valeurs", "fichiers", "dessins", "collecte", "libelles"].includes(k)).flatMap(([, v]) => v).map(x => x.maj_le).sort().at(-1);
 const sobre = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const trait = (d, t = 22, e = 1.9) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${e}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONES = {
@@ -33,10 +36,11 @@ const PAGES = {}, DETAILS = {}, MAISON = { nouvelles: "semaine", fiches: "socle"
 const publies = f => D[f].filter(x => x.statut === "publie"), prevus = f => D[f].filter(x => x.statut === "prevu");
 const nom = x => x.titre ?? x.nom ?? `${x.famille} ${x.version}`;
 /* Éléments à venir : même dessin partout. Le titre de section est facultatif. */
-const carteprevue = x => `<li><em>Planned</em><h3>${ech(nom(x))}</h3><p>${ech(x.prevu.contenu)}</p><p class="petit">${ech(x.prevu.source_envisagee)}. ${ech(x.prevu.frequence)}.</p></li>`;
-const suite = (xs, titre = "Coming later") => xs.length ? `<section class="suite"><h2>${ech(titre)}</h2><ul class="prevus">${xs.map(carteprevue).join("")}</ul></section>` : "";
+const carteprevue = x => `<li><em>${dit("Planned")}</em><h3>${ech(nom(x))}</h3><p>${ech(x.prevu.contenu)}</p><p class="petit">${ech(x.prevu.source_envisagee)}. ${ech(x.prevu.frequence)}.</p></li>`;
+const suite = (xs, titre = dit("Coming later")) => xs.length ? `<section class="suite"><h2>${ech(titre)}</h2><ul class="prevus">${xs.map(carteprevue).join("")}</ul></section>` : "";
 const blocsPrevus = page => D.blocs.filter(b => b.page === page && b.statut === "prevu").sort((a, b) => a.ordre - b.ordre);
-const ligneSources = (x, lies = []) => `<p class="petit">${x.sources.length > 1 ? "Sources" : "Source"}: ${x.sources.map(s => `<a href="${ech(s.url)}" target="_blank" rel="noopener">${ech(s.titre)}</a>`).join(", ")}.${lies.length ? `<br>Related: ${lies.map(l => `<a href="#${l.id}">${ech(nom(l))}</a>`).join(", ")}.` : ""}</p>`;
+const ligneSources = (x, lies = []) => { const s = x.sources.map(s => `<a href="${ech(s.url)}" target="_blank" rel="noopener">${ech(s.titre)}</a>`).join(", ");
+  return `<p class="petit">${x.sources.length > 1 ? dit("Sources: {0}.", s) : dit("Source: {0}.", s)}${lies.length ? `<br>${dit("Related: {0}.", lies.map(l => `<a href="#${l.id}">${ech(nom(l))}</a>`).join(", "))}` : ""}</p>`; };
 const figure = c => c ? `<figure class="image2"><figcaption>${ech(c.titre)}</figcaption>${IMAGES[c.genre](c)}</figure>` : "";
 /* Blocs communs à plusieurs pages : des cas datés, un tableau de comparaison (empilé sur petit écran) */
 const BLOCS = {
@@ -52,9 +56,9 @@ const IMAGES = {
     const f = D.valeurs["valeurs/fond-europe.json"], v = Object.fromEntries(D.valeurs[c.donnees.fichier_valeurs].map(l => [l.code, l]));
     const SEUILS = [15, 25, 35, 45], rang = p => SEUILS.filter(s => p >= s).length + 1;
     return `<div class="europe"><svg viewBox="0 0 ${f.largeur} ${f.hauteur}" role="img" aria-label="${ech(c.alt)}">${f.pays.map(p => { const l = v[p.code];
-      return `<path d="${p.d}" fill="var(--${l ? "r" + rang(+l.part) : "vide"})"${l ? ` data-v="${l.part}%" data-n="${ech(l.pays)}"` : ""}/>`; }).join("")}${c.donnees.etiquettes.map(k => { const [x, y] = f.pays.find(p => p.code === k.code).centre; return `<path d="M${x} ${y}L${k.x} ${k.y}" style="stroke:var(--ink);stroke-width:2;pointer-events:none"/>`; }).join("")}</svg>
-      ${c.donnees.etiquettes.map(k => `<span class="etq" data-c="${k.x},${k.y}"><b>${v[k.code].part}%</b>${ech(v[k.code].pays)}</span>`).join("")}
-      <div class="legende">${["Under 15%", "15 to 25%", "25 to 35%", "35 to 45%", "Over 45%"].map((t, i) => `<span><i style="background:var(--r${i + 1})"></i>${t}</span>`).join("")}<span><i style="background:var(--vide)"></i>No data</span></div></div>`;
+      return `<path d="${p.d}" fill="var(--${l ? "r" + rang(+l.part) : "vide"})"${l ? ` data-v="${pourcent(l.part)}" data-n="${ech(l.pays)}"` : ""}/>`; }).join("")}${c.donnees.etiquettes.map(k => { const [x, y] = f.pays.find(p => p.code === k.code).centre; return `<path d="M${x} ${y}L${k.x} ${k.y}" style="stroke:var(--ink);stroke-width:2;pointer-events:none"/>`; }).join("")}</svg>
+      ${c.donnees.etiquettes.map(k => `<span class="etq" data-c="${k.x},${k.y}"><b>${pourcent(v[k.code].part)}</b>${ech(v[k.code].pays)}</span>`).join("")}
+      <div class="legende">${[dit("Under 15%"), dit("15 to 25%"), dit("25 to 35%"), dit("35 to 45%"), dit("Over 45%")].map((t, i) => `<span><i style="background:var(--r${i + 1})"></i>${t}</span>`).join("")}<span><i style="background:var(--vide)"></i>${dit("No data")}</span></div></div>`;
   },
   piles(c) {
     const max = Math.max(...c.donnees.piles.map(p => p.valeur)), E = 20, H = Math.ceil(max) * E + 62;
@@ -70,10 +74,11 @@ const IMAGES = {
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${b(4, 4, 10, "hi")}${d.sujets.map((s, i) => b(pas * (i + 1) + 5.5, 40 + i * 10.5, 9, "r2")).join("")}</svg>
       <div class="d"><div>${ech(d.garde.sortie)}</div><div>${ech(d.renvoi.sortie)}</div></div></div><p class="note">${ech(d.note)}</p>`;
   } };
+const pourcent = v => FR ? String(v).replace(".", ",") + "\u00a0%" : v + "%";
 const europe = () => $$(".europe").forEach(z => { const s = $("svg", z), f = D.valeurs["valeurs/fond-europe.json"];
   const pose = () => $$(".etq", z).forEach(t => { const [x, y] = t.dataset.c.split(","), r = s.getBoundingClientRect(), o = z.getBoundingClientRect(), e = r.width / f.largeur; t.style.left = r.left - o.left + x * e + "px"; t.style.top = r.top - o.top + y * e + "px"; });
   new ResizeObserver(pose).observe(z);
   const b = document.createElement("span"); b.className = "bulle"; b.hidden = true; z.append(b);
-  z.addEventListener("pointermove", e => { const p = e.target.closest?.("[data-v]"); b.hidden = !p; if (p) { const r = z.getBoundingClientRect(); b.textContent = `${p.dataset.n}: ${p.dataset.v}`; b.style.left = Math.min(Math.max(e.clientX - r.left, 80), r.width - 80) + "px"; b.style.top = e.clientY - r.top + "px"; } });
+  z.addEventListener("pointermove", e => { const p = e.target.closest?.("[data-v]"); b.hidden = !p; if (p) { const r = z.getBoundingClientRect(); b.textContent = dit("{0}: {1}", p.dataset.n, p.dataset.v); b.style.left = Math.min(Math.max(e.clientX - r.left, 80), r.width - 80) + "px"; b.style.top = e.clientY - r.top + "px"; } });
   z.addEventListener("pointerleave", () => b.hidden = true); });
 

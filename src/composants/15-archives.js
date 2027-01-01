@@ -19,10 +19,10 @@ const archives = (() => {
         return { lundi: l, choisie, sujets: xs.filter(n => !e.retires.includes(n.id) && (choisie ? e.gardes.includes(n.id) : l !== lundi)) }; }).filter(x => x.sujets.length); } };
 })();
 const boutonGarder = id => { const g = archives.contient(id);
-  return `<button class="bouton garder" data-garder="${ech(id)}" aria-pressed="${g}">${trait(`<path d="M6 3.5h12v17l-6-4.5-6 4.5z"${g ? ' fill="currentColor"' : ""}/>`)}<span>${g ? "In my archive" : "Keep in my archive"}</span></button>`; };
+  return `<button class="bouton garder" data-garder="${ech(id)}" aria-pressed="${g}">${trait(`<path d="M6 3.5h12v17l-6-4.5-6 4.5z"${g ? ' fill="currentColor"' : ""}/>`)}<span>${g ? dit("In my archive") : dit("Keep in my archive")}</span></button>`; };
 {
   const avis = document.createElement("div"); avis.id = "avis"; avis.setAttribute("role", "status"); document.body.append(avis); let fin;
-  const dire = (texte, annule) => { ($("dialog[open]") ?? document.body).append(avis); avis.innerHTML = `<span>${ech(texte)}</span>${annule ? "<button>Undo</button>" : ""}`;
+  const annonce = (texte, annule) => { ($("dialog[open]") ?? document.body).append(avis); avis.innerHTML = `<span>${ech(texte)}</span>${annule ? `<button>${dit("Undo")}</button>` : ""}`;
     if (annule) $("button", avis).onclick = () => { annule(); avis.replaceChildren(); };
     clearTimeout(fin); fin = setTimeout(() => avis.replaceChildren(), 12000); };
   const rafraichir = () => { $$("[data-garder]").forEach(b => { const actif = document.activeElement === b, t = document.createElement("template"); t.innerHTML = boutonGarder(b.dataset.garder); const n = t.content.firstChild; b.replaceWith(n); if (actif) n.focus(); });
@@ -30,8 +30,8 @@ const boutonGarder = id => { const g = archives.contient(id);
   document.addEventListener("click", e => { const b = e.target.closest("[data-garder],[data-retirer]"); if (!b) return;
     const avant = archives.lire(), annule = () => { archives.ecrire(avant); rafraichir(); }, { garder, retirer } = b.dataset;
     if (retirer) { const tous = $$("[data-retirer]"), rang = tous.indexOf(b); archives.retirer(retirer); rafraichir();
-      const reste = $$("[data-retirer]"); (reste[Math.min(rang, reste.length - 1)] ?? $("#contenu")).focus(); return dire("Removed from your archive.", annule); }
-    if (archives.contient(garder)) { archives.relacher(garder); rafraichir(); return dire("No longer marked to keep."); }
-    archives.garder(garder); rafraichir(); dire("Kept. From that week, only the stories you keep stay in your archive.", annule); });
+      const reste = $$("[data-retirer]"); (reste[Math.min(rang, reste.length - 1)] ?? $("#contenu")).focus(); return annonce(dit("Removed from your archive."), annule); }
+    if (archives.contient(garder)) { archives.relacher(garder); rafraichir(); return annonce(dit("No longer marked to keep.")); }
+    archives.garder(garder); rafraichir(); annonce(dit("Kept. From that week, only the stories you keep stay in your archive."), annule); });
   addEventListener("storage", e => e.key === "archives" && rafraichir());
 }

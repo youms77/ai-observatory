@@ -32,3 +32,15 @@
  .menu-ouvert .barre ul{display:grid!important;margin:14px 0 8px}.menu-ouvert .cherche{display:flex!important;margin-top:12px}
  .menu-ouvert .barre li span,.menu-ouvert .cherche span{display:inline}
 }
+/* Choix de la langue : les deux noms, ou les codes quand la barre est repliée */
+.langues{display:flex;gap:4px;margin:14px 0 0;padding:3px;border-radius:20px;background:var(--panel);font-size:15px}
+.langues>*{flex:1;display:grid;place-items:center;min-height:36px;padding:0 8px;border-radius:17px;color:var(--accent);text-decoration:none}
+.langues b{font-weight:600}.langues i{display:none;font-style:normal;font-weight:600;text-transform:uppercase}
+.langues [aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(13,44,107,.18)}
+.langues a:hover b,.langues a:hover i{text-decoration:underline;text-underline-offset:4px}
+.replie .langues{flex-direction:column}.replie .langues b{display:none}.replie .langues i{display:block}.replie .langues>*{min-height:34px;width:38px;padding:0}
+[lang=fr] .marque span{white-space:normal}
+@media (max-width:760px){
+ .barre .langues{display:none}
+ .menu-ouvert .barre .langues{display:flex;flex-direction:row;margin-bottom:10px}.menu-ouvert .langues>*{min-height:42px;width:auto}.menu-ouvert .langues b{display:inline}.menu-ouvert .langues i{display:none}
+}

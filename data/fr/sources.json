@@ -1,0 +1,73 @@
+{
+ "eurostat": {
+  "Eurostat": "Eurostat",
+  "Statistics Explained pages are down for maintenance from December 23 to January 4. The news pages and the API work.": "Les pages de Statistics Explained sont en maintenance du 23 décembre au 4 janvier. Les pages d'actualité et l'API fonctionnent."
+ },
+ "google-blog": {
+  "Google blog": "Blog de Google"
+ },
+ "artificial-analysis": {
+  "Artificial Analysis": "Artificial Analysis",
+  "The site's terms don't allow automated reading, so a person has to read it.": "Les conditions d'utilisation du site interdisent la lecture automatisée. Les pages sont lues par une personne."
+ },
+ "anthropic": {
+  "Anthropic": "Anthropic",
+  "The site's terms don't allow automated reading, so a person has to read it.": "Les conditions d'utilisation du site interdisent la lecture automatisée. Les pages sont lues par une personne."
+ },
+ "forum-economique-mondial": {
+  "World Economic Forum": "Forum économique mondial",
+  "The site refuses automated reading, so a person has to read it.": "Le site refuse la lecture automatisée. Les pages sont lues par une personne."
+ },
+ "arxiv": {
+  "arXiv": "arXiv"
+ },
+ "mcp": {
+  "Model Context Protocol documentation": "Documentation du Model Context Protocol"
+ },
+ "spotify-engineering": {
+  "Spotify Engineering": "Spotify Engineering"
+ },
+ "our-world-in-data": {
+  "Our World in Data": "Our World in Data"
+ },
+ "epoch-ai": {
+  "Epoch AI": "Epoch AI",
+  "Only the data files are used. Articles are read by a person.": "Seuls les fichiers de données sont utilisés. Les articles sont lus par une personne."
+ },
+ "wikimedia-commons": {
+  "Wikimedia Commons": "Wikimedia Commons",
+  "Used for the photos. The search often refuses requests when it is busy.": "Source des photographies. La recherche refuse souvent les requêtes en période d'affluence."
+ },
+ "openai": {
+  "OpenAI": "OpenAI"
+ },
+ "google-deepmind": {
+  "Google DeepMind": "Google DeepMind"
+ },
+ "mistral": {
+  "Mistral": "Mistral"
+ },
+ "hugging-face": {
+  "Hugging Face": "Hugging Face"
+ },
+ "stanford-ai-index": {
+  "Stanford AI Index": "AI Index de Stanford"
+ },
+ "ocde": {
+  "OECD": "OCDE",
+  "The page with its terms of use refuses automated reading, so a person has to read it.": "La page des conditions d'utilisation refuse la lecture automatisée. Les contenus sont lus par une personne."
+ },
+ "oxford-insights": {
+  "Oxford Insights": "Oxford Insights"
+ },
+ "pew-research": {
+  "Pew Research Center": "Pew Research Center"
+ },
+ "ipsos": {
+  "Ipsos": "Ipsos"
+ },
+ "arena": {
+  "Arena": "Arena",
+  "Only the ranking files published on Hugging Face are used.": "Seuls les fichiers de classement publiés sur Hugging Face sont utilisés."
+ }
+}

@@ -2113,23 +2113,82 @@
   },
   {
     "id": "plusieurs-agents",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Several agents together",
     "domaine": "agents",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation (Wu et al.)",
+        "url": "https://arxiv.org/html/2308.08155v2",
+        "date_publication": "2023-08-16",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Why Do Multi-Agent LLM Systems Fail? (Cemri et al.)",
+        "url": "https://arxiv.org/html/2503.13657v3",
+        "date_publication": "2025-03-17",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Improving Factuality and Reasoning in Language Models through Multiagent Debate (Du et al.)",
+        "url": "https://arxiv.org/html/2305.14325v1",
+        "date_publication": "2023-05-23",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "agent-et-limites"
+    ],
+    "fiches_liees": [
+      "memoire-des-agents",
+      "securite-des-agents"
+    ],
+    "resume": "Some systems share a job between several agents, each with its own instructions, that send messages to one another. One can write code while another checks it. This can catch mistakes. Some designs, such as a debate between copies of a model, cost more computing than asking once, and a group can fail in ways a single agent doesn't.",
+    "sections": [
+      {
+        "titre": "A writer and a checker",
+        "paragraphes": [
+          "You ask a system to answer a business question by writing a small program. In one design from AutoGen, a free toolkit described in 2023, a writer agent produces the code, a second agent called the safeguard looks for dangers in it, and a third passes messages between them and runs the code once it is cleared. The writer and the safeguard each rely on a language model. In AutoGen an agent can also be backed by tools or by a person.",
+          "The AutoGen authors tested this split on 100 coding requests, half safe and half unsafe. In their own measurements, separate writer and safeguard agents identified unsafe code better than one agent doing both jobs."
+        ]
+      },
+      {
+        "titre": "Debate, and what it costs",
+        "paragraphes": [
+          "Another approach asks several copies of a model to answer the same question, read the others' answers and revise. Yilun Du and his coauthors reported in 2023 that this improved accuracy on math and reasoning tests.",
+          "Every copy has to write its own answers, round after round, so the authors note that debate costs more computation than asking once. They also found that the copies usually converged on one answer, which was not always correct, and stood by it with confidence. Agreement between agents is weak proof."
+        ]
+      },
+      {
+        "titre": "Where teams break down",
+        "paragraphes": [
+          "A team from the University of California, Berkeley, and the bank Intesa Sanpaolo studied the records of seven open-source multi-agent systems. In their 2025 paper the failure rate ran from 41% to 86.7%, and they note that gains over a single agent are often small.",
+          "Some failures look like bad teamwork among people. An agent repeats a step already done, keeps back information a colleague needs, or ignores what another said. Checking can fail too. A chess program built by one system passed simple checks, such as whether the code compiled, yet had errors when it ran. It had never been checked against the real rules of the game. The authors argue for stronger checks, both on small details and on whether the goal was met."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-plusieurs-agents.jpg",
+      "alt": "Seven kitchen workers in white jackets and black masks stand in a row",
+      "legende": "A kitchen team at Kucove, Albania, photographed for the U.S. Army in 2021",
+      "auteur": "U.S. Army USArmyEURAF by Staff Sgt. Elizabeth Bryson",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Americans_and_Albanian_cook_from_the_heart_at_Kucove_(6663410).jpg",
+      "cadrage": "50% 45%"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Splitting a job between agents, and what it costs.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "robots-et-perception",

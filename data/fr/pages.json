@@ -1,0 +1,27 @@
+{
+ "semaine": {
+  "This week": "Actualité"
+ },
+ "archives": {
+  "My archive": "Archives personnelles"
+ },
+ "socle": {
+  "Basics": "Notions de base",
+  "The ideas behind the AI news": "Notions fondamentales de l'IA"
+ },
+ "modeles": {
+  "Models": "Modèles"
+ },
+ "agents": {
+  "AI agents": "Agents d'IA"
+ },
+ "monde": {
+  "AI around the world": "IA dans le monde"
+ },
+ "test": {
+  "My quiz": "Quiz"
+ },
+ "sources": {
+  "Sources and method": "Sources et méthode"
+ }
+}
