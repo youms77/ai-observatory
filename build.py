@@ -7,7 +7,6 @@ Exemples :
 """
 import argparse
 import csv
-import datetime as dt
 import json
 import re
 import shutil
@@ -22,7 +21,6 @@ import langues
 
 RACINE = Path(__file__).resolve().parent
 TYPES = ["pages", "domaines", "fiches", "notions", "modeles", "nouvelles", "indicateurs", "test", "sources", "blocs"]
-MAX_NOUVELLES = 10  # par semaine
 TITRES = {"en": "AI Observatory", "fr": "Observatoire de l'IA"}  # le site s'écrit en anglais ; le français vient de data/fr/ (voir langues.py)
 # (fichier, champ, fichier visé) : tout identifiant cité doit exister
 LIENS = [
@@ -30,12 +28,6 @@ LIENS = [
     ("fiches", "domaine", "domaines"), ("fiches", "prerequis", "fiches"), ("fiches", "fiches_liees", "fiches"),
     ("domaines", "liens", "domaines"), ("notions", "domaine", "domaines"), ("notions", "fiche", "fiches"), ("test", "fiche_liee", "fiches"), ("blocs", "page", "pages"),
 ]
-
-
-def semaine(date):
-    """Semaine ISO d'une date, par exemple '2026-S53'."""
-    a, s, _ = dt.date.fromisoformat(date).isocalendar()
-    return f"{a}-S{s:02d}"
 
 
 def controler_schemas(donnees, dossier_schemas):
@@ -103,10 +95,6 @@ def controler_coherence(donnees, dossier):
             err.append(f"notions.json, élément « {x['id']} » : dessin {d.name} introuvable")
         elif re.search(r"<script|<foreignObject|\son\w+=|href", d.read_text(encoding="utf-8"), re.I):
             err.append(f"dessin {d.name} : script ou lien interdit")
-    publiees = [x for x in donnees["nouvelles"] if x["statut"] == "publie"]
-    for s, k in Counter(semaine(x["date_collecte"]) for x in publiees).items():
-        if k > MAX_NOUVELLES:
-            err.append(f"nouvelles.json : {k} nouveautés en {s}, la limite est de {MAX_NOUVELLES}")
     for x in donnees["test"]:
         if x["statut"] == "publie" and x["bonne_reponse"] >= len(x["choix"]):
             err.append(f"test.json, élément « {x['id']} » : bonne_reponse ne désigne aucun choix")

@@ -20,7 +20,7 @@ RACINE = Path(__file__).resolve().parent
 RUBRIQUES = ("pages", "domaines", "notions", "fiches", "modeles", "nouvelles", "indicateurs", "test", "sources", "blocs")
 # Champs jamais affichés, ou identiques dans les deux langues. Les titres des sources restent ceux des pages citées.
 GARDES = {"id", "statut", "cree_le", "maj_le", "historique", "sources", "prevu", "url", "fichier", "fichier_valeurs", "page", "licence", "licence_url", "auteur", "cadrage",
-          "domaine", "fiche", "fiche_liee", "fiches_liees", "modeles_lies", "prerequis", "liens", "importance", "preuve", "genre", "icone", "code", "date", "date_sortie",
+          "domaine", "region", "fiche", "fiche_liee", "fiches_liees", "modeles_lies", "prerequis", "liens", "importance", "preuve", "genre", "icone", "code", "date", "date_sortie",
           "date_evenement", "date_collecte", "origine", "representation", "type", "mode_collecte", "frequence", "derniere_verification", "etat", "question_page", "description",
           "fournisseur", "famille", "version", "version_precedente", "organisme", "devise", "disponibilite", "zone", "niveau"}
 CHIFFRES = re.compile(r"[\d.,$%/+\- ]+")

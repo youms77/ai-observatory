@@ -12,7 +12,13 @@ const toutes = D.nouvelles.filter(n => n.statut === "publie").sort((a, b) => POI
 const lundiDe = iso => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const lundi = lundiDe(toutes.map(n => n.date_collecte).sort().at(-1));
-const news = toutes.filter(n => lundiDe(n.date_collecte) === lundi); // la semaine en cours ; les autres sont dans les archives
+/* Ordre de la semaine : l'important d'abord, mais une région ou un domaine qui vient de passer attend son tour. */
+const alterner = liste => { const reste = [...liste], suite = [], vus = {}, recent = (n, cle, k) => suite.slice(-k).filter(x => x[cle] === n[cle]).length;
+  const cout = n => 2 * POIDS[n.importance] + 3 * recent(n, "region", 3) + 2 * recent(n, "domaine", 3) + .5 * (vus[n.region] ?? 0) + .3 * (vus[n.domaine] ?? 0);
+  while (reste.length) { let k = 0; reste.forEach((n, i) => { if (cout(n) < cout(reste[k])) k = i; });
+    const [n] = reste.splice(k, 1); suite.push(n); vus[n.region] = (vus[n.region] ?? 0) + 1; vus[n.domaine] = (vus[n.domaine] ?? 0) + 1; }
+  return suite; };
+const news = alterner(toutes.filter(n => lundiDe(n.date_collecte) === lundi)); // la semaine en cours ; les autres sont dans les archives
 const maj = Object.entries(D).filter(([k]) => !["valeurs", "fichiers", "dessins", "collecte", "libelles"].includes(k)).flatMap(([, v]) => v).map(x => x.maj_le).sort().at(-1);
 const sobre = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const trait = (d, t = 22, e = 1.9) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${e}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;

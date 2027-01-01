@@ -10,7 +10,9 @@ from PIL import Image, ImageOps
 
 from .collecte import DOSSIER
 
-LARGEUR, QUALITE = 1600, 76
+LARGEUR, QUALITE = 1600, 72
+SECONDE = 1000  # une photo « <id>-2 » ne dépasse jamais 680 px à l'écran
+POIDS_MAX = 260_000  # octets : une semaine chargée compte une centaine de photos
 LICENCES = re.compile(r"(CC0|CC BY(-SA)? \d\.\d|Public domain)\b", re.I)  # ni NC, ni ND
 DOMAINE_PUBLIC = "https://creativecommons.org/publicdomain/mark/1.0/"
 
@@ -27,8 +29,13 @@ def preparer(nom, dossier=DOSSIER / "photos"):
         image = ImageOps.exif_transpose(image).convert("RGB")
     if image.width < 1200 or image.width < image.height:
         raise ValueError(f"photo trop petite ou verticale : {image.width} x {image.height}")
-    image.thumbnail((LARGEUR, LARGEUR))
+    largeur = SECONDE if nom.endswith("-2") else LARGEUR
+    image.thumbnail((largeur, largeur))
     (dossier / "pret").mkdir(exist_ok=True)
-    image.save(dossier / "pret" / f"{nom}.jpg", quality=QUALITE, optimize=True)  # sans métadonnées
+    pret, qualite = dossier / "pret" / f"{nom}.jpg", QUALITE
+    image.save(pret, quality=qualite, optimize=True, progressive=True)  # sans métadonnées
+    while pret.stat().st_size > POIDS_MAX and qualite > 50:
+        qualite -= 6
+        image.save(pret, quality=qualite, optimize=True, progressive=True)
     return {"fichier": f"images/{nom}.jpg", "alt": "", "legende": "", "auteur": fiche["auteur"], "licence": fiche["licence"],
             "licence_url": (fiche["licence_url"] or DOMAINE_PUBLIC).replace("http://", "https://"), "page": fiche["page"]}

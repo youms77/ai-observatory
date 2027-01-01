@@ -5,7 +5,9 @@ Un élément porte ses champs de contenu. Le code ajoute statut, dates et histor
 Pour modifier un élément déjà publié, il porte aussi "changement" : ce qui change, en anglais.
 
 1. python -m agents --preparer    écrit collecte/a_verifier.json pour le vérificateur
+   Au-delà de PAR_LOT éléments, il écrit aussi a_verifier-1.json, a_verifier-2.json… : un vérificateur par fichier.
 2. le vérificateur écrit collecte/verification.json : [{"id", "empreinte", "verdict": "accepte" ou "refuse", "ecarts": []}]
+   (ou verification-1.json, verification-2.json… : un fichier par lot vérifié)
 3. python -m agents --publier     publie les éléments acceptés
 
 Avec --lot NOM, ces fichiers sont dans collecte/lots/NOM/ : plusieurs lots avancent sans se gêner.
@@ -27,8 +29,9 @@ from .config import RACINE
 from .lecture import fichier
 
 TYPES = ("nouvelles", "modeles", "fiches", "notions", "test", "indicateurs", "blocs")
+PAR_LOT = 8  # éléments par vérificateur : au-delà, il survole
 GERES = ("statut", "cree_le", "maj_le", "date_collecte", "historique", "prevu")  # champs tenus par le code
-HORS_TEXTE = ("id", "url", "fichier", "page", "licence", "licence_url", "auteur", "cadrage", "domaine", "fiches_liees", "modeles_lies", "donnees", "images", "image", "sources")
+HORS_TEXTE = ("id", "url", "fichier", "page", "licence", "licence_url", "auteur", "cadrage", "domaine", "region", "fiches_liees", "modeles_lies", "donnees", "images", "image", "sources")
 INTERDITS = [(re.compile(r"[—–]"), "tiret long"), (re.compile(r"\b(what changed|why it matters|key takeaways?)\b", re.I), "intertitre passe-partout"),
              (re.compile(r"\b\d+[- ]min(ute)?s? read\b", re.I), "temps de lecture")]
 
@@ -93,8 +96,27 @@ def preparer(dossier=DOSSIER, commun=None):
                        "nombres_absents_des_sources": sorted(nombres(affiche) - nombres(lu))})
     if erreurs:
         raise Blocage("\n".join(erreurs))
+    for vieux in dossier.glob("a_verifier*.json"):
+        vieux.unlink()
     ecrire_json(dossier / "a_verifier.json", sortie)
+    # Un texte déjà accepté, inchangé, n'est pas relu : seuls les textes corrigés repartent chez le vérificateur
+    connus = {(v["id"], v["empreinte"]) for v in verdicts(dossier) if v["verdict"] == "accepte" and not v["ecarts"]}
+    restent = [e for e in sortie if (e["id"], e["empreinte"]) not in connus]
+    if len(sortie) > PAR_LOT:
+        for k in range(0, len(restent), PAR_LOT):
+            ecrire_json(dossier / f"a_verifier-{k // PAR_LOT + 1}.json", restent[k:k + PAR_LOT])
     return sortie
+
+
+def verdicts(dossier):
+    """Toutes les réponses des vérificateurs, un fichier par lot. Pour un même texte, un refus l'emporte."""
+    tous = {}
+    for p in sorted(dossier.glob("verification*.json")):
+        for v in lire_json(p, []):
+            cle = (v["id"], v["empreinte"])
+            if cle not in tous or v["verdict"] != "accepte" or v["ecarts"]:
+                tous[cle] = v
+    return list(tous.values())
 
 
 def integrer(donnees, x, jour, rubrique):
@@ -130,7 +152,7 @@ def publier(journal, jour=None, dossier=DOSSIER, data=RACINE / "data", commun=No
     brouillon = lire_json(dossier / "brouillon.json", None)
     if brouillon is None:
         raise Blocage("brouillon.json est absent")
-    avis = {(v["id"], v["empreinte"]): v for v in lire_json(dossier / "verification.json", [])}
+    avis = {(v["id"], v["empreinte"]): v for v in verdicts(dossier)}
     acceptes, refuses = [], []
     for f, x in elements(brouillon):
         v = avis.get((x["id"], empreinte(x)))
@@ -163,8 +185,9 @@ def publier(journal, jour=None, dossier=DOSSIER, data=RACINE / "data", commun=No
         journal.noter("publication", "publié", rubrique=f, element=x["id"])
     for f, x, ecarts in refuses:
         journal.noter("vérification", "refusé", "alerte", rubrique=f, element=x["id"], ecarts=ecarts)
-    for nom in ("brouillon", "verification", "a_verifier", "choix"):
-        (dossier / f"{nom}.json").unlink(missing_ok=True)
+    for motif in ("brouillon.json", "verification*.json", "a_verifier*.json", "choix.json"):
+        for p in dossier.glob(motif):
+            p.unlink()
     if commun == dossier:  # mise à jour hebdomadaire : ces sujets ont été jugés
         ecrire_json(dossier / "sujets.json", [])
     return [x["id"] for _, x, _ in acceptes], [(x["id"], e) for _, x, e in refuses]

@@ -7,6 +7,7 @@
     "titre": "One in three EU companies now uses AI",
     "titre_court": "AI in EU companies",
     "domaine": "economie",
+    "region": "europe",
     "date_evenement": "2026-12-15",
     "date_collecte": "2027-01-01",
     "importance": "forte",
@@ -41,6 +42,10 @@
       {
         "date": "2027-01-01",
         "changement": "Written as a short article, with a second photo"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Region added"
       }
     ],
     "images": {
@@ -109,6 +114,7 @@
     "titre": "Google launches Gemini Helium for high-volume work",
     "titre_court": "Gemini Helium",
     "domaine": "generatifs",
+    "region": "amerique-du-nord",
     "date_evenement": "2026-12-18",
     "date_collecte": "2027-01-01",
     "importance": "moyenne",
@@ -151,6 +157,10 @@
       {
         "date": "2027-01-01",
         "changement": "Written as a short article, with a second photo"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Region added"
       }
     ],
     "images": {
@@ -211,6 +221,7 @@
     "titre": "Claude Opus 5.6 and Sonnet 5.6 arrive with strict filters",
     "titre_court": "Claude Opus and Sonnet 5.6",
     "domaine": "generatifs",
+    "region": "amerique-du-nord",
     "date_evenement": "2026-12-21",
     "date_collecte": "2027-01-01",
     "importance": "moyenne",
@@ -241,6 +252,10 @@
       {
         "date": "2027-01-01",
         "changement": "Written as a short article, with a second photo"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Region added"
       }
     ],
     "images": {
@@ -313,6 +328,7 @@
     "titre": "OpenAI's GPT-6.3 Astra can listen and watch",
     "titre_court": "GPT-6.3 Astra",
     "domaine": "generatifs",
+    "region": "amerique-du-nord",
     "date_evenement": "2026-12-11",
     "importance": "moyenne",
     "preuve": "annonce_editeur",
@@ -375,6 +391,10 @@
       {
         "date": "2027-01-01",
         "changement": "Published"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Region added"
       }
     ]
   },
@@ -387,6 +407,7 @@
     "titre": "Big employers now put AI skills at the top of their list",
     "titre_court": "AI skills lead employers' lists",
     "domaine": "economie",
+    "region": "monde",
     "date_evenement": "2026-12-03",
     "importance": "moyenne",
     "preuve": "confirme_tiers",
@@ -439,6 +460,10 @@
       {
         "date": "2027-01-01",
         "changement": "Published"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Region added"
       }
     ]
   }
