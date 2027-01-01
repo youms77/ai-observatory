@@ -514,23 +514,95 @@
   },
   {
     "id": "surapprentissage",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Overfitting",
     "domaine": "fondements",
-    "sources": [],
+    "resume": "A model overfits when it follows its training examples so closely that it gets new cases wrong. Think of a student who memorizes the answers to last year's exam and is lost when the questions change. A high score on the training examples therefore says little about how the model will do later.",
+    "sections": [
+      {
+        "titre": "A forest of healthy and sick trees",
+        "paragraphes": [
+          "Google's machine learning course gives this example. You have a map of a forest that marks which trees are healthy and which are sick. You want a model, a program that learns a rule from examples, to guess the health of a tree from where it stands.",
+          "One model draws complicated shapes around the dots and sorts almost every tree on the map correctly. Then it is shown a second set of trees that it has never seen, and it does badly. The shapes followed accidents of the first map that the other trees do not share."
+        ]
+      },
+      {
+        "titre": "How it is caught",
+        "paragraphes": [
+          "The usual check is to keep some examples aside. The model learns from one group, called the training set, and is tested on others that it did not learn from. The loss, a number that measures how wrong the guesses are, is followed for both groups while training goes on.",
+          "At first the two curves fall together. If the loss keeps falling on the training set but starts to rise on the examples kept aside, the model is probably overfitting. The opposite problem is called underfitting, where the model does poorly even on the examples it learned from."
+        ]
+      },
+      {
+        "titre": "When the test is not enough",
+        "paragraphes": [
+          "Google names two broad causes: a model that is too complex, and training examples that do not look like real life. The second one can slip past the check. If the examples kept aside share the same gap as the training examples, the model can score well on both and still fail once it is in use.",
+          "The world can also change. A model that learned what viewers liked over past years may miss what they like next. Shuffling the data before splitting it helps make the groups alike, but it cannot tell you about habits that have not appeared yet."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "Checking a model for overfitting",
+      "alt": "Four steps: set examples aside, train, compare the two losses, test on real cases",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Set examples aside",
+            "detail": "Shuffle the data, then keep part of it out of training."
+          },
+          {
+            "nom": "Train",
+            "detail": "The model learns from the rest."
+          },
+          {
+            "nom": "Compare",
+            "detail": "Follow the loss on both groups. A widening gap is a warning."
+          },
+          {
+            "nom": "Watch real use",
+            "detail": "Check the guesses on new cases, because real life can differ from the test."
+          }
+        ]
+      }
+    },
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "donnees-apprentissage",
+      "reseaux-de-neurones",
+      "evaluer-un-modele"
+    ],
+    "sources": [
+      {
+        "titre": "Overfitting, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+        "date_publication": "2025-12-03",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-surapprentissage.jpg",
+      "alt": "Rows of empty desks and chairs set out in a school hall",
+      "legende": "An exam hall in a high school",
+      "auteur": "Wing045",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Exam_Hall.jpeg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Why a model can shine on its own examples and fail on new ones.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "modeles-de-diffusion",
@@ -594,23 +666,76 @@
   },
   {
     "id": "tokens",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Tokens",
     "domaine": "langage",
-    "sources": [],
+    "resume": "A language model handles text in pieces called tokens. A token can be a whole word, part of a word or a single character such as a comma. The word cats, for example, might be read as cat followed by s. The model reads and predicts text in these pieces.",
+    "sections": [
+      {
+        "titre": "Cutting words into pieces",
+        "paragraphes": [
+          "Take the word unwatched. A model might receive it as three tokens: un, watch and ed. The first is a prefix, a piece added in front of a word, and the last is an ending. Most modern language models cut text into chunks like these, some as long as a whole word and others a single character.",
+          "To write, the model estimates which token is likely to come next. Given the sentence \"When I hear rain on my roof, I ___ in my kitchen\", it can give a probability to several ways of filling the gap, such as cooking soup or taking a nap."
+        ]
+      },
+      {
+        "titre": "Why not whole words",
+        "paragraphes": [
+          "A program with a fixed list of words is stuck when it meets a name or a rare word that is not on the list. In 2015, Rico Sennrich and his coauthors proposed writing such words as a series of smaller units, in a system that translates text.",
+          "They compared several ways of cutting words, including byte pair encoding, a method that comes from data compression. In their tests on translation from English into German and Russian, models working with pieces of words did better than one that looked up the missing words in a dictionary."
+        ]
+      },
+      {
+        "titre": "A token is not a word",
+        "paragraphes": [
+          "In English, Google's course gives a rough rule: one token is about 4 characters, so 400 tokens make about 300 words. This is an average.",
+          "The rule also changes with the language, because each language is cut differently. Do not use the English figure to estimate a text in French or Japanese."
+        ]
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "fenetre-de-contexte",
+      "cout-d-une-requete",
+      "rag"
+    ],
+    "sources": [
+      {
+        "titre": "Introduction to Large Language Models, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/llm",
+        "date_publication": "2026-01-09",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Neural Machine Translation of Rare Words with Subword Units (Sennrich et al.)",
+        "url": "https://arxiv.org/abs/1508.07909",
+        "date_publication": "2015-08-31",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-tokens.jpg",
+      "alt": "Lines of small metal letters set in a printing frame",
+      "legende": "Metal type assembled to print a page",
+      "auteur": "Jeremy Keith from Brighton & Hove, United Kingdom",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Movable_type_-_Flickr_-_adactio.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "The pieces of words that a model reads and writes.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "fenetre-de-contexte",

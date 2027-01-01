@@ -108,5 +108,69 @@
     ],
     "bonne_reponse": 0,
     "explication": "The survey counts companies. One that uses a single small tool counts as much as one that relies on AI every day."
+  },
+  {
+    "id": "q-surapprentissage",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "surapprentissage",
+    "sources": [
+      {
+        "titre": "Overfitting, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+        "date_publication": "2025-12-03",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A model that spots sick trees is almost perfect on its training photos and also on photos kept aside from the same forest. In another forest it often fails. What is the most likely explanation?",
+    "choix": [
+      "The model was too simple to learn anything from the first forest",
+      "The examples from the first forest did not represent what the model meets elsewhere",
+      "The model cannot be overfitting, so the new photos must be wrong"
+    ],
+    "bonne_reponse": 1,
+    "explication": "The photos kept aside came from the same place as the training photos, so they shared its quirks. A good score on them did not show how the model would do somewhere else.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-tokens",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "tokens",
+    "sources": [
+      {
+        "titre": "Introduction to Large Language Models, Machine Learning Crash Course (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/llm",
+        "date_publication": "2026-01-09",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Neural Machine Translation of Rare Words with Subword Units (Sennrich et al.)",
+        "url": "https://arxiv.org/abs/1508.07909",
+        "date_publication": "2015-08-31",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A form accepts at most 400 tokens. You have an English text of 400 words. Will it fit?",
+    "choix": [
+      "Yes, because each word is one token",
+      "Probably not, because 400 words usually make more than 400 tokens",
+      "Yes, because tokens are longer than words"
+    ],
+    "bonne_reponse": 1,
+    "explication": "In English, 400 tokens hold roughly 300 words. A text of 400 words would usually need more tokens than the form allows. The rule is an average, so an unusual text can fall on either side.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]

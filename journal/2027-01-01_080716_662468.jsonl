@@ -1,0 +1,4 @@
+{"heure": "2027-01-01T08:07:17+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "fiches", "element": "surapprentissage"}}
+{"heure": "2027-01-01T08:07:17+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "fiches", "element": "tokens"}}
+{"heure": "2027-01-01T08:07:17+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "test", "element": "q-surapprentissage"}}
+{"heure": "2027-01-01T08:07:17+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "test", "element": "q-tokens"}}
