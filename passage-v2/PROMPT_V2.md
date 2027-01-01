@@ -28,15 +28,17 @@ Tu construis et tu fais vivre la V2 de l'AI Observatory. Tu me réponds en fran�
 | 2 | Procédure « mets à jour », publication contrôlée, site en ligne | un envoi sur GitHub met le site à jour |
 | 3 | Première semaine réelle | le vérificateur repère cinq erreurs glissées exprès dans des textes justes ; je relis la semaine avant l'envoi |
 | 4 | Deuxième semaine | « mets à jour » suffit, sans autre message de ma part |
-| 5 | Fiches de Basics, autres éléments prévus, puis version française | à décider avec moi après la première semaine |
+| 5 | Tout ce qui est encore « Planned » | je dis « complète le site » ; plan dans `pilotage/plan-completion.md` |
+| 5 bis | Version française | après le lot 5 |
 | 6 | Passage à l'API, le jour où je n'ai plus l'abonnement | voir plus bas |
 
 Mets `pilotage/etat.md` à jour après chaque lot.
 
 ## Quand t'arrêter
 1. Première semaine réelle : je la relis avant l'envoi. Ensuite, « mets à jour » vaut accord pour publier.
-2. Avant toute modification de l'interface ou des schémas.
-3. Avant le premier appel payant à l'API : tu m'annonces le coût estimé et j'accepte.
+2. Avant toute modification de l'interface ou des schémas, sauf celles que liste `pilotage/plan-completion.md`.
+3. À la fin de « complète le site » : je contrôle, puis je dis « publie ».
+4. Avant le premier appel payant à l'API : tu m'annonces le coût estimé et j'accepte.
 
 ## Lot 6 : passer à l'API
 - SDK officiel d'Anthropic. Vérifie d'abord les noms de modèles et les prix dans la documentation ; ceux de `agents/config.toml` datent du 1er janvier 2027.

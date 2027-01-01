@@ -11,7 +11,8 @@
 - **Pour mettre à jour :** l'utilisateur dit « mets à jour » ; suivre `.claude/skills/mets-a-jour/SKILL.md`.
 - **Relecture demandée** pour la première semaine réelle (lot 3). Retirer cette ligne ensuite.
 - Collecte du 2027-01-01 : 20 sujets en attente de tri dans `collecte/sujets.json`, sur l'ordinateur seulement.
-- À demander : le métier visé, pour écrire `collecte/profil.md` (sur l'ordinateur seulement) et orienter le tri.
+- **Pour compléter le site :** l'utilisateur dit « complète le site » ; suivre `.claude/skills/complete-le-site/SKILL.md`. Plan : `pilotage/plan-completion.md`. Avancement : `python -m agents --reste`.
+- Tri : l'utilisateur choisit lui-même ce qu'il garde, au ressenti. Proposer varié, ne pas deviner son métier.
 - Traduction française après les retours sur l'anglais.
 
 ## Lots de la V2

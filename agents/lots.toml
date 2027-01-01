@@ -1,0 +1,65 @@
+# Les lots de « complète le site ». L'avancement se déduit de data/ : un élément publié est fait.
+# Voir : python -m agents --reste
+
+[pilote]
+titre = "Essai sur deux fiches, et test du vérificateur"
+fiches = ["surapprentissage", "tokens"]
+
+[quiz-et-sources]
+titre = "Quiz qui se souvient, état des sources"
+blocs = ["rappels-espaces", "suivi-des-progres", "questions-ouvertes", "etat-des-collectes", "alerte-source"]
+
+[fiches-1]
+titre = "Comment une machine apprend"
+fiches = ["donnees-apprentissage", "reseaux-de-neurones", "regression-et-classification", "derive-des-donnees"]
+
+[fiches-2]
+titre = "Parler avec un modèle"
+fiches = ["temperature", "fenetre-de-contexte", "hallucinations", "ecrire-un-prompt"]
+
+[fiches-3]
+titre = "Former et évaluer un modèle"
+fiches = ["fine-tuning", "rlhf", "modeles-de-diffusion", "evaluer-un-modele"]
+
+[fiches-4]
+titre = "Voir, entendre, se repérer"
+fiches = ["classification-images", "reconnaissance-vocale", "reconnaissance-faciale", "robots-et-perception"]
+
+[fiches-5]
+titre = "Agents et simulation"
+fiches = ["memoire-des-agents", "plusieurs-agents", "securite-des-agents", "simulation"]
+
+[fiches-6]
+titre = "Santé, agriculture, biologie"
+fiches = ["ia-en-sante", "ia-en-agriculture", "repliement-des-proteines", "apprentissage-par-renforcement"]
+
+[fiches-7]
+titre = "Argent, équité, travail, droit"
+fiches = ["score-de-credit", "biais-et-equite", "ia-et-emploi", "droits-d-auteur"]
+
+[fiches-8]
+titre = "Machines, énergie, coûts"
+fiches = ["puces-graphiques", "energie-des-centres", "cout-d-une-requete", "surveiller-une-application"]
+
+[monde-1]
+titre = "Nouvelles mesures sur la carte"
+indicateurs = ["recherche-par-habitant", "investissement", "energie", "usage-entreprises"]
+
+[monde-2]
+titre = "Statistique spatiale et deux mesures à confirmer"
+indicateurs = ["analyse-spatiale", "preparation-etats", "opinion-publique"]
+
+[agents]
+titre = "La page AI agents"
+blocs = ["echecs-documentes", "securite", "adoption", "comparaison-outils"]
+
+[modeles]
+titre = "La page Models"
+blocs = ["modeles-ouverts", "evolution-des-prix"]
+
+# Hors des lots, avec la raison
+[hors-lots]
+titre = "Pas maintenant"
+blocs = ["bilan-mensuel", "comparaison-par-tache"]
+nouvelles = ["gpt-6-3-astra-sortie", "wef-emploi-2027"]
+raisons = { bilan-mensuel = "il faut un mois de nouveautés", comparaison-par-tache = "Artificial Analysis se lit à la main", gpt-6-3-astra-sortie = "annonce du 11 décembre, déjà traitée dans Models", wef-emploi-2027 = "le site refuse les robots : lecture à la main" }

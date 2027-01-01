@@ -29,8 +29,8 @@ def en_texte(page):
 
 
 def hotes_permis():
-    """Sites que le script peut ouvrir : ceux dont agents/sources.toml dit lecture = "script"."""
-    return {h for s in sources().values() if s["lecture"] == "script"
+    """Sites que le script peut ouvrir : ceux de sources.toml dont lecture = "script", et ceux de config.toml."""
+    return set(charger()["lecture"]["hotes"]) | {h for s in sources().values() if s["lecture"] == "script"
             for h in [urllib.parse.urlsplit(s["url"]).netloc, *s.get("hotes", [])]}
 
 

@@ -30,7 +30,7 @@ def charger(fichier=FICHIER):
         raise ErreurConfig(f"{fichier} est absent") from None
     except tomllib.TOMLDecodeError as e:
         raise ErreurConfig(f"{Path(fichier).name} est mal formé : {e}") from None
-    for section in ("depense", "modeles", "prix", "collecte"):
+    for section in ("depense", "modeles", "prix", "collecte", "lecture"):
         if not isinstance(c.get(section), dict):
             raise ErreurConfig(f"section [{section}] absente")
     _positif(c["depense"], "plafond_usd", "depense")

@@ -160,6 +160,28 @@ class TestPublication(Dossier):
             self.x[champ] = garde
 
 
+    def test_lot_separe(self):
+        """Un lot lit les lectures communes et ne vide pas les sujets de la semaine."""
+        lot = self.dossier / "lots" / "fiches-1"
+        collecte.ecrire_json(lot / "brouillon.json", {"nouvelles": [self.x]})
+        collecte.ecrire_json(self.dossier / "sujets.json", [{"id": "a"}])
+        d = publication.preparer(lot, self.dossier)
+        collecte.ecrire_json(lot / "verification.json", [{"id": e["id"], "empreinte": e["empreinte"], "verdict": "accepte", "ecarts": []} for e in d])
+        self.assertEqual(publication.publier(self.journal, JOUR, lot, self.data, self.dossier)[0], ["sujet-essai"])
+        self.assertEqual(len(collecte.lire_json(self.dossier / "sujets.json", [])), 1)
+        self.assertRaises(publication.Blocage, publication.dossier_du_lot, "../data")
+
+    def test_lots_complets(self):
+        """Chaque élément prévu appartient à un lot et à un seul."""
+        import tomllib
+        lots = tomllib.loads((RACINE / "agents" / "lots.toml").read_text(encoding="utf-8"))
+        dans = [(f, i) for lot in lots.values() for f in publication.TYPES for i in lot.get(f, [])]
+        self.assertEqual(len(dans), len(set(dans)))
+        connus = {(f, x["id"]): x["statut"] for f in publication.TYPES for x in collecte.lire_json(self.data / f"{f}.json", [])}
+        self.assertEqual(set(dans) - set(connus), set())
+        self.assertEqual({k for k, s in connus.items() if s == "prevu"} - set(dans), set())
+
+
 class TestPhotos(Dossier):
     def test_licences(self):
         from PIL import Image

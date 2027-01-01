@@ -28,3 +28,16 @@ cache_lecture = 0.20
 agent_utilisateur = "ai-observatory-collector/2.0"   # nom générique, sans donnée personnelle
 pause_s = 3                 # entre deux requêtes vers le même site
 delai_max_s = 20            # au-delà, la source est notée en panne
+
+[lecture]
+# Sites de référence que `--lire` peut ouvrir, en plus de ceux de sources.toml.
+# robots.txt et conditions d'utilisation lus le 2027-01-01. Avant d'en ajouter un, lire les siens.
+# Écartés, car ils interdisent les robots : nvidia.com, deepseek.com, who.int.
+hotes = [
+  "developers.google.com", "docs.cloud.google.com", "ai.google.dev",   # CC BY 4.0
+  "genai.owasp.org",                                                     # CC BY-SA 4.0
+  "www.iea.org", "www.ilo.org", "www.frontiersin.org",                  # CC BY, sauf mention contraire
+  "www.nist.gov", "science.nasa.gov", "www.copyright.gov",              # organismes publics américains
+  "www.ebi.ac.uk", "www.myfico.com",                                    # lecture permise : reformuler, citer
+  "incidentdatabase.ai",                                                 # quelques pages seulement, jamais en masse
+]

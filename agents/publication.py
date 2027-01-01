@@ -7,6 +7,9 @@ Pour modifier un élément déjà publié, il porte aussi "changement" : ce qui 
 1. python -m agents --preparer    écrit collecte/a_verifier.json pour le vérificateur
 2. le vérificateur écrit collecte/verification.json : [{"id", "empreinte", "verdict": "accepte" ou "refuse", "ecarts": []}]
 3. python -m agents --publier     publie les éléments acceptés
+
+Avec --lot NOM, ces fichiers sont dans collecte/lots/NOM/ : plusieurs lots avancent sans se gêner.
+Les lectures et les photos restent communes, dans collecte/.
 """
 import datetime as dt
 import hashlib
@@ -16,13 +19,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 from pathlib import Path
 
 from .collecte import DOSSIER, ecrire_json, lire_json
 from .config import RACINE
 from .lecture import fichier
 
-TYPES = ("nouvelles", "modeles", "fiches", "notions", "test", "indicateurs")
+TYPES = ("nouvelles", "modeles", "fiches", "notions", "test", "indicateurs", "blocs")
 GERES = ("statut", "cree_le", "maj_le", "date_collecte", "historique", "prevu")  # champs tenus par le code
 HORS_TEXTE = ("id", "url", "fichier", "page", "licence", "licence_url", "auteur", "cadrage", "domaine", "fiches_liees", "modeles_lies", "donnees", "images", "image", "sources")
 INTERDITS = [(re.compile(r"[—–]"), "tiret long"), (re.compile(r"\b(what changed|why it matters|key takeaways?)\b", re.I), "intertitre passe-partout"),
@@ -59,13 +63,22 @@ def elements(brouillon):
     return [(f, x) for f in TYPES for x in brouillon.get(f, [])]
 
 
-def preparer(dossier=DOSSIER):
+def dossier_du_lot(lot):
+    if lot is None:
+        return DOSSIER
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", lot):
+        raise Blocage("nom de lot attendu : minuscules, chiffres et tirets")
+    return DOSSIER / "lots" / lot
+
+
+def preparer(dossier=DOSSIER, commun=None):
     """Contrôles automatiques, puis le dossier remis au vérificateur."""
+    commun = commun or dossier
     sortie, erreurs = [], []
     for f, x in elements(lire_json(dossier / "brouillon.json", {})):
         lectures, lu = [], ""
         for s in x.get("sources", []):
-            p = fichier(s["url"], dossier)
+            p = fichier(s["url"], commun)
             if p.is_file():
                 lectures.append({"url": s["url"], "texte": p.as_posix()})
                 lu += "\n" + p.read_text(encoding="utf-8")
@@ -110,12 +123,13 @@ def valider(data):
         raise Blocage(r.stderr.strip()[-2000:])
 
 
-def publier(journal, jour=None, dossier=DOSSIER, data=RACINE / "data"):
+def publier(journal, jour=None, dossier=DOSSIER, data=RACINE / "data", commun=None):
     """Publie les éléments acceptés. Renvoie (publiés, refusés)."""
+    commun = commun or dossier
     jour = (jour or dt.date.today()).isoformat()
     brouillon = lire_json(dossier / "brouillon.json", None)
     if brouillon is None:
-        raise Blocage("collecte/brouillon.json est absent")
+        raise Blocage("brouillon.json est absent")
     avis = {(v["id"], v["empreinte"]): v for v in lire_json(dossier / "verification.json", [])}
     acceptes, refuses = [], []
     for f, x in elements(brouillon):
@@ -131,7 +145,7 @@ def publier(journal, jour=None, dossier=DOSSIER, data=RACINE / "data"):
             modifies.setdefault(f, lire_json(copie / f"{f}.json", []))
             integrer(modifies[f], x, jour, f)
             for nom in re.findall(r'"(images/[a-z0-9-]+\.jpg)"', json.dumps(x)):
-                prete = dossier / "photos" / "pret" / Path(nom).name
+                prete = commun / "photos" / "pret" / Path(nom).name
                 if prete.is_file():
                     shutil.copy2(prete, copie / nom)
         for f, liste in modifies.items():
@@ -149,7 +163,19 @@ def publier(journal, jour=None, dossier=DOSSIER, data=RACINE / "data"):
         journal.noter("publication", "publié", rubrique=f, element=x["id"])
     for f, x, ecarts in refuses:
         journal.noter("vérification", "refusé", "alerte", rubrique=f, element=x["id"], ecarts=ecarts)
-    for nom in ("brouillon", "verification", "a_verifier", "choix"):  # ces sujets ont été jugés
+    for nom in ("brouillon", "verification", "a_verifier", "choix"):
         (dossier / f"{nom}.json").unlink(missing_ok=True)
-    ecrire_json(dossier / "sujets.json", [])
+    if commun == dossier:  # mise à jour hebdomadaire : ces sujets ont été jugés
+        ecrire_json(dossier / "sujets.json", [])
     return [x["id"] for _, x, _ in acceptes], [(x["id"], e) for _, x, e in refuses]
+
+
+def reste(data=RACINE / "data"):
+    """Avancement des lots, lu dans data/ : [(lot, titre, éléments à faire, total)]. Rien à tenir à jour à la main."""
+    lots = tomllib.loads(Path(__file__).with_name("lots.toml").read_text(encoding="utf-8"))
+    statuts = {(f, x["id"]): x["statut"] for f in TYPES for x in lire_json(data / f"{f}.json", [])}
+    sortie = []
+    for nom, lot in lots.items():
+        ids = [(f, i) for f in TYPES for i in lot.get(f, [])]
+        sortie.append((nom, lot["titre"], [i for f, i in ids if statuts.get((f, i)) != "publie"], len(ids)))
+    return sortie

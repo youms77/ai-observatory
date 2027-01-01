@@ -6,17 +6,20 @@
     python -m agents --photo NOM          prépare une photo déjà téléchargée
     python -m agents --preparer           contrôle le brouillon et prépare la vérification
     python -m agents --publier            publie ce que le vérificateur a accepté
+    python -m agents --reste              avancement de « complète le site »
+
+--preparer et --publier acceptent --lot NOM.
 """
 import argparse
 import json
 import sys
 
-from .collecte import collecter
+from .collecte import DOSSIER, collecter
 from .config import RACINE, ErreurConfig, charger
 from .journal import Journal, masquer
 from .lecture import lire
 from .photos import preparer as preparer_photo
-from .publication import Blocage, preparer, publier, valider
+from .publication import Blocage, dossier_du_lot, preparer, publier, reste, valider
 from .reseau import Panne, Refus
 
 
@@ -50,11 +53,12 @@ def main():
         flux.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(prog="python -m agents", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = p.add_mutually_exclusive_group(required=True)
-    for nom in ("essai", "collecte", "preparer", "publier"):
+    for nom in ("essai", "collecte", "preparer", "publier", "reste"):
         g.add_argument(f"--{nom}", action="store_true")
     g.add_argument("--lire", metavar="ADRESSE")
     g.add_argument("--photo", metavar="NOM")
     p.add_argument("--depuis", metavar="FICHIER", help="avec --lire : texte déjà copié")
+    p.add_argument("--lot", metavar="NOM", help="avec --preparer ou --publier")
     o = p.parse_args()
     try:
         if o.essai:
@@ -67,11 +71,14 @@ def main():
         elif o.photo:
             print(json.dumps(preparer_photo(o.photo), ensure_ascii=False, indent=2))
         elif o.preparer:
-            for x in preparer():
+            for x in preparer(dossier_du_lot(o.lot), DOSSIER):
                 absents = x["nombres_absents_des_sources"]
                 print(f"{x['id']} : prêt" + (f" ; nombres absents des sources, à justifier : {absents}" if absents else ""))
+        elif o.reste:
+            for nom, titre, a_faire, total in reste():
+                print(f"{total - len(a_faire):>2}/{total}  {nom} : {titre}" + (f" ; reste {', '.join(a_faire)}" if a_faire else ""))
         else:
-            publies, refuses = publier(Journal())
+            publies, refuses = publier(Journal(), dossier=dossier_du_lot(o.lot), commun=DOSSIER)
             print("Publié : " + (", ".join(publies) or "rien"))
             for ident, ecarts in refuses:
                 print(f"Refusé : {ident} : {' ; '.join(ecarts)}")
