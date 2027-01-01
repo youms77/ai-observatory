@@ -9,8 +9,7 @@
 ## Reprise
 - **Site public :** https://youms77.github.io/ai-observatory/, reconstruit par GitHub à chaque envoi sur `main`.
 - **Pour mettre à jour :** l'utilisateur dit « mets à jour » ; suivre `.claude/skills/mets-a-jour/SKILL.md`.
-- **Relecture demandée** pour la première semaine réelle (lot 3). Retirer cette ligne ensuite.
-- **Collecte mondiale, branche `collecte-mondiale` (2027-01-01), pas encore en ligne.** Elle attend le « publie » de l'utilisateur. Ensuite : fusionner dans `main`, envoyer, vérifier le site public.
+- **Collecte mondiale en ligne depuis le 2027-01-01**, avec l'accord de l'utilisateur (« publie »).
 - La semaine 2026-S53 passe de 5 à 64 nouveautés : 325 sujets triés, dont les 20 en attente. C'est la première collecte élargie et elle couvre dix jours : une semaine ordinaire sera plus courte.
 - Sujets écartés de cette semaine, avec leur adresse et la raison : `pilotage/sujets-ecartes-2026-S53.md`.
 - Non publié après deux corrections : Xing4.1-Flash (China Telecom). Le tableau de ses tests est à relire avant de réessayer.
@@ -27,7 +26,7 @@
 | 0 | Dépôt git, `agents/`, configuration, journal | Fait |
 | 1 | Collecte et doublons | Fait : 20 sujets, puis 0 à la seconde exécution |
 | 2 | Procédure « mets à jour », publication contrôlée, site en ligne | Fait, essayée sur une vraie semaine le 2027-01-01 |
-| Collecte mondiale | 66 sources, 36 recherches web, aucune limite, page pour semaine chargée, vérification par lots | Prête sur `collecte-mondiale` |
+| Collecte mondiale | 66 sources, 36 recherches web, aucune limite, page pour semaine chargée, vérification par lots | En ligne |
 | Compléter | 33 fiches et leurs questions, 6 mesures, page AI agents, page Models, quiz qui se souvient, état des sources | En ligne |
 | Français | Version française complète, bouton de langue, traduction contrôlée à chaque construction | En ligne |
 | 3 à 6 | Voir `passage-v2/PROMPT_V2.md` | À faire |
