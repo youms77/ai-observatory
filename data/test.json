@@ -494,5 +494,157 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-fine-tuning",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [
+      {
+        "titre": "LLMs: Fine-tuning, distillation, and prompt engineering (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "An Empirical Study of Catastrophic Forgetting in Large Language Models During Continual Fine-tuning (Luo et al.)",
+        "url": "https://arxiv.org/abs/2308.08747",
+        "date_publication": "2023-08-17",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "fiche_liee": "fine-tuning",
+    "enonce": "A company fine-tunes a model with ten billion parameters on a few thousand of its own support messages. What should it expect?",
+    "choix": [
+      "A smaller model that is cheaper to run",
+      "A model of the same size that may have lost some of its earlier abilities",
+      "A model whose parameters are unchanged, with the messages stored beside it"
+    ],
+    "bonne_reponse": 1,
+    "explication": "Fine-tuning adjusts the parameters without removing any, so the size stays the same. Training on something new can also weaken earlier abilities.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-rlhf",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [
+      {
+        "titre": "Training language models to follow instructions with human feedback (Ouyang et al.)",
+        "url": "https://arxiv.org/html/2203.02155",
+        "date_publication": "2022-03-04",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback (Casper et al.)",
+        "url": "https://arxiv.org/html/2307.15217",
+        "date_publication": "2023-07-27",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "fiche_liee": "rlhf",
+    "enonce": "In an RLHF project, judges tend to give high marks to answers that sound sure of themselves. What is a likely result?",
+    "choix": [
+      "The model learns to sound sure, even when it is wrong",
+      "The model checks each fact before it answers",
+      "The marks have no effect, because only the written examples count"
+    ],
+    "bonne_reponse": 0,
+    "explication": "Training pushes the model toward what gets good marks. If confidence is rewarded, confident wrong answers are rewarded too.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-modeles-de-diffusion",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [
+      {
+        "titre": "Denoising Diffusion Probabilistic Models (Ho et al.)",
+        "url": "https://arxiv.org/html/2006.11239",
+        "date_publication": "2020-06-19",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "High-Resolution Image Synthesis with Latent Diffusion Models (Rombach et al.)",
+        "url": "https://arxiv.org/abs/2112.10752",
+        "date_publication": "2021-12-20",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Extracting Training Data from Diffusion Models (Carlini et al.)",
+        "url": "https://arxiv.org/abs/2301.13188",
+        "date_publication": "2023-01-30",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "fiche_liee": "modeles-de-diffusion",
+    "enonce": "Why can a diffusion model be corrected during training when it guesses the noise on a photo?",
+    "choix": [
+      "A person looks at each picture and grades it",
+      "The noise was added on purpose, so the right answer is known",
+      "The model compares its guess with a web search"
+    ],
+    "bonne_reponse": 1,
+    "explication": "The training photos are damaged deliberately. The program knows exactly what was added and can measure how far the guess is from it.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-evaluer-un-modele",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [
+      {
+        "titre": "Datasets: Dividing the original dataset (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Classification: Accuracy, recall, precision, and related metrics (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Don't Make Your LLM an Evaluation Benchmark Cheater (Zhou et al.)",
+        "url": "https://arxiv.org/html/2311.01964",
+        "date_publication": "2023-11-03",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "fiche_liee": "evaluer-un-modele",
+    "enonce": "A test of 1,000 bank payments contains 10 frauds. A model calls every payment honest. What do its scores show?",
+    "choix": [
+      "Accuracy of 99% and recall of 0%",
+      "Accuracy of 0% and recall of 99%",
+      "Accuracy of 99% and recall of 99%"
+    ],
+    "bonne_reponse": 0,
+    "explication": "It is right on the 990 honest payments, so accuracy is 99%. It finds none of the 10 frauds, so recall is zero.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]

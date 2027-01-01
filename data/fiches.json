@@ -426,12 +426,72 @@
   },
   {
     "id": "evaluer-un-modele",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Testing a model",
     "domaine": "evaluation",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Datasets: Dividing the original dataset (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Classification: Accuracy, recall, precision, and related metrics (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Don't Make Your LLM an Evaluation Benchmark Cheater (Zhou et al.)",
+        "url": "https://arxiv.org/html/2311.01964",
+        "date_publication": "2023-11-03",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "surapprentissage",
+      "derive-des-donnees"
+    ],
+    "resume": "To test a model, you give it examples it never saw in training and count how it does. The score only means something if those examples stayed unseen, look like what the model will meet in real use, and are counted in a way that shows the mistakes you care about.",
+    "sections": [
+      {
+        "titre": "A score that says 99%",
+        "paragraphes": [
+          "Suppose 1 email in 100 is spam, and a filter lets every message through. It is right 99 times out of 100 and catches no spam at all. The share of correct answers, called accuracy, hides this when one case is rare.",
+          "Two other counts help. Recall is the share of the real spam that the filter caught. Precision is the share of the messages it flagged that really were spam. Improving one often worsens the other, so the choice depends on which mistake costs more: a spam message in the inbox, or a real one thrown away."
+        ]
+      },
+      {
+        "titre": "Keeping the exam secret",
+        "paragraphes": [
+          "Testing on the examples used for training is like handing students the exam in advance. Google's course advises three separate sets. The model learns from the training set, builders adjust it using the validation set, and the test set is kept for a final check. Copies of training examples should be removed from the other two.",
+          "Even a hidden set wears out. Each time a result guides a change, the model fits that set a little more, and the course suggests collecting fresh examples. The test examples should also resemble real use. A model can do well on the test and poorly in the world if the two differ."
+        ]
+      },
+      {
+        "titre": "Reading a public ranking",
+        "paragraphes": [
+          "Language models are often compared on benchmarks, which are shared sets of questions. Their training text is gathered from huge sources, so test questions can slip into it. Kun Zhou and coauthors caused such leaks on purpose in 2023. Scores rose sharply, and in the most extreme case small models with 1.3 billion parameters (adjustable numbers) beat far larger ones on most tasks without being any more capable.",
+          "The authors ask developers to check for this overlap and report it, and they advise judging a model on varied benchmarks from different sources."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-evaluer-un-modele.jpg",
+      "alt": "Rows of empty desks in a classroom",
+      "legende": "Rows of desks in an empty classroom",
+      "cadrage": "50% 50%",
+      "auteur": "dcJohn from Live in DC, Work in Baltimore",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Final_exam_-_Flickr_-_dcJohn.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
@@ -440,13 +500,12 @@
       {
         "date": "2027-01-01",
         "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How to choose a test, read a score and spot its traps.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "securite-des-agents",
@@ -745,23 +804,107 @@
   },
   {
     "id": "modeles-de-diffusion",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Diffusion models",
     "domaine": "generatifs",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Denoising Diffusion Probabilistic Models (Ho et al.)",
+        "url": "https://arxiv.org/html/2006.11239",
+        "date_publication": "2020-06-19",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "High-Resolution Image Synthesis with Latent Diffusion Models (Rombach et al.)",
+        "url": "https://arxiv.org/abs/2112.10752",
+        "date_publication": "2021-12-20",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Extracting Training Data from Diffusion Models (Carlini et al.)",
+        "url": "https://arxiv.org/abs/2301.13188",
+        "date_publication": "2023-01-30",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "reseaux-de-neurones"
+    ],
+    "fiches_liees": [
+      "donnees-apprentissage",
+      "droits-d-auteur"
+    ],
+    "resume": "A diffusion model makes a picture by starting from random dots, like the static on an old television, and removing a little of that noise many times over. It learned how by taking real pictures, adding noise to them and training to guess what had been added.",
+    "sections": [
+      {
+        "titre": "Ruining pictures to learn how to make them",
+        "paragraphes": [
+          "Take a photo of a cat and sprinkle random specks over it. Sprinkle more, again and again, until nothing of the cat is left. Doing this is easy and needs no learning. The hard direction is going back.",
+          "In training, the program receives a photo with some amount of noise on it and has to guess the noise. Because the noise was added on purpose, the right answer is known, and the program is corrected. It is a neural network, a program made of many adjustable numbers."
+        ]
+      },
+      {
+        "titre": "Building a new picture",
+        "paragraphes": [
+          "To create an image, the model gets pure noise with no photo underneath. It estimates the noise, removes a small part, and repeats. Jonathan Ho and coauthors used 1,000 such steps in their 2020 paper. They observed that the broad shapes of a picture appear first and the fine details last.",
+          "Working on every pixel at every step takes heavy computing. In 2021, Robin Rombach and coauthors ran the process on a compressed version of the image, which a second program turns back into pixels. They also built a way for text to guide the result, so that a written request shapes the picture."
+        ]
+      },
+      {
+        "titre": "When a training picture comes back out",
+        "paragraphes": [
+          "You might expect every output to be new. In 2023, Nicholas Carlini and coauthors showed that diffusion models can memorize single images from their training data and produce them again. With a method that generates many images and filters them, they recovered more than a thousand, including photos of individual people and company logos.",
+          "The authors concluded that these models protect private data much less than an earlier kind of image generator called a GAN."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "From noise to picture",
+      "alt": "The four steps a diffusion model follows to make an image",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Start with noise",
+            "detail": "The model receives an image made only of random dots."
+          },
+          {
+            "nom": "Guess the noise",
+            "detail": "It estimates which part of the image is noise."
+          },
+          {
+            "nom": "Remove a little",
+            "detail": "A small part is taken away, which leaves a slightly clearer image."
+          },
+          {
+            "nom": "Repeat",
+            "detail": "The two previous steps run many times until a picture remains."
+          }
+        ]
+      }
+    },
+    "image": {
+      "fichier": "images/fiche-modeles-de-diffusion.jpg",
+      "alt": "A frame filled with random red, purple and green dots",
+      "legende": "Noise recorded by a camera",
+      "cadrage": "50% 50%",
+      "auteur": "Gayest Frogs",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:20260704_131520_Camera_noise.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How a picture is built up from random noise.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "hallucinations",
