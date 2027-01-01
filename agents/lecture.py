@@ -9,11 +9,12 @@ import hashlib
 import html
 import re
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .collecte import DOSSIER, adresse, sources
 from .config import charger
-from .reseau import Refus, Reseau
+from .reseau import Panne, Refus, Reseau
 
 
 def fichier(url, dossier=DOSSIER):
@@ -38,17 +39,29 @@ def hotes_permis():
 LECTEUR = ("Claude-User",)  # le nom sous lequel Claude ouvre une page à la demande d'une personne
 
 
-def lire(url, depuis=None, dossier=DOSSIER, page=False):
+def lire_lot(urls, page=False, dossier=DOSSIER):
+    """Plusieurs adresses à la fois, une seule requête à la fois par site. Renvoie [(adresse, fichier et taille, ou l'erreur)]."""
+    reseau = Reseau(charger()["collecte"])
+    def une(url):
+        try:
+            return url, lire(url, dossier=dossier, page=page, reseau=reseau)
+        except (Refus, Panne, OSError) as e:
+            return url, e
+    with ThreadPoolExecutor(12) as file:
+        return list(file.map(une, urls))
+
+
+def lire(url, depuis=None, dossier=DOSSIER, page=False, reseau=None):
     """page=True : une seule page d'un site hors liste, si robots.txt accepte aussi Claude et si le site n'est pas refusé."""
     if depuis:
         texte = Path(depuis).read_text(encoding="utf-8")
     elif page:
         reglages = charger()
-        texte = en_texte(Reseau(reglages["collecte"]).lire(url, aussi=LECTEUR, refuses=reglages["lecture"]["refuses"]))
+        texte = en_texte((reseau or Reseau(reglages["collecte"])).lire(url, aussi=LECTEUR, refuses=reglages["lecture"]["refuses"]))
     else:
         if urllib.parse.urlsplit(url).netloc not in hotes_permis():
             raise Refus("ce site n'est pas dans la liste : ajouter --page pour ouvrir cette seule page, ou la copier du navigateur, puis --depuis")
-        texte = en_texte(Reseau(charger()["collecte"]).lire(url, hotes_permis()))
+        texte = en_texte((reseau or Reseau(charger()["collecte"])).lire(url, hotes_permis()))
     if len(texte) < 200:
         raise Refus("moins de 200 caractères lus : la page n'a pas livré son texte")
     f = fichier(url, dossier)

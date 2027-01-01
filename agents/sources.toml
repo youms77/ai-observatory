@@ -539,6 +539,7 @@ lecture = "navigateur"
 [ai-incident-database]
 format = "flux"
 url = "https://incidentdatabase.ai/rss.xml"
+date_adresse = true          # le flux donne la date d'ajout de la fiche : une adresse datée d'avant la période est écartée
 filtre = true
 region = "monde"
 theme = "incidents"

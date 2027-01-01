@@ -54,5 +54,213 @@
   "stanford-ai-index": {
     "derniere_reussite": "2027-01-01",
     "panne_depuis": null
+  },
+  "techcabal": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "disrupt-africa": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "tech-in-africa": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "cio-africa": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "itweb": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "techcentral": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "afrique-it-news": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "digital-business-africa": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "research-ict-africa": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "deep-learning-indaba": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "pandaily": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "qbitai": {
+    "derniere_reussite": null,
+    "panne_depuis": "2027-01-01"
+  },
+  "solidot": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "the-hindu": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "vnexpress": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "itmedia-ai": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "anadolu": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "wamda": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "g1-tecnologia": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "convergencia-digital": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "pesquisa-fapesp": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "latam-republic": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "impacto-tic": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "cenia": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "scielo-perspectives": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "itnews-australie": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "the-conversation-australie": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "ieee-spectrum-ia": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "ieee-spectrum-robots": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "the-robot-report": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "robohub": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "rest-of-world": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "global-voices": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "nature-actualites": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "science-daily": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "mit-news": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "hechinger-report": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "agfunder-news": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "semiconductor-engineering": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "data-center-dynamics": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "commission-europeenne": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "cnil": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "gouvernement-britannique": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "bce-blog": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "nist": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "cset": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "tech-policy-press": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "metr": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "404-media": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "ai-incident-database": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "hiring-lab": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "modeles-ouverts": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
   }
 }

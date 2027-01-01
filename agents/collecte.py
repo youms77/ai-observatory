@@ -68,6 +68,12 @@ def net(texte, limite=300):
     return texte if len(texte) <= limite else texte[:limite].rsplit(" ", 1)[0] + "…"
 
 
+def ancien(url, debut):
+    """Vrai si l'adresse porte une date antérieure à la période : certains flux datent l'ajout, pas l'article."""
+    m = re.search(r"(?<!\d)(20[12]\d)[/-]?(0[1-9]|1[0-2])(?:[/-]?(0[1-9]|[12]\d|3[01]))?(?!\d)", url)
+    return bool(m) and (m[1], m[2], m[3] or "31") < tuple(debut.isoformat().split("-"))
+
+
 def date(texte):
     """Date d'un flux (RSS ou ISO), ou None."""
     texte = (texte or "").strip()
@@ -319,6 +325,8 @@ def collecter(jour=None, lire=None, dossier=DOSSIER, data=RACINE / "data", journ
         for x in items:
             recent = x["date"] and -1 <= (jour - x["date"]).days <= fenetre
             if not (recent and x["titre"] and x["url"].startswith("https://")) or s.get("filtre") and not parle_d_ia(x["titre"] + " " + x["extrait"]):
+                continue
+            if s.get("date_adresse") and ancien(x["url"], jour - dt.timedelta(days=fenetre)):
                 continue
             nouveaux += retenir(x, ident, jour, vues, deja, sujets, region=s.get("region", "monde"), theme=s.get("theme", "general"))
         journal.noter("collecte", "source lue", source=ident, elements=len(items), nouveaux=nouveaux)

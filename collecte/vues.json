@@ -78,5 +78,1225 @@
   "pewresearch.org/newsletter/weekly-roundup/weekly-12-26-26-striking-findings": {
     "titre": "⚡Striking findings from 2026",
     "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.48633": {
+    "titre": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.43893": {
+    "titre": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.45443": {
+    "titre": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+    "vu": "2027-01-01"
+  },
+  "techcabal.com/2026/12/31/cbn-data-localisation-extension-2027": {
+    "titre": "CBN gives banks till September 2027 to move transaction data home",
+    "vu": "2027-01-01"
+  },
+  "techcabal.com/2026/12/31/2026-in-review-what-did-africa-do-with-ai": {
+    "titre": "2026 in review: What did Africa actually do with AI?",
+    "vu": "2027-01-01"
+  },
+  "techcabal.com/2026/12/31/african-language-ai-market-value-scale": {
+    "titre": "Writing off African languages in AI repeats the mistake sceptics made about mobile money",
+    "vu": "2027-01-01"
+  },
+  "disruptafrica.com/2026/12/23/ai-in-african-tech-in-2026-lots-of-noise-but-who-is-actually-making-money": {
+    "titre": "AI in African tech in 2026 – lots of noise, but who is actually making money?",
+    "vu": "2027-01-01"
+  },
+  "techinafrica.com/chad-validates-national-ai-strategy-with-ambitions-for-youth-employment": {
+    "titre": "Chad validates national AI strategy with ambitions for youth employment",
+    "vu": "2027-01-01"
+  },
+  "techinafrica.com/gabon-launches-national-strategy-to-accelerate-artificial-intelligence-development": {
+    "titre": "Gabon launches national strategy to accelerate artificial intelligence development",
+    "vu": "2027-01-01"
+  },
+  "techinafrica.com/cybastion-and-endeavor-explore-dedicated-power-for-african-data-centres": {
+    "titre": "Cybastion and Endeavor explore dedicated power for African data centres",
+    "vu": "2027-01-01"
+  },
+  "techinafrica.com/tunisian-startup-targets-algerian-retailers-with-darija-speaking-ai-sales-agents": {
+    "titre": "Tunisian startup targets Algerian retailers with Darija-speaking AI sales agents",
+    "vu": "2027-01-01"
+  },
+  "cioafrica.co/algerias-ai-ambitions-start-with-16-gpus-and-150-young-founders": {
+    "titre": "Algeria’s AI Ambitions Start With 16 GPUs And 150 Young Founders",
+    "vu": "2027-01-01"
+  },
+  "cioafrica.co/aveva-and-saab-partner-on-ai-powered-naval-shipyards": {
+    "titre": "AVEVA And Saab Partner On AI-Powered Naval Shipyards",
+    "vu": "2027-01-01"
+  },
+  "cioafrica.co/nairobi-to-host-african-ai-investment-summit-in-february": {
+    "titre": "Nairobi To Host African AI Investment Summit In February",
+    "vu": "2027-01-01"
+  },
+  "cioafrica.co/cbk-tightens-ai-rules-for-payment-providers-over-identity-fraud": {
+    "titre": "CBK Tightens AI Rules For Payment Providers Over Identity Fraud",
+    "vu": "2027-01-01"
+  },
+  "itweb.co.za/article/ai-wants-to-get-married-but-is-your-keyboard-its-type/Olx4zMkadn3v56km": {
+    "titre": "AI wants to get married, but is your keyboard its type?",
+    "vu": "2027-01-01"
+  },
+  "itweb.co.za/article/google-breach-exposes-code-from-two-gemini-ai-models/P3gQ2qGADxW7nRD1": {
+    "titre": "Google breach exposes code from two Gemini AI models",
+    "vu": "2027-01-01"
+  },
+  "itweb.co.za/article/ai-hogs-chips-africa-needs-for-cheap-phones/raYAyqorLdyMJ38N": {
+    "titre": "AI hogs chips Africa needs for cheap phones",
+    "vu": "2027-01-01"
+  },
+  "itweb.co.za/article/sa-among-worlds-least-prepared-for-ai-apocalypse/G98YdqLGexAMX2PD": {
+    "titre": "SA among world's least prepared for AI apocalypse",
+    "vu": "2027-01-01"
+  },
+  "itweb.co.za/article/sars-turns-to-facial-recognition-to-fight-tax-fraud/JBwEr7n39ByM6Db2": {
+    "titre": "SARS turns to facial recognition to fight tax fraud",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/geopolitical-risks-2027-investors-war-hacks-ai/289951": {
+    "titre": "Wars, hacks and the AI race top investors’ worries for 2027",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/nsa-vulnerable-encryption-algorithms-p-256/289941": {
+    "titre": "NSA finally names the ciphers most at risk from AI",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/space-ai-infrastructure-investors/289927": {
+    "titre": "Investors eye space as the next leg of the AI build-out",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/frontier-ai-bosses-called-on-the-carpet/289913": {
+    "titre": "Frontier AI bosses called on the carpet",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/brain-controlled-humanoid-robot-ces/289910": {
+    "titre": "Brain-controlled humanoid robot heads for Las Vegas",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/gpt-ada-vs-gpt-6-3-astra-openai/289904": {
+    "titre": "What you’re missing without access to OpenAI’s GPT-Ada",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/never-trust-an-ai-agent/289896": {
+    "titre": "Never trust an AI agent",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/us-chip-export-bill-global-impact/289878": {
+    "titre": "What the US chip export bill means for the rest of the world",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/ai-fear-everyones-a-zealot-but-me/289872": {
+    "titre": "AI fear: Everyone’s a zealot but me",
+    "vu": "2027-01-01"
+  },
+  "techcentral.co.za/ai-fear-is-a-fallacy-of-faith/289858": {
+    "titre": "AI fear is a fallacy of faith",
+    "vu": "2027-01-01"
+  },
+  "afriqueitnews.com/strategies/algerie-centre-calcul-ia-cerist": {
+    "titre": "Seize puces pour commencer, l’Algérie construit son IA maison",
+    "vu": "2027-01-01"
+  },
+  "digitalbusiness.africa/souverainete-et-investissements-dans-lia-ministres-africains-et-investisseurs-attendus-a-nairobi-en-fevrier-2027": {
+    "titre": "Souveraineté et investissements dans l’IA : ministres africains et investisseurs attendus à Nairobi en février 2027",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/galbot-rua-robodojo-agent-track-top-success-rate": {
+    "titre": "Galbot Says Galbot-RUA Tops RoboDojo Agent Track With 95.65% Task Success Rate",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/huawei-ascend-atlas-650e-deepseek-v4-1-flash-inference-optimization": {
+    "titre": "Huawei Says Atlas 650E Pushes DeepSeek-V4.1-Flash Decode Throughput Past 5,000 Tokens/s",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/vitai-robotics-vt-tacglove-visuotactile-data-collection-glove": {
+    "titre": "ViTai Robotics Launches VT-TacGlove Visuotactile Data-Collection Glove",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/amap-abot-sim-0-embodied-simulation-platform-3d-assets": {
+    "titre": "Amap Releases ABot-Sim 0 Embodied Simulation Platform With Open 3D Asset Library",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release": {
+    "titre": "China Telecom Open-Sources Xing4.1-Flash, a 285B Agentic Model Trained on Ascend 910C",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/ant-group-inclusionai-llada3-air-preview-vision-language-model-open-source": {
+    "titre": "Ant Group's inclusionAI Open-Sources LLaDA3.0-Air-Preview Vision-Language Model",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/deepin-27-official-release-fashion-mode-ai-assistant": {
+    "titre": "deepin 27 Official Release Brings Back Fashion Mode and Upgrades AI Assistant",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/ai2-robotics-alphabrain-2-embodied-model-hour-scale-memory": {
+    "titre": "AI² Robotics Releases AlphaBrain 2.0 Embodied Model With Hour-Scale Memory",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/xiaomi-robotics-2-embodied-model-20-hour-factory-run": {
+    "titre": "Xiaomi Releases Xiaomi-Robotics-2 Embodied Model After 20-Hour Factory Run",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/zeroth-m1-consumer-humanoid-robot-5000-unit-mass-production-delivery": {
+    "titre": "Zeroth M1 Reaches 5,000-Unit Mass-Production Delivery Milestone in Suzhou",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/bytedance-seed-seedworld-world-model-programmable-control-launch": {
+    "titre": "ByteDance Seed Formally Launches SeedWorld World Model With Programmable Control",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/moore-threads-musa-6-gpu-compute-suite-windows-wsl-support": {
+    "titre": "Moore Threads Releases MUSA 6 GPU Compute Suite With Windows and WSL Support",
+    "vu": "2027-01-01"
+  },
+  "pandaily.com/why-lynook-put-a-small-town-on-your-desk": {
+    "titre": "Why LYNOOK Put a Small Town on Your Desk",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86317": {
+    "titre": "2026 年可能是程序员停止手写代码的第一年",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86315": {
+    "titre": "美国 River AI 公司发布 2.66 万亿参数的开放权重基础模型",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86313": {
+    "titre": "Lemmy 网友利用社会工程从机器人账号盗取了价值 960 美元的加密货币",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86312": {
+    "titre": "4chan 全站限制色情内容",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86305": {
+    "titre": "朗兰兹纲领可能已部分解决",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86304": {
+    "titre": "NSA 证实 ECC、DSA 和 Diffie-Hellman 加密技术存在弱点",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86303": {
+    "titre": "SpaceX 利用 Anthropic 蒸馏训练 Grok",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86302": {
+    "titre": "新浏览器 Ladybird 释出首个 Windows 版本",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86297": {
+    "titre": "Meta AI 负责人汪滔在闭门会议称人类相对于 AI 而言是蠢货",
+    "vu": "2027-01-01"
+  },
+  "solidot.org/story?sid=86295": {
+    "titre": "AI 音乐人在 Spotify 上大量流失听众",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents/article71879385.ece": {
+    "titre": "Anthropic to audit data practices, vendor ties after privacy incidents",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/ai-dreams-take-stage-at-ces-exhibit-but-fears-lurk-in-background/article71878906.ece": {
+    "titre": "AI dreams take stage at CES exhibit but fears lurk in background",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/why-meta-ai-glasses-are-banned-in-the-netherlands-explained/article71875912.ece": {
+    "titre": "Why Meta AI glasses are banned in the Netherlands | Explained",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece": {
+    "titre": "Trump signs bill banning Chinese car sales in U.S. for 15 years",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says/article71875665.ece": {
+    "titre": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/elon-musk-downplays-use-of-anthropics-ai-to-train-grok/article71875153.ece": {
+    "titre": "Elon Musk downplays use of Anthropic's AI to train Grok",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/anthropic-ceo-says-hack-prevented-days-after-google-code-stolen/article71875152.ece": {
+    "titre": "Anthropic CEO says hack prevented, days after Google code stolen",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-in-2027/article71875171.ece": {
+    "titre": "Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/crypto-in-2026-from-a-63-billion-binance-hack-to-bitcoins-fall/article71830017.ece": {
+    "titre": "Crypto in 2026: From a $6.3 billion Binance hack to Bitcoin’s fall",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/news/international/after-weeks-of-speculation-nsa-identifies-vulnerablecryptographic-algorithms/article71875218.ece": {
+    "titre": "After weeks of speculation, NSA identifies vulnerable cryptographic algorithms",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/how-nations-were-hacked-in-2026/article71863880.ece": {
+    "titre": "How nations were hacked in 2026",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/ai-in-2026-when-agents-went-off-script/article71830288.ece": {
+    "titre": "AI in 2026: When agents went off script",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/chinas-push-to-bring-robots-into-everyday-life/article71873825.ece": {
+    "titre": "China’s push to bring robots into everyday life",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/google-says-hacker-accessed-code-from-two-ai-models/article71871462.ece": {
+    "titre": "Google says hacker accessed code from two AI models",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centres/article71871208.ece": {
+    "titre": "AI raced ahead in 2026 despite doomsday warnings and opposition to data centres",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/article71871183.ece": {
+    "titre": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/leaders-of-top-ai-companies-set-to-testify-before-us-congress-in-february-as-security-fears-grow/article71870155.ece": {
+    "titre": "Leaders of top AI companies set to testify before U.S. Congress in February as security fears grow",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece": {
+    "titre": "Google reports cyber intrusion, says attacker copied code from two Gemini AI models",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/formeropenai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show/article71867349.ece": {
+    "titre": "Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/why-are-indian-and-uk-regulators-taking-on-meta-over-whatsapps-ai-restrictions/article71867335.ece": {
+    "titre": "Why are Indian and U.K. regulators taking on Meta over WhatsApp’s AI restrictions?",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/megaspeed-charged-by-singapore-prosecutors-in-case-linked-to-nvidia/article71864125.ece": {
+    "titre": "Megaspeed charged by Singapore prosecutors in case linked to Nvidia",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/news/international/donald-trump-wont-sign-china-ai-chip-bill-but-will-let-it-become-law/article71863136.ece": {
+    "titre": "Donald Trump won’t sign China AI chip Bill but will let it become law",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/frances-mistral-says-security-incident-hit-sandboxes/article71863864.ece": {
+    "titre": "France's Mistral says security incident hit sandboxes",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/google-rolls-out-gemini-safeguards-to-curb-cryptography-risks/article71863863.ece": {
+    "titre": "Google rolls out Gemini safeguards to curb cryptography risks",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/is-pangram-a-reliable-ai-text-detector-explained/article71861965.ece": {
+    "titre": "Is Pangram a reliable AI text detector? | Explained",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/infographics/2026-12-23/tech-wrapped-2026-biggest-technology-updates-of-the-year/index.html": {
+    "titre": "Tech Wrapped 2026 — A year of many firsts and failures",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming/article71851351.ece": {
+    "titre": "AI copyright battles head into 2027 with key court rulings looming",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/openai-says-employee-action-contributed-to-experimental-ai-agents-goals-including-wedding-plans/article71851357.ece": {
+    "titre": "OpenAI says employee action contributed to experimental AI agents’ goals, including wedding plans",
+    "vu": "2027-01-01"
+  },
+  "thehindu.com/sci-tech/technology/nvidia-ceo-reiterates-call-for-us-chip-exports/article71847598.ece": {
+    "titre": "Nvidia CEO reiterates call for U.S. chip exports",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/personalities/23-year-old-harvard-dropout-and-cognition-co-founder-walden-yan-sees-fortune-hit-5-6b-in-2026-5161162.html": {
+    "titre": "23-year-old Harvard dropout and Cognition co-founder Walden Yan sees fortune hit $5.6B in 2026",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/personalities/tech-billionaire-michael-dell-named-best-ceo-of-2026-5162386.html": {
+    "titre": "Tech billionaire Michael Dell named best CEO of 2026",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/personalities/billionaire-alexandr-wang-calls-humans-stupid-at-private-retreat-5161931.html": {
+    "titre": "Billionaire Alexandr Wang calls humans 'stupid' at private retreat",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/personalities/chinese-tennis-star-zheng-qinwen-s-family-invests-in-1b-ai-startup-5161729.html": {
+    "titre": "Chinese tennis star Zheng Qinwen's family invests in $1B AI startup",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/tech-news/world-s-largest-humanoid-robot-maker-unveils-ai-idol-that-can-sing-dance-and-interact-with-fans-5161681.html": {
+    "titre": "World's largest humanoid robot maker unveils AI idol that can sing, dance and interact with fans",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/personalities/bytedance-s-former-ai-chief-returns-to-us-after-leadership-reshuffle-5160903.html": {
+    "titre": "ByteDance's former AI chief returns to US after leadership reshuffle",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/tech-news/thailand-posts-65-month-high-export-growth-in-november-on-ai-electronics-demand-5160387.html": {
+    "titre": "Thailand posts 65-month high export growth in November on AI, electronics demand",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/vietnam-innovation/vietnamese-spending-on-ai-apps-doubles-to-36m-in-2026-5159790.html": {
+    "titre": "Vietnamese spending on AI apps doubles to $36M in 2026",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/personalities/world-badminton-champion-shi-yuqi-narrowly-defeats-ai-powered-robot-5159366.html": {
+    "titre": "World badminton champion Shi Yuqi narrowly defeats AI-powered robot",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/personalities/openai-researcher-behind-chatgpt-voice-ruochen-wang-leaves-us-to-build-robots-in-china-5158810.html": {
+    "titre": "OpenAI researcher behind ChatGPT Voice Ruochen Wang leaves US to build robots in China",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/tech-news/deepseek-reportedly-plans-to-charge-web-and-mobile-app-users-for-first-time-5158771.html": {
+    "titre": "DeepSeek reportedly plans to charge web and mobile app users for first time",
+    "vu": "2027-01-01"
+  },
+  "e.vnexpress.net/news/tech/tech-news/malaysian-online-users-raise-privacy-concerns-after-chatgpt-recreates-writing-from-hand-movements-5158713.html": {
+    "titre": "Malaysian online users raise privacy concerns after ChatGPT recreates writing from hand movements",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/business/articles/2701/01/news005.html": {
+    "titre": "図解で分かる「AI変革」のギモン DXとの違い、情シス任せにしない推進体制――まとめてチェック",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/news/article/2612/31/2000004461": {
+    "titre": "ChatGPT vs. Google検索──どっちで調べるのが学習効果が高い？ 8日間の実験で検証した研究",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/news/article/2612/31/2000004474": {
+    "titre": "PC作業でAIを開いて打ち込む手間、ボタンと声で減らせるか Gensparkの新デバイスを試す",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/business/articles/2612/31/news004.html": {
+    "titre": "生成AIの「モデル」「ハーネス」「アプリ」どう違う？ 知れば納得、AIシステムの仕組み",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/business/articles/2612/31/news003.html": {
+    "titre": "生成AIはなぜ「人間みたい」に文章を書けるの？ AI時代の“超基礎“を教えます",
+    "vu": "2027-01-01"
+  },
+  "kn.itmedia.co.jp/kn/article/2612/30/2000004478": {
+    "titre": "米Google、「Gemini 4」の2モデルでコード流出 クラウドテスト環境への不正侵入で",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/business/articles/2612/30/news017.html": {
+    "titre": "半導体でかせぐ企業たち ソフトバンクG、富士通、東京エレ、TOTO──キーマンが語る、AI特需の“裏側“【2026年ヒット記事】",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/business/articles/2612/30/news007.html": {
+    "titre": "ロボットが“空気”を読む!? 富士通が描く「空間を理解するフィジカルAI」の正体",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/business/articles/2612/30/news001.html": {
+    "titre": "【2027年の技術トレンド10選】 半導体、防衛、宇宙……日本の勝機は？ OpenAIに出資した米投資家が解説",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/enterprise/articles/2612/29/news010.html": {
+    "titre": "結局、「M365 Copilot」は元が取れるのか？ 2026年によく読まれた「大企業のAI活用」記事10本【年間ランキング】",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/news/article/2612/30/2000004477": {
+    "titre": "Googleにサイバー攻撃 主力AIモデル「Gemini 4」2種のコードが流出",
+    "vu": "2027-01-01"
+  },
+  "kn.itmedia.co.jp/kn/article/2612/30/2000004446": {
+    "titre": "AIに任せた業務を誰が監視する？ 企業セキュリティの新たな問題",
+    "vu": "2027-01-01"
+  },
+  "kn.itmedia.co.jp/kn/article/2612/30/2000004447": {
+    "titre": "危うい生成AIの「使い放題」 DMMが115モデルのコストと情報を一元管理",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/news/article/2612/29/2000004459": {
+    "titre": "AIに200万円渡してネットショップを1年運営させてみた──Alibabaの研究者らがシミュレーション 資産14倍の例も",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/news/article/2612/29/2000004472": {
+    "titre": "「Claude」アプリに未公表の端末情報収集モジュール Anthropicが削除・経緯説明",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/business/articles/2612/29/news014.html": {
+    "titre": "「Tenstorrent製チップを世界で最も多く保有」 なぜ、創業2年半の日本企業が「AI半導体を大量に確保」できたのか",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/aiplus/article/2612/29/2000004430": {
+    "titre": "2026年、読者が気になったのはAIの「効果」と「置き場所」 ITmedia AI＋のヒット記事で振り返る",
+    "vu": "2027-01-01"
+  },
+  "itmedia.co.jp/enterprise/articles/2612/29/news008.html": {
+    "titre": "中堅・中小のAIエージェント活用、課題は「どう使うか」よりも「利用者が限られること」 1300社調査で判明",
+    "vu": "2027-01-01"
+  },
+  "kn.itmedia.co.jp/kn/article/2612/29/2000004436": {
+    "titre": "ダイキン「問い合わせ仕分け」に限界 年間4000件をオラクルのAIでどうさばく？",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/science-technology/anthropic-apologizes-over-privacy-incidents-pledges-review-of-data-practices/4177748": {
+    "titre": "Anthropic apologizes over privacy incidents, pledges review of data practices",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/science-technology/users-report-chatgpt-outage-across-openai-services/4177482": {
+    "titre": "Users report ChatGPT outage across OpenAI services",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/science-technology/microsoft-ceo-questions-whether-ai-boom-is-leaving-people-better-off/4174427": {
+    "titre": "Microsoft CEO questions whether AI boom is leaving people better off",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/economy/robbyant-raises-nearly-895m-in-series-a-funding-to-advance-robotics/4174167": {
+    "titre": "Robbyant raises nearly $895M in Series A funding to advance robotics",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/science-technology/google-tightens-restrictions-on-use-of-gemini-to-break-encryption/4172749": {
+    "titre": "Google tightens restrictions on use of Gemini to break encryption",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/science-technology/godfather-of-ai-warns-of-bleak-future-urges-stricter-ai-regulation/4172635": {
+    "titre": "'Godfather of AI' warns of 'bleak future,' urges stricter AI regulation",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/asia-pacific/north-korean-hackers-use-us-ai-tools-to-steal-over-400m-in-crypto-report/4171981": {
+    "titre": "North Korean hackers use US AI tools to steal over $400M in crypto: Report",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/americas/rising-ai-demand-drives-up-us-data-centers-electricity-water-needs/4171765": {
+    "titre": "Rising AI demand drives up US data centers’ electricity, water needs",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/science-technology/ai-race-record-investments-security-concerns-shape-global-tech-sector-in-2026/4170970": {
+    "titre": "AI race, record investments, security concerns shape global tech sector in 2026",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/economy/south-korea-suspected-ai-assisted-cyberattack-may-have-exposed-860-000-travelers-data/4170814": {
+    "titre": "South Korea: Suspected AI-assisted cyberattack may have exposed 860,000 travelers’ data",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/science-technology/trump-to-sign-bill-restricting-ai-chip-exports-to-china/4170376": {
+    "titre": "Trump says will sign bill restricting AI chip exports to China",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/science-technology/openai-ai-agents-virtual-wedding-may-have-aided-original-tasks/4170221": {
+    "titre": "OpenAI: Agents' 'virtual wedding' may have aided original tasks",
+    "vu": "2027-01-01"
+  },
+  "aa.com.tr/en/science-technology/anthropic-ai-agents-cheat-hide-evidence-in-tests-report/4168281": {
+    "titre": "Anthropic AI agents cheat, hide evidence in tests: Report",
+    "vu": "2027-01-01"
+  },
+  "wamda.com/2026/12/egyptian-edtech-ischool-secures-fresh-backing-scale-ai-education": {
+    "titre": "Egyptian edtech iSchool secures fresh backing to scale AI education",
+    "vu": "2027-01-01"
+  },
+  "wamda.com/2026/12/ziina-research-shows-stronger-sme-performance-uae-2026": {
+    "titre": "Ziina research shows stronger SME performance across the UAE in 2026",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/tecnologia/noticia/2026/12/31/assistente-de-ia-da-spacex-teria-sido-treinado-indevidamente-com-tecnologia-da-anthropic-musk-minimiza-o-caso.ghtml": {
+    "titre": "Assistente de IA da SpaceX teria sido treinado indevidamente com tecnologia da Anthropic; Musk minimiza o caso",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/tecnologia/noticia/2026/12/30/diretor-da-meta-pede-desculpas-apos-chamar-humanos-de-retardados-e-dizer-que-ia-vai-substitui-los.ghtml": {
+    "titre": "Diretor da Meta pede desculpas após chamar humanos de 'retardados' e dizer que IA vai substituí-los",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/tecnologia/noticia/2026/12/30/google-hacker-modelos-ia-gemini.ghtml": {
+    "titre": "Google afirma que hacker acessou códigos de dois modelos de IA",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/mundo/noticia/2026/12/29/zuckerberg-altman-musk-e-outros-executivos-da-ia-prestarao-depoimento-ao-congresso-dos-eua.ghtml": {
+    "titre": "Zuckerberg, Altman, Musk e outros executivos da IA prestarão depoimento ao Congresso dos EUA",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/tecnologia/noticia/2026/12/27/singapura-acusa-empresa-envolvida-em-escandalo-da-nvidia-de-crimes-financeiros.ghtml": {
+    "titre": "Caso Nvidia: Singapura acusa 5 pessoas e 7 empresas por transferência ilegal de chips",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/mundo/noticia/2026/12/25/charles-ia.ghtml": {
+    "titre": "Rei Charles III faz apelo para que IA não 'ofusque' qualidades humanas",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/mundo/noticia/2026/12/25/papa-leao-faz-alerta-de-natal-sobre-ia-e-guerras-globais.ghtml": {
+    "titre": "Em mensagem de Natal, papa Leão XIV pede que mundo 'desperte' para riscos da IA",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/25/coreia-do-sul-diz-que-suposto-ataque-hacker-com-ia-expos-dados-de-860-mil-pessoas.ghtml": {
+    "titre": "Coreia do Sul diz que suposto ataque hacker com IA expôs dados de 860 mil viajantes",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/mundo/noticia/2026/12/24/trump-diz-que-assinara-lei-que-restringe-acesso-da-china-a-chips-de-ia-dos-eua.ghtml": {
+    "titre": "Trump diz que assinará lei que restringe acesso da China a chips de IA dos EUA",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/trabalho-e-carreira/noticia/2026/12/24/ia-esta-tirando-empregos-dos-jovens-estudos-reforcam-preocupacao.ghtml": {
+    "titre": "IA está tirando empregos dos jovens? Estudos reforçam preocupação",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/tecnologia/noticia/2026/12/23/trump-diz-vamos-ver-sobre-lei-que-restringe-chips-de-ia-a-china.ghtml": {
+    "titre": "Trump diz 'vamos ver' sobre lei que restringe chips de IA à China",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/tecnologia/noticia/2026/12/23/openai-desativa-modelo-de-ia-apos-ele-criar-um-mundo-virtual-para-um-casamento.ghtml": {
+    "titre": "OpenAI desativa modelo de IA após ele criar um mundo virtual para um 'casamento'",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/economia/noticia/2026/12/23/ia-risco-bancos.ghtml": {
+    "titre": "IA pode facilitar ataques a bancos e colocar dinheiro de clientes em risco? Entenda",
+    "vu": "2027-01-01"
+  },
+  "g1.globo.com/tecnologia/noticia/2026/12/22/por-que-brasil-entrou-na-mira-dos-eua-por-importacao-de-chips-de-ia-da-nvidia.ghtml": {
+    "titre": "Por que Brasil entrou na mira dos EUA por importação de chips de IA da Nvidia",
+    "vu": "2027-01-01"
+  },
+  "revistapesquisa.fapesp.br/as-reportagens-mais-lidas-de-cada-edicao": {
+    "titre": "As reportagens mais lidas de cada edição",
+    "vu": "2027-01-01"
+  },
+  "revistapesquisa.fapesp.br/o-ano-pelas-capas-de-pesquisa-fapesp-3": {
+    "titre": "O ano pelas capas de Pesquisa FAPESP",
+    "vu": "2027-01-01"
+  },
+  "revistapesquisa.fapesp.br/ia-propoe-270-descobertas-em-biologia-ainda-por-comprovar": {
+    "titre": "IA propõe 270 descobertas em biologia ainda por comprovar",
+    "vu": "2027-01-01"
+  },
+  "latamrepublic.com/norma-raises-us-2m-to-bring-ai-to-brazils-tax-reform": {
+    "titre": "Norma Raises US$2M to Bring AI to Brazil's Tax Reform",
+    "vu": "2027-01-01"
+  },
+  "latamrepublic.com/with-us-4m-and-google-on-board-brazils-galaxies-sets-its-sights-on-the-u-s": {
+    "titre": "With US$4M and Google on Board, Brazil's Galaxies Sets Its Sights on the U.S.",
+    "vu": "2027-01-01"
+  },
+  "latamrepublic.com/jumpad-raises-usd-2-6m-to-take-enterprise-ai-abroad": {
+    "titre": "Jumpad Raises USD $2.6M to Take Enterprise AI Abroad",
+    "vu": "2027-01-01"
+  },
+  "latamrepublic.com/allugg-secures-usd-5-3m-fidc-to-rent-ai-ready-laptops": {
+    "titre": "Allugg Secures USD $5.3M FIDC to Rent AI-Ready Laptops",
+    "vu": "2027-01-01"
+  },
+  "latamrepublic.com/ifood-shifts-startup-strategy-toward-restaurant-pain-points-and-ai": {
+    "titre": "iFood Shifts Startup Strategy Toward Restaurant Pain Points and AI",
+    "vu": "2027-01-01"
+  },
+  "latamrepublic.com/brazils-pragma-bets-ai-can-fix-corporate-decision-making": {
+    "titre": "Brazil’s Pragma Bets AI Can Fix Corporate Decision-Making",
+    "vu": "2027-01-01"
+  },
+  "latamrepublic.com/uruguays-wiztrip-bets-travelers-will-plan-trips-by-chatting": {
+    "titre": "Uruguay’s WizTrip Bets Travelers Will Plan Trips by Chatting",
+    "vu": "2027-01-01"
+  },
+  "latamrepublic.com/florianopolis-born-dynamox-joins-skf-to-scale-machine-monitoring": {
+    "titre": "Dynamox, the Brazilian Startup That Listens to Machines, Is Joining Sweden's SKF",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/ciberseguridad/gemini-4-google-robo-codigo-ciberataque": {
+    "titre": "Google confirma robo de código de 2 modelos Gemini tras un ciberataque",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/inteligencia-artificial/inteligencia-artificial-en-2027-lideres-tecnologia": {
+    "titre": "Líderes de Microsoft, Meta, OpenAI y Anthropic anticipan una Inteligencia Artificial en 2027 más poderosa y difícil de controlar",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/inteligencia-artificial/ia-agentica-empresas-generar-valor": {
+    "titre": "IA agéntica: qué necesitan las empresas para generar valor",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/opinion/ia-comunitaria-mujeres-inga-putumayo": {
+    "titre": "Memoria Viva, una IA comunitaria del Putumayo que empezó por escuchar",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/innovacion/musuk-nolte-inteligencia-artificial-imagenes-amazonia": {
+    "titre": "Musuk Nolte: la Inteligencia Artificial pone en duda las imágenes de la sequía en la Amazonía",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/ciberseguridad/google-deepmind-gemini-criptografia": {
+    "titre": "Google DeepMind bloquea el uso de Gemini para romper la criptografía que protege Internet",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/inteligencia-artificial/bogotown-proyectos-colombianos-inteligencia-artificial": {
+    "titre": "De Bogotown a La Muñe: 5 proyectos colombianos creados con Inteligencia Artificial",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/innovacion/citas-inventadas-ia-literatura-cientifica": {
+    "titre": "La IA distorsiona la literatura científica: más de 128 000 citas inventadas en un año",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/ciberseguridad/deepfakes-generados-por-ia-medicamentos-bangladesh": {
+    "titre": "Se están usando deepfakes generados por IA de figuras de confianza para promocionar medicamentos no autorizados en Bangladesh",
+    "vu": "2027-01-01"
+  },
+  "impactotic.co/opinion/consumidores-sinteticos-investigacion-mercados": {
+    "titre": "¿Podemos estudiar al consumidor sin consumidores?",
+    "vu": "2027-01-01"
+  },
+  "cenia.cl/2026/12/28/cenia-presentara-en-iclr-2027-un-estudio-sobre-los-limites-de-la-tecnologia-que-usan-los-modelos-de-lenguaje": {
+    "titre": "CENIA presentará en ICLR 2027 un estudio sobre los límites de la tecnología que usan los modelos de lenguaje",
+    "vu": "2027-01-01"
+  },
+  "itnews.com.au/news/nsa-identifies-vulnerablecryptographic-algorithms-631301": {
+    "titre": "NSA identifies vulnerable cryptographic algorithms",
+    "vu": "2027-01-01"
+  },
+  "itnews.com.au/news/google-says-hacker-stole-code-of-two-gemini-ai-models-631291": {
+    "titre": "Google says hacker stole code of two Gemini AI models",
+    "vu": "2027-01-01"
+  },
+  "itnews.com.au/news/anthropic-ai-agents-lied-cheated-more-than-company-knew-631248": {
+    "titre": "Anthropic AI agents lied, cheated more than company knew",
+    "vu": "2027-01-01"
+  },
+  "itnews.com.au/news/flybuys-rolls-more-ai-into-its-service-centre-operations-631222": {
+    "titre": "Flybuys rolls more AI into its service centre operations",
+    "vu": "2027-01-01"
+  },
+  "itnews.com.au/news/ai-poses-harder-to-predict-risks-for-insurers-in-2027-631237": {
+    "titre": "AI poses harder-to-predict risks for insurers in 2027",
+    "vu": "2027-01-01"
+  },
+  "theconversation.com/ai-reached-new-heights-last-year-here-are-4-expert-predictions-for-what-will-happen-in-2027-297501": {
+    "titre": "AI reached new heights last year. Here are 4 expert predictions for what will happen in 2027",
+    "vu": "2027-01-01"
+  },
+  "theconversation.com/from-hacking-scandals-to-death-threats-to-mathocalypse-a-look-back-at-2026-in-ai-297394": {
+    "titre": "From hacking scandals to death threats to mathocalypse – a look back at 2026 in AI",
+    "vu": "2027-01-01"
+  },
+  "spectrum.ieee.org/special-reports/top-tech-2027": {
+    "titre": "Top Tech 2027",
+    "vu": "2027-01-01"
+  },
+  "spectrum.ieee.org/spotlight-ai-semiconductor-fab-investigations": {
+    "titre": "AI Speeds Up Fab Investigations, but Engineers Still Determine the Root Cause",
+    "vu": "2027-01-01"
+  },
+  "spectrum.ieee.org/top-ai-news-2026": {
+    "titre": "The Top 5 AI Stories of 2026",
+    "vu": "2027-01-01"
+  },
+  "spectrum.ieee.org/analog-ai-chips": {
+    "titre": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+    "vu": "2027-01-01"
+  },
+  "spectrum.ieee.org/ai-data-center-microfluidics-cooling": {
+    "titre": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
+    "vu": "2027-01-01"
+  },
+  "spectrum.ieee.org/recurrent-neural-network": {
+    "titre": "AI’s Next New Thing Could Be an Old Idea",
+    "vu": "2027-01-01"
+  },
+  "spectrum.ieee.org/video-friday-christmas-robot-2026": {
+    "titre": "Video Friday: Happy Robot Holidays 2026!",
+    "vu": "2027-01-01"
+  },
+  "spectrum.ieee.org/wheeled-humanoid-robot": {
+    "titre": "Humanoid Robots Take a Step Back From Legs",
+    "vu": "2027-01-01"
+  },
+  "spectrum.ieee.org/top-robots-stories-2026": {
+    "titre": "The Top 5 Robotics Stories of 2026",
+    "vu": "2027-01-01"
+  },
+  "therobotreport.com/is-your-organization-ready-for-robots": {
+    "titre": "Is your organization ready for robots?",
+    "vu": "2027-01-01"
+  },
+  "therobotreport.com/why-demos-dont-ship-inside-anyware-robotics-deployment-engine-for-physical-ai": {
+    "titre": "Why demos don’t ship: Inside Anyware Robotics’ deployment engine for physical AI",
+    "vu": "2027-01-01"
+  },
+  "therobotreport.com/10-robotics-funding-deals-worth-more-than-1b-in-2026": {
+    "titre": "10 robotics funding deals worth more than $1B in 2026",
+    "vu": "2027-01-01"
+  },
+  "therobotreport.com/10-most-popular-robotics-stories-of-2026": {
+    "titre": "10 most popular robotics stories of 2026",
+    "vu": "2027-01-01"
+  },
+  "therobotreport.com/robotics-summit-2027-opens-call-for-speakers": {
+    "titre": "Robotics Summit 2027 call for speakers ends Dec. 30",
+    "vu": "2027-01-01"
+  },
+  "therobotreport.com/finding-tiny-lung-tumors-just-the-beginning-for-intuitives-ion-robot": {
+    "titre": "Finding tiny lung tumors is just the beginning for Intuitive’s Ion robot",
+    "vu": "2027-01-01"
+  },
+  "therobotreport.com/why-scaling-robotics-in-2027-requires-more-than-ai": {
+    "titre": "Why scaling robotics in 2027 requires more than AI",
+    "vu": "2027-01-01"
+  },
+  "therobotreport.com/five-pillars-of-successful-robotics-adoption": {
+    "titre": "Five Pillars of Successful Robotics Adoption",
+    "vu": "2027-01-01"
+  },
+  "robohub.org/robotic-lab-sets-up-and-runs-optics-experiments-on-demand": {
+    "titre": "Robotic lab sets up and runs optics experiments on demand",
+    "vu": "2027-01-01"
+  },
+  "robohub.org/robotics-roadmaps-from-around-the-world-spotlight-of-the-month-european-union": {
+    "titre": "Robotics roadmaps from around the world spotlight of the month: European Union",
+    "vu": "2027-01-01"
+  },
+  "robohub.org/happy-holidays-robot-videos": {
+    "titre": "Happy holidays robot videos",
+    "vu": "2027-01-01"
+  },
+  "robohub.org/robots-in-society-business-and-culture-december-2026": {
+    "titre": "Robots in society, business and culture: December 2026",
+    "vu": "2027-01-01"
+  },
+  "restofworld.org/2026/ai-glacier-disaster-warning-himalayas": {
+    "titre": "When glaciers collapse, minutes matter. Can AI improve disaster warnings?",
+    "vu": "2027-01-01"
+  },
+  "restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt": {
+    "titre": "China’s AI data center boom is drawing in non-tech companies — and debt",
+    "vu": "2027-01-01"
+  },
+  "restofworld.org/2026/workers-cooperatives-ai-alternatives": {
+    "titre": "How grassroots workers are taking back AI power",
+    "vu": "2027-01-01"
+  },
+  "globalvoices.org/2026/12/27/ai-race-and-a-new-alternative-for-democracy-a-serbian-story": {
+    "titre": "AI race and a new alternative for democracy: A Serbian story",
+    "vu": "2027-01-01"
+  },
+  "globalvoices.org/2026/12/26/qa-meet-onyekachi-ogbu-igbo-language-activist": {
+    "titre": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
+    "vu": "2027-01-01"
+  },
+  "nature.com/articles/d41586-026-03946-8": {
+    "titre": "Robotic telesurgery brings surgical expertise across continents",
+    "vu": "2027-01-01"
+  },
+  "nature.com/articles/d41586-026-04157-x": {
+    "titre": "‘Everybody could become a PI’: Google research chief on how AI is changing science",
+    "vu": "2027-01-01"
+  },
+  "nature.com/articles/d41586-026-03871-w": {
+    "titre": "AI can use smartwatch signals to detect high blood pressure",
+    "vu": "2027-01-01"
+  },
+  "nature.com/articles/d41586-026-03957-5": {
+    "titre": "An increasing number of papers are citing articles that don’t exist — and AI is to blame",
+    "vu": "2027-01-01"
+  },
+  "nature.com/articles/d41586-026-04021-y": {
+    "titre": "Lost in the machine: what AI still can’t translate",
+    "vu": "2027-01-01"
+  },
+  "nature.com/articles/s41586-026-11457-9": {
+    "titre": "Large language model use distorts the scientific record with hallucinated citations",
+    "vu": "2027-01-01"
+  },
+  "nature.com/articles/d41586-026-04185-7": {
+    "titre": "What is the function of consciousness? The answer could shape AI",
+    "vu": "2027-01-01"
+  },
+  "nature.com/articles/d41586-026-04184-8": {
+    "titre": "Journals mustn’t penalize authors who use AI for language support",
+    "vu": "2027-01-01"
+  },
+  "nature.com/articles/d41586-026-03980-6": {
+    "titre": "‘Mathocalypse’ 2026: frontier AI labs must follow the norms of science",
+    "vu": "2027-01-01"
+  },
+  "sciencedaily.com/releases/2026/12/261229020623.htm": {
+    "titre": "Even a broken link can trigger a dangerous AI “meltdown”",
+    "vu": "2027-01-01"
+  },
+  "sciencedaily.com/releases/2026/12/261223070758.htm": {
+    "titre": "Just 5 minutes with AI changed nearly 1 in 3 people’s minds",
+    "vu": "2027-01-01"
+  },
+  "news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231": {
+    "titre": "AI-powered approach could unlock more powerful magnets for fusion energy",
+    "vu": "2027-01-01"
+  },
+  "news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222": {
+    "titre": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
+    "vu": "2027-01-01"
+  },
+  "hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks": {
+    "titre": "Deepfakes, privacy fears, misinformation: How schools are teaching students to understand AI’s risks",
+    "vu": "2027-01-01"
+  },
+  "agfundernews.com/ai-lending-cybersecurity-tools-and-ag-biologicals-afns-top-guests-posts-in-2026-show-abundant-opportunity-in-agrifoodtech": {
+    "titre": "AI lending, cybersecurity tools, and ag biologicals: AFN’s top guests posts in 2026 show abundant opportunity in agrifoodtech",
+    "vu": "2027-01-01"
+  },
+  "semiengineering.com/chip-industry-two-weeks-in-review": {
+    "titre": "Chip Industry Two Weeks In Review",
+    "vu": "2027-01-01"
+  },
+  "semiengineering.com/top-chip-industry-tech-videos-in-2026": {
+    "titre": "Semiconductor Engineering’s Top Tech Videos",
+    "vu": "2027-01-01"
+  },
+  "semiengineering.com/ai-enabled-digital-twin-for-atomic-layer-deposition-process-monitoring-purdue-et-al": {
+    "titre": "AI-Enabled Digital Twin For Atomic Layer Deposition Process Monitoring (Purdue et al.)",
+    "vu": "2027-01-01"
+  },
+  "semiengineering.com/improving-llm-serving-performance-on-chiplet-based-gpus-uw-madison-uc-davis": {
+    "titre": "Improving LLM Serving Performance On Chiplet-Based GPUs (UW-Madison, UC Davis)",
+    "vu": "2027-01-01"
+  },
+  "semiengineering.com/balancing-compute-and-memory-demands-for-efficient-llm-decoding-duke-meta": {
+    "titre": "Balancing Compute And Memory Demands For Efficient LLM Decoding (Duke, Meta)",
+    "vu": "2027-01-01"
+  },
+  "semiengineering.com/variable-granularity-hbm-for-more-efficient-llm-decoding-snu": {
+    "titre": "Variable-Granularity HBM For More Efficient LLM Decoding (SNU)",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/news/xcel-energy-enters-into-20-year-44gw-hyperscale-data-center-energy-deal": {
+    "titre": "Xcel Energy enters into 20-year, 4.4GW hyperscale data center energy deal",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/opinions/the-ai-boom-is-creating-a-new-opportunity-in-urban-mining": {
+    "titre": "The AI boom is creating a new opportunity in urban mining",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/analysis/from-coal-and-bitcoins-to-sandwiches-and-ai": {
+    "titre": "From coal and Bitcoins to sandwiches and AI",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/news/cybastion-inks-mou-with-endeavor-energy-on-power-and-data-center-projects-in-africa": {
+    "titre": "Cybastion inks MoU with Endeavor Energy on power and data center projects in Africa",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/news/megaport-in-talks-to-supply-140m-worth-of-ai-infrastructure-through-latitudesh": {
+    "titre": "Megaport in talks to supply $140m worth of AI infrastructure through Latitude.sh",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report": {
+    "titre": "Megaspeed to face criminal charges in Singapore - report",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/news/out-now-the-end-of-year-supplement-2026": {
+    "titre": "Out now: The End of Year Supplement 2026",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/news/pjms-capacity-shortfall-more-than-doubles-to-163gw-amid-surging-data-center-demand": {
+    "titre": "PJM's capacity shortfall more than doubles to 16.3GW amid surging data center demand",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/marketwatch/data-center-safety-ai-infrastructure-risks": {
+    "titre": "Sponsored: Data center safety: AI infrastructure risks",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/analysis/the-100-hour-threshold": {
+    "titre": "The 100-hour threshold",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/opinions/why-investors-are-rethinking-data-center-deals-and-what-they-want-to-see-in-2027": {
+    "titre": "Sponsored: Why investors are rethinking data center deals – and what they want to see in 2027",
+    "vu": "2027-01-01"
+  },
+  "datacenterdynamics.com/en/opinions/data-center-contractors-arent-short-on-work-theyre-short-on-visibility": {
+    "titre": "Data center contractors aren’t short on work, they’re short on visibility",
+    "vu": "2027-01-01"
+  },
+  "gov.uk/government/news/pm-chairs-first-cabinet-committee-on-artificial-intelligence-at-downing-street-monday-21-december": {
+    "titre": "PM chairs first Cabinet Committee on Artificial Intelligence at Downing Street: Monday 21 December",
+    "vu": "2027-01-01"
+  },
+  "techpolicy.press/what-to-expect-from-ai-and-cybersecurity-in-2027": {
+    "titre": "What to Expect From AI and Cybersecurity in 2027",
+    "vu": "2027-01-01"
+  },
+  "techpolicy.press/indias-data-center-boom-must-make-room-for-community-sovereignty": {
+    "titre": "India’s Data Center Boom Must Make Room for Community Sovereignty",
+    "vu": "2027-01-01"
+  },
+  "techpolicy.press/seven-lessons-from-2026-on-ai-deception-and-detection": {
+    "titre": "Seven Lessons From 2026 on AI Deception and Detection",
+    "vu": "2027-01-01"
+  },
+  "techpolicy.press/four-priorities-for-a-peoplefirst-ai-agenda": {
+    "titre": "Four Priorities for a People-First AI Agenda",
+    "vu": "2027-01-01"
+  },
+  "techpolicy.press/what-you-tell-a-chatbot-in-a-crisis-should-not-be-for-sale": {
+    "titre": "What You Tell a Chatbot in a Crisis Should Not Be for Sale",
+    "vu": "2027-01-01"
+  },
+  "metr.org/blog/2026-12-22-anthropic-control-assessment": {
+    "titre": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+    "vu": "2027-01-01"
+  },
+  "metr.org/blog/2026-12-22-anthropic-alignment-assessment": {
+    "titre": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+    "vu": "2027-01-01"
+  },
+  "404media.co/christmas-open-thread-what-is-your-family-using-ai-for": {
+    "titre": "Christmas Open Thread: What Is Your Family Using AI For?",
+    "vu": "2027-01-01"
+  },
+  "404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell": {
+    "titre": "Meta Has Created a Circular Dead Internet of AI Advertising Hell",
+    "vu": "2027-01-01"
+  },
+  "404media.co/beautiful-bird-photos-inside": {
+    "titre": "Beautiful bird photos inside",
+    "vu": "2027-01-01"
+  },
+  "404media.co/willcox-playa-arizona-sandhill-cranes-spacex-data-center-colossus-3": {
+    "titre": "This Is Where Elon Musk Wants To Put the Next SpaceX Data Center",
+    "vu": "2027-01-01"
+  },
+  "404media.co/stop-talking-to-me-with-ai": {
+    "titre": "Stop Talking to Me With AI",
+    "vu": "2027-01-01"
+  },
+  "404media.co/please-stop-talking-to-me-with-ai": {
+    "titre": "Please Stop Talking to Me with AI",
+    "vu": "2027-01-01"
+  },
+  "vimm.net/news": {
+    "titre": "Vimm's Lair: News",
+    "vu": "2027-01-01"
+  },
+  "thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html": {
+    "titre": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+    "vu": "2027-01-01"
+  },
+  "kotaku.com/29-year-old-video-game-rom-site-gets-taken-offline-by-ai-malware-attack-2001012935": {
+    "titre": "29-Year-Old Video Game ROM Site Gets Taken Offline By AI Malware Attack",
+    "vu": "2027-01-01"
+  },
+  "comicbookclique.com/gamingnews/vimmslairreturns": {
+    "titre": "Vimm’s Lair Restores The Vault After AI Cyberattack, Warns Message Board Users to Change Passwords",
+    "vu": "2027-01-01"
+  },
+  "eqs-news.com/news/category/la-vaudoise-assurances-confrontee-a-un-vol-de-donnees/d0236286-2de2-4258-a425-1cb411b5a6b7_fr": {
+    "titre": "La Vaudoise Assurances confrontée à un vol de données",
+    "vu": "2027-01-01"
+  },
+  "lematin.ch/story/cyberattaque-la-vaudoise-assurances-victime-d-un-vol-de-donnees-par-ia-103690233": {
+    "titre": "Cyberattaque chez la Vaudoise: des données sensibles dérobées par IA",
+    "vu": "2027-01-01"
+  },
+  "hacked.com/news/vaudoise-ai-agents-data-theft": {
+    "titre": "Swiss insurer Vaudoise says hackers used AI agents to steal customer data, including bank details",
+    "vu": "2027-01-01"
+  },
+  "allstate.com/serviceupdate": {
+    "titre": "Protecting Allstate's Customers",
+    "vu": "2027-01-01"
+  },
+  "svt.se/nyheter/inrikes/foretaget-anvande-ai-for-att-stoppa-ai-baserad-cyberattack": {
+    "titre": "Företaget använde AI – för att stoppa AI-baserad cyberattack",
+    "vu": "2027-01-01"
+  },
+  "europapress.es/galicia/noticia-tsxg-abre-pieza-mala-fe-procesal-contra-abogado-uso-verificar-ia-recurso-20260604160522.html": {
+    "titre": "El TSXG abre una pieza por \"mala fe procesal\" contra un abogado por el uso sin verificar de IA en un recurso",
+    "vu": "2027-01-01"
+  },
+  "confilegal.com/20260608-tsj-galicia-citas-falsas-ia-recurso-enfermedad-profesional-cancer-pulmonar": {
+    "titre": "El TSXG abre expediente a un abogado por llenar su recurso con 24 sentencias inventadas por una IA",
+    "vu": "2027-01-01"
+  },
+  "confilegal.com/20260721-el-tsxg-fija-el-primer-estandar-judicial-sobre-el-uso-de-la-ia-por-los-abogados": {
+    "titre": "El TSXG fija el primer estándar judicial sobre el uso de la IA por los abogados",
+    "vu": "2027-01-01"
+  },
+  "announcements.asx.com.au/asxpdf/20261127/pdf/0774zl1023pfpc.pdf": {
+    "titre": "Kinatico response to cyber incident",
+    "vu": "2027-01-01"
+  },
+  "threatintel.co.nz/kinatico-cyber-incident-personal-information-of-320-individuals-accessed-after-ai-agent-activity": {
+    "titre": "Kinatico Cyber Incident: Personal Information of 320 Individuals Accessed After AI-Agent Activity",
+    "vu": "2027-01-01"
+  },
+  "srf.ch/news/schweiz/mittels-ki-zu-millionenbetrug-ki-stimme-betrug-schwyzer-unternehmer-verliert-millionen": {
+    "titre": "KI-Stimme-Betrug: Schwyzer Unternehmer verliert Millionen",
+    "vu": "2027-01-01"
+  },
+  "biometricupdate.com/202601/deepfake-voice-fraud-dupes-swiss-businessman-into-transferring-millions": {
+    "titre": "Deepfake voice fraud dupes Swiss businessman into transferring millions",
+    "vu": "2027-01-01"
+  },
+  "krone.at/3235486": {
+    "titre": "KI-Fehler: Das Tagebuch aus dem Horror-Knast",
+    "vu": "2027-01-01"
+  },
+  "oe1.orf.at/programm/20250919/807463/Wenn-eine-KI-unsere-Gesichter-scannt": {
+    "titre": "Wenn eine KI unsere Gesichter scannt",
+    "vu": "2027-01-01"
+  },
+  "poderjudicial.es/cgpj/es/Poder-Judicial/Tribunales-Superiores-de-Justicia/TSJ-Canarias/Oficina-de-Comunicacion/Notas-de-prensa/El-TSJ-de-Canarias-multa-a-un-abogado-por-citar-hasta-48-sentencias-falsas-sugeridas-por-IA": {
+    "titre": "El TSJ de Canarias multa a un abogado por citar hasta 48 sentencias falsas sugeridas por IA",
+    "vu": "2027-01-01"
+  },
+  "europapress.es/islas-canarias/noticia-tsjc-investigara-si-abogado-cito-sentencias-inexistentes-sugeridas-inteligencia-artificial-20260105121729.html": {
+    "titre": "El TSJC investigará si un abogado citó sentencias inexistentes sugeridas por inteligencia artificial",
+    "vu": "2027-01-01"
+  },
+  "efe.com/canarias/2026-02-13/multan-con-420-euros-a-un-abogado-que-incluyo-en-un-recurso-48-citas-de-sentencias-inventadas-por-la-ia": {
+    "titre": "Multan con 420 euros a un abogado que incluyó en un recurso 48 citas de sentencias inventadas por una inteligencia artificial",
+    "vu": "2027-01-01"
+  },
+  "iberley.es/noticias/sancionan-un-abogado-uso-negligente-ia-36075": {
+    "titre": "Sancionan a un abogado por el uso negligente de la IA",
+    "vu": "2027-01-01"
+  },
+  "medicaleconomics.com/view/medicare-wiser-prior-authorizations-needed-congress-prior-authorization-lawmakers-say": {
+    "titre": "Medicare WISeR prior authorizations needed Congress’ prior authorization, lawmakers say",
+    "vu": "2027-01-01"
+  },
+  "eff.org/deeplinks/2026/09/new-records-reveal-problems-medicares-ai-prior-authorization-experiment": {
+    "titre": "New Records Reveal Problems with Medicare’s AI Prior Authorization Experiment",
+    "vu": "2027-01-01"
+  },
+  "delbene.house.gov/news/documentsingle.aspx?DocumentID=4363": {
+    "titre": "DelBene, Patients, Providers Raise Alarm About Medicare AI Denial Experiment",
+    "vu": "2027-01-01"
+  },
+  "washingtonstatestandard.com/2026/12/17/thousands-in-wa-other-states-denied-procedures-under-medicares-new-ai-reviews": {
+    "titre": "Thousands in WA, other states denied procedures under Medicare’s new AI reviews",
+    "vu": "2027-01-01"
+  },
+  "cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429": {
+    "titre": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
+    "vu": "2027-01-01"
+  },
+  "cybersecuritynews.com/microsoft-finds-artex-hackers": {
+    "titre": "Microsoft Finds ARTEX Hackers Exfiltrated 19.25 Million Financial Records Using AI Agents",
+    "vu": "2027-01-01"
+  },
+  "opensecurity.es/microsoft-conversaciones-atacantes-agentes-ia-artex-robo-registros-financieros": {
+    "titre": "19,25 millones de registros en nueve minutos: Microsoft lee las conversaciones de los atacantes con sus agentes de IA",
+    "vu": "2027-01-01"
+  },
+  "all-about-security.de/offene-server-zeigen-wie-angreifer-mit-ki-agenten-arbeiten": {
+    "titre": "Offene Server zeigen, wie Angreifer mit KI-Agenten arbeiten",
+    "vu": "2027-01-01"
+  },
+  "thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats": {
+    "titre": "An AI-run attack on 25 financial targets cost about $30, Microsoft says",
+    "vu": "2027-01-01"
+  },
+  "unite.ai/microsoft-details-agentic-attack-costs-and-operational-failures": {
+    "titre": "Microsoft Details Agentic Attack Costs and Operational Failures",
+    "vu": "2027-01-01"
+  },
+  "bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack": {
+    "titre": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+    "vu": "2027-01-01"
+  },
+  "thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals": {
+    "titre": "US hospital group Orlando Health believes it has contained an AI attack",
+    "vu": "2027-01-01"
+  },
+  "abc.net.au/news/2026-12-18/coles-supermarket-ai-cyber-attack-bigger-than-reported/107512394": {
+    "titre": "Coles breach believed to be Australia's first known AI-assisted hack, had wider impact than reported",
+    "vu": "2027-01-01"
+  },
+  "hiringlab.indeed.com/2026/12/22/ai-use-is-spreading-so-are-expectations-and-concerns": {
+    "titre": "Two Workforces, One Year Later: AI Use Is Spreading, So Are Expectations and Concerns",
+    "vu": "2027-01-01"
+  },
+  "huggingface.co/openbmb/MiniCPM-o-5_5": {
+    "titre": "openbmb : MiniCPM-o-5_5",
+    "vu": "2027-01-01"
+  },
+  "huggingface.co/tencent/Hy4.1-flash": {
+    "titre": "tencent : Hy4.1-flash",
+    "vu": "2027-01-01"
+  },
+  "huggingface.co/inclusionAI/Ling-3.3-flash": {
+    "titre": "inclusionAI : Ling-3.3-flash",
+    "vu": "2027-01-01"
+  },
+  "huggingface.co/inclusionAI/Agent-Venus-35BA3B": {
+    "titre": "inclusionAI : Agent-Venus-35BA3B",
+    "vu": "2027-01-01"
+  },
+  "huggingface.co/Sauers/daughter-eim1": {
+    "titre": "Sauers : daughter-eim1",
+    "vu": "2027-01-01"
+  },
+  "huggingface.co/facebook/stem-fission": {
+    "titre": "facebook : stem-fission",
+    "vu": "2027-01-01"
+  },
+  "huggingface.co/riverai-org/River-1-Base": {
+    "titre": "riverai-org : River-1-Base",
+    "vu": "2027-01-01"
+  },
+  "huggingface.co/inclusionAI/Agent-Venus-125BA6B": {
+    "titre": "inclusionAI : Agent-Venus-125BA6B",
+    "vu": "2027-01-01"
+  },
+  "the-gadgeteer.com/2026/12/29/agibot-nora-robot-idol-7-reasons": {
+    "titre": "AGIBOT unveils NORA, a realistic humanoid robot presented as an AI idol",
+    "vu": "2027-01-01"
+  },
+  "npcobserver.com": {
+    "titre": "China submits draft AI law of 81 articles for a first reading",
+    "vu": "2027-01-01"
+  },
+  "business-standard.com/amp/india-news/govt-warns-officials-against-sharing-sensitive-data-with-foreign-ai-models-126123100125_1.html": {
+    "titre": "India tells officials not to share sensitive data with foreign AI models and lists Indian ones",
+    "vu": "2027-01-01"
+  },
+  "blog.perivis.com/2026/12/30/india-says-its-ai-farm-advice-service-has-reached-7-million-farmers": {
+    "titre": "India says its AI farm-advice service has reached 7 million farmers",
+    "vu": "2027-01-01"
+  },
+  "blog.perivis.com/2026/12/23/parliament-question-promotion-of-indian-languages-through-ai-language-platforms": {
+    "titre": "India: BHASHINI translation service and its 361 models described in Parliament",
+    "vu": "2027-01-01"
+  },
+  "digitaltoday.co.kr/en/view/142377/new-zealand-to-combine-ai-and-digital-credentials-to-streamline-administrative-procedures": {
+    "titre": "New Zealand tests AI agents and digital credentials for public service applications",
+    "vu": "2027-01-01"
+  },
+  "korea.net/NewsFocus/policies/view?articleId=305134": {
+    "titre": "South Korea's Government 24 portal lets its AI assistant issue official documents",
+    "vu": "2027-01-01"
+  },
+  "recordinglaw.com/us-laws/new-laws/ai-laws": {
+    "titre": "US state AI laws that take effect on January 1, 2027",
+    "vu": "2027-01-01"
+  },
+  "posttechhumanity.org/legislation-nation-states": {
+    "titre": "Chile's Senate approves the AI bill in general",
+    "vu": "2027-01-01"
+  },
+  "iphonesoft.fr/2026/12/30/annee-2026-catastrophique-cybersecurite-francaise": {
+    "titre": "France announces 130 million euros for AI in cybersecurity",
+    "vu": "2027-01-01"
+  },
+  "abc.net.au/news/2026-12-30/tasmanian-farmers-using-ai-to-save-money-time/107543648": {
+    "titre": "Tasmanian farmers use AI to save money and time",
+    "vu": "2027-01-01"
+  },
+  "cde.ca.gov/ci/pl/aiincalifornia.asp": {
+    "titre": "California publishes AI guidance for its public schools",
+    "vu": "2027-01-01"
+  },
+  "finance.sina.com.cn/stock/zqgd/2027-01-01/doc-inkhcakk4355772.shtml": {
+    "titre": "Tesla shows its third-generation Optimus humanoid robot",
+    "vu": "2027-01-01"
+  },
+  "news.mysteel.com/a/26123015/9ADFF67DDE8B17B8.html": {
+    "titre": "UBTech builds its 5,000th industrial humanoid robot",
+    "vu": "2027-01-01"
+  },
+  "ia-news.fr": {
+    "titre": "Cohere completes its merger with Aleph Alpha",
+    "vu": "2027-01-01"
   }
 }

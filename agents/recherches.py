@@ -20,17 +20,28 @@ MOIS = {
     "chinois": [f"{n}月" for n in range(1, 13)],
 }
 
+# début, milieu et fin de mois, avec {m} pour le mois et {a} pour l'année
+MOMENTS = {
+    None: ("early {m} {a}", "mid-{m} {a}", "late {m} {a}"),
+    "français": ("début {m} {a}", "mi-{m} {a}", "fin {m} {a}"),
+    "espagnol": ("principios de {m} {a}", "mediados de {m} {a}", "finales de {m} {a}"),
+    "portugais": ("início de {m} {a}", "meados de {m} {a}", "final de {m} {a}"),
+    "arabe": ("أوائل {m} {a}", "منتصف {m} {a}", "أواخر {m} {a}"),
+    "chinois": ("{a}年{m}上旬", "{a}年{m}中旬", "{a}年{m}下旬"),
+}
+
 
 def charger_liste():
     return tomllib.loads(Path(__file__).with_name("recherches.toml").read_text(encoding="utf-8"))
 
 
 def requetes(jour=None, fenetre=FENETRE):
-    """Les recherches, dates remplies. Le mois est celui du milieu de la période : en début de mois, c'est le précédent."""
+    """Les recherches, dates remplies. Le moment nommé est celui du milieu de la période."""
     jour = jour or dt.date.today()
     depuis, milieu = jour - dt.timedelta(days=fenetre), jour - dt.timedelta(days=fenetre // 2)
-    return [{**r, "requete": r["requete"].format(mois=MOIS[r.get("langue")][milieu.month - 1], annee=milieu.year, depuis=depuis.isoformat()),
-             "depuis": depuis.isoformat()} for r in charger_liste()["recherche"]]
+    def quand(langue):
+        return MOMENTS[langue][min((milieu.day - 1) // 10, 2)].format(m=MOIS[langue][milieu.month - 1], a=milieu.year)
+    return [{**r, "requete": r["requete"].format(quand=quand(r.get("langue"))), "depuis": depuis.isoformat()} for r in charger_liste()["recherche"]]
 
 
 def couverture(sujets):

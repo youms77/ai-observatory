@@ -5,7 +5,7 @@
     python -m agents --recherches         les recherches web à faire, dates remplies
     python -m agents --ajouter            range collecte/trouves.json (résultats des recherches) avec les sujets
     python -m agents --couverture         sujets par région et par thème
-    python -m agents --lire ADRESSE       garde le texte d'une source (--page : site hors liste ; --depuis FICHIER : texte copié du navigateur)
+    python -m agents --lire ADRESSE       garde le texte d'une source (plusieurs adresses possibles ; --page : site hors liste ; --depuis FICHIER : texte copié du navigateur)
     python -m agents --photo NOM          prépare une photo déjà téléchargée
     python -m agents --preparer           contrôle le brouillon et prépare la vérification
     python -m agents --publier            publie ce que le vérificateur a accepté
@@ -22,7 +22,7 @@ import sys
 from .collecte import DOSSIER, FENETRE, ajouter, collecter, lire_json
 from .config import RACINE, ErreurConfig, charger
 from .journal import Journal, masquer
-from .lecture import lire
+from .lecture import lire, lire_lot
 from .photos import preparer as preparer_photo
 from .recherches import couverture, couverture_actuelle, requetes
 from .publication import Blocage, dossier_du_lot, preparer, publier, reste, valider
@@ -70,7 +70,7 @@ def main():
     g = p.add_mutually_exclusive_group(required=True)
     for nom in ("essai", "collecte", "recherches", "ajouter", "couverture", "preparer", "publier", "reste"):
         g.add_argument(f"--{nom}", action="store_true")
-    g.add_argument("--lire", metavar="ADRESSE")
+    g.add_argument("--lire", metavar="ADRESSE", nargs="+")
     g.add_argument("--photo", metavar="NOM")
     p.add_argument("--depuis", metavar="FICHIER", help="avec --lire : texte déjà copié")
     p.add_argument("--page", action="store_true", help="avec --lire : une seule page d'un site hors de la liste")
@@ -85,7 +85,7 @@ def main():
             collecte(o.jours, o.blanc)
         elif o.recherches:
             for i, r in enumerate(requetes(fenetre=o.jours), 1):
-                print(f"{i:>2}. [{r.get('region') or r['theme']}{', ' + r['langue'] if 'langue' in r else ''}] {r['requete']}")
+                print(f"{i:>2}. [{r['region']}, {r['theme']}{', ' + r['langue'] if 'langue' in r else ''}] {r['requete']}")
             print(f"\nNe garder que ce qui date du {r['depuis']} ou d'après.")
         elif o.ajouter:
             n, refuses = ajouter(lire_json(DOSSIER / "trouves.json", []), fenetre=o.jours)
@@ -93,8 +93,12 @@ def main():
         elif o.couverture:
             print(couverture_actuelle())
         elif o.lire:
-            f, n = lire(o.lire, o.depuis, page=o.page)
-            print(f"{n} caractères dans {f.relative_to(RACINE).as_posix()}")
+            if o.depuis and len(o.lire) > 1:
+                raise ValueError("--depuis va avec une seule adresse")
+            lus = [(o.lire[0], lire(o.lire[0], o.depuis))] if o.depuis else lire_lot(o.lire, page=o.page)
+            for url, r in lus:
+                print(f"REFUS {url} : {r}" if isinstance(r, Exception) else f"{r[1]} caractères dans {r[0].relative_to(RACINE).as_posix()}")
+            return 1 if all(isinstance(r, Exception) for _, r in lus) else 0
         elif o.photo:
             print(json.dumps(preparer_photo(o.photo), ensure_ascii=False, indent=2))
         elif o.preparer:
