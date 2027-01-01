@@ -121,16 +121,28 @@ class TestSemaineChargee(unittest.TestCase):
 
 
 class TestPhotos(unittest.TestCase):
-    def test_la_seconde_photo_est_plus_legere(self):
+    def preparees(self, image):
         from PIL import Image
         with tempfile.TemporaryDirectory() as t:
-            d = Path(t)
+            d, mesures = Path(t), []
             for nom in ("sujet", "sujet-2"):
-                Image.effect_noise((2000, 1200), 90).convert("RGB").save(d / f"{nom}.jpg")
+                image.convert("RGB").save(d / f"{nom}.jpg")
                 (d / f"{nom}.json").write_text(json.dumps({"licence": "CC BY 4.0", "auteur": "A", "licence_url": "", "page": "p"}), encoding="utf-8")
                 photos.preparer(nom, d)
-            with Image.open(d / "pret" / "sujet.jpg") as a, Image.open(d / "pret" / "sujet-2.jpg") as b:
-                self.assertEqual((a.width, b.width), (photos.LARGEUR, photos.SECONDE))
+                with Image.open(d / "pret" / f"{nom}.jpg") as prete:
+                    mesures.append((prete.width, (d / "pret" / f"{nom}.jpg").stat().st_size))
+            return mesures
+
+    def test_la_seconde_photo_est_plus_petite(self):
+        from PIL import Image
+        (a, _), (b, _) = self.preparees(Image.linear_gradient("L").resize((2000, 1200)))
+        self.assertEqual((a, b), (photos.LARGEUR, photos.SECONDE))
+
+    def test_une_photo_tres_detaillee_passe_sous_la_limite_de_poids(self):
+        from PIL import Image
+        for largeur, poids in self.preparees(Image.effect_noise((2000, 1200), 90)):
+            self.assertLessEqual(poids, photos.POIDS_MAX)
+            self.assertGreater(largeur, 800)
 
 
 if __name__ == "__main__":

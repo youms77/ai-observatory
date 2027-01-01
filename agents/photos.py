@@ -37,5 +37,8 @@ def preparer(nom, dossier=DOSSIER / "photos"):
     while pret.stat().st_size > POIDS_MAX and qualite > 50:
         qualite -= 6
         image.save(pret, quality=qualite, optimize=True, progressive=True)
+    while pret.stat().st_size > POIDS_MAX and image.width > 900:  # photo très détaillée : mieux vaut la réduire que la dégrader encore
+        image.thumbnail((image.width * 9 // 10, image.width * 9 // 10))
+        image.save(pret, quality=qualite, optimize=True, progressive=True)
     return {"fichier": f"images/{nom}.jpg", "alt": "", "legende": "", "auteur": fiche["auteur"], "licence": fiche["licence"],
             "licence_url": (fiche["licence_url"] or DOMAINE_PUBLIC).replace("http://", "https://"), "page": fiche["page"]}

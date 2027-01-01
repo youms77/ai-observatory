@@ -50,7 +50,6 @@
 | Au-delà de 12 nouveautés : compteur, filtres, liste par 12 | La page restait illisible avec 25 sujets |
 | Photos en fichiers à part dans `dist/images/` | La page de 6 Mo aurait grossi chaque semaine |
 | La vérification porte sur l'empreinte du texte exact | Un texte retouché après coup ne peut pas passer |
-
 | La traduction a pour clé la phrase anglaise | Un texte modifié redevient « à traduire » : le français ne peut pas rester en retard |
 | Titres français nominaux, style sobre | Consignes de rédaction de l'utilisateur : `agents/consignes/traducteur.md` |
 
