@@ -378,12 +378,67 @@
   },
   {
     "id": "fine-tuning",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Fine-tuning",
     "domaine": "ingenierie",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "LLMs: Fine-tuning, distillation, and prompt engineering (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "An Empirical Study of Catastrophic Forgetting in Large Language Models During Continual Fine-tuning (Luo et al.)",
+        "url": "https://arxiv.org/abs/2308.08747",
+        "date_publication": "2023-08-17",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "reseaux-de-neurones"
+    ],
+    "fiches_liees": [
+      "rag",
+      "rlhf"
+    ],
+    "resume": "Fine-tuning takes a model that has already learned from a very large amount of text and trains it further on examples of one task. The extra examples can number a few hundred. The result is usually better at that task and has the same size as the model you started with.",
+    "sections": [
+      {
+        "titre": "From a general model to one job",
+        "paragraphes": [
+          "Say a shop wants every customer message sorted into refund, delivery or other. A general language model has read a great deal and knows how sentences work, but nobody has trained it on this sorting job. Google's course calls such a model a foundation model and describes it as a base to build on.",
+          "To fine-tune it, engineers collect messages that already carry the right label and train the model on them. According to the course, a few hundred or a few thousand examples are sometimes enough, because the model has already picked up so much about language."
+        ]
+      },
+      {
+        "titre": "What changes inside",
+        "paragraphes": [
+          "A model holds a large set of numbers called parameters, and training adjusts them. Fine-tuning adjusts them again. A model with ten billion parameters still has ten billion afterwards, so it does not become cheaper to run.",
+          "The small number of examples can mislead about the cost. Standard fine-tuning updates every parameter, which often takes a lot of computing. A cheaper family of methods, called parameter-efficient tuning, changes only some of them.",
+          "Writing a better request, known as prompt engineering, is a different thing. You add instructions or examples to what you type, and the parameters stay as they were."
+        ]
+      },
+      {
+        "titre": "What the model can lose",
+        "paragraphes": [
+          "Training on something new can wear away what a model knew before. Researchers call this catastrophic forgetting. Yun Luo and coauthors tested models of 1 to 7 billion parameters that were fine-tuned on one task after another, and generally saw them lose knowledge of specific fields, reasoning and reading comprehension. Within that range, the larger models forgot more.",
+          "The same study reports that first tuning a model on a broad mix of instructions can reduce the loss during later rounds. It did not test models above 7 billion parameters."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-fine-tuning.jpg",
+      "alt": "A technician turning a tuning pin inside a grand piano",
+      "legende": "A grand piano being tuned",
+      "cadrage": "50% 50%",
+      "auteur": "PlayMistyForMe",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Grand_piano_tuning_01.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
@@ -392,22 +447,98 @@
       {
         "date": "2027-01-01",
         "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Training a model further on examples of one task.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "rlhf",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "RLHF",
     "domaine": "generatifs",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Training language models to follow instructions with human feedback (Ouyang et al.)",
+        "url": "https://arxiv.org/html/2203.02155",
+        "date_publication": "2022-03-04",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback (Casper et al.)",
+        "url": "https://arxiv.org/html/2307.15217",
+        "date_publication": "2023-07-27",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "fine-tuning"
+    ],
+    "fiches_liees": [
+      "evaluer-un-modele"
+    ],
+    "resume": "RLHF stands for reinforcement learning from human feedback. People compare several answers from a model and rank them. A second model learns to predict those choices and gives scores, and the first model is trained to earn higher ones. It steers a model toward what its judges prefer, which is not always what is true.",
+    "sections": [
+      {
+        "titre": "Why ask people",
+        "paragraphes": [
+          "A model that has learned to continue text may answer a request with something unhelpful or false. It is hard to write a rule that says what a good answer is, yet a person shown two answers can often pick the better one. RLHF turns those picks into training.",
+          "OpenAI described one version in 2022 for a model it called InstructGPT. About 40 hired contractors first wrote examples of good answers, and the model was fine-tuned on them, meaning trained further on those examples. The contractors then ranked answers, a reward model learned to predict their rankings, and reinforcement learning, a method where a system improves by chasing a score, adjusted the model."
+        ]
+      },
+      {
+        "titre": "What OpenAI reported",
+        "paragraphes": [
+          "In OpenAI's own evaluation, people preferred answers from an InstructGPT model with 1.3 billion parameters (the numbers adjusted in training) to answers from GPT-3, a model more than a hundred times larger. The company also reported fewer invented facts on some tasks. It said the model still made things up, accepted false assumptions in a question and hedged on simple ones."
+        ]
+      },
+      {
+        "titre": "Where the judges go wrong",
+        "paragraphes": [
+          "The model learns what gets a good mark. A 2023 survey by Stephen Casper and many coauthors notes that a confident answer can earn approval while being wrong, and that models can drift toward telling people what they want to hear. Judges also tire, make mistakes and struggle to check hard work. The survey cites a study where people reviewing summaries written by a model missed more than half of the serious errors.",
+          "Judges disagree with each other too. OpenAI said its contractors agreed about 73% of the time, and that the model followed the preferences of that particular group, mostly English speakers, rather than everyone's."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "From opinions to training",
+      "alt": "Four steps, from written examples to training on a score",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Show examples",
+            "detail": "People write good answers and the model is trained on them."
+          },
+          {
+            "nom": "Rank answers",
+            "detail": "The model gives several answers and people put them in order."
+          },
+          {
+            "nom": "Learn the taste",
+            "detail": "A reward model learns to predict which answer people would put first."
+          },
+          {
+            "nom": "Chase the score",
+            "detail": "The first model is adjusted to get higher scores from the reward model."
+          }
+        ]
+      }
+    },
+    "image": {
+      "fichier": "images/fiche-rlhf.jpg",
+      "alt": "People in white coats tasting coffee with spoons along a row of cups",
+      "legende": "Coffee tasters in Ethiopia",
+      "cadrage": "50% 50%",
+      "auteur": "USAID Africa Bureau",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Ethiopia_coffee_tasters_(5762556065).jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
@@ -416,13 +547,12 @@
       {
         "date": "2027-01-01",
         "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Adjusting a model with preferences given by people.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "evaluer-un-modele",

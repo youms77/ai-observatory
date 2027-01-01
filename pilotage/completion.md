@@ -13,6 +13,7 @@
 | agents | 4 blocs publiés ; la comparaison des outils corrigée deux fois |
 | modeles | 2 blocs publiés ; modèles ouverts corrigés deux fois (taille de DeepSeek, dates retirées) |
 | fiches-2 | 4 fiches et 4 questions publiées ; une fiche corrigée une fois |
+| fiches-3 | 4 fiches et 4 questions publiées ; deux fiches corrigées une fois |
 
 **Test du vérificateur :** réussi du premier coup, cinq erreurs trouvées sur cinq (nombre, date, nom, cause inventée, affirmation d'éditeur).
 **Consommation du pilote :** rédacteur 69 000 tokens, chaque passage du vérificateur 30 000. Soit environ 130 000 par lot de deux fiches.
