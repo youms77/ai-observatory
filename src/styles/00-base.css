@@ -1,4 +1,5 @@
-:root{--nav:#0d2c6b;--nav2:#1c4192;--navt:#e8effc;--accent:#1b4fc4;--hi:#ffc145;--ink:#101b33;--grey:#54607a;--panel:#f0f5fd;--line:#d6e0f2;
+/* Essai du 2027-01-01 : --accent vaut #153d9a au lieu de #1b4fc4. Pour revenir en arrière, remettre #1b4fc4. */
+:root{--nav:#0d2c6b;--nav2:#1c4192;--navt:#e8effc;--accent:#153d9a;--hi:#ffc145;--ink:#101b33;--grey:#54607a;--panel:#f0f5fd;--line:#d6e0f2;
  --r1:#dce8fb;--r2:#a5c2f0;--r3:#6694e0;--r4:#2f62c2;--r5:#12357f;--vide:#e2e5ea;--mer:#f0f5fd}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
