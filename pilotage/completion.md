@@ -10,7 +10,8 @@
 | monde-1 | 4 mesures : recherche par habitant, investissement, énergie, usage dans les entreprises |
 | monde-2 | 2 mesures : préparation des États, opinion publique |
 | fiches-1 | 4 fiches et 4 questions publiées |
-| agents | 3 blocs publiés ; la comparaison des outils, corrigée deux fois, est relue avec le lot modeles |
+| agents | 4 blocs publiés ; la comparaison des outils corrigée deux fois |
+| modeles | évolution des prix publiée ; modèles ouverts relus avec fiches-2 |
 
 **Test du vérificateur :** réussi du premier coup, cinq erreurs trouvées sur cinq (nombre, date, nom, cause inventée, affirmation d'éditeur).
 **Consommation du pilote :** rédacteur 69 000 tokens, chaque passage du vérificateur 30 000. Soit environ 130 000 par lot de deux fiches.
