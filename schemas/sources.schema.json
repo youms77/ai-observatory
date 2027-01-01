@@ -38,7 +38,9 @@
           "statistique_publique",
           "recherche",
           "enquete",
-          "donnees"
+          "donnees",
+          "presse",
+          "organisme_public"
         ]
       },
       "mode_collecte": {

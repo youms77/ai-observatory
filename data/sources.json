@@ -494,5 +494,1072 @@
     "derniere_verification": "2027-01-01",
     "etat": "accessible",
     "remarque": "Only the ranking files published on Hugging Face are used."
+  },
+  {
+    "id": "techcabal",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "TechCabal",
+    "url": "https://techcabal.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "disrupt-africa",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Disrupt Africa",
+    "url": "https://disruptafrica.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "tech-in-africa",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Tech In Africa",
+    "url": "https://www.techinafrica.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "cio-africa",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "CIO Africa",
+    "url": "https://cioafrica.co/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "itweb",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "ITWeb",
+    "url": "https://www.itweb.co.za/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "techcentral",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "TechCentral",
+    "url": "https://techcentral.co.za/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "afrique-it-news",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Afrique IT News",
+    "url": "https://afriqueitnews.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "digital-business-africa",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Digital Business Africa",
+    "url": "https://www.digitalbusiness.africa/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "research-ict-africa",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Research ICT Africa",
+    "url": "https://researchictafrica.net/",
+    "type": "recherche",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "deep-learning-indaba",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Deep Learning Indaba",
+    "url": "https://deeplearningindaba.com/",
+    "type": "recherche",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "pandaily",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Pandaily",
+    "url": "https://pandaily.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "qbitai",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "QbitAI",
+    "url": "https://www.qbitai.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "solidot",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Solidot",
+    "url": "https://www.solidot.org/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "the-hindu",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "The Hindu",
+    "url": "https://www.thehindu.com/sci-tech/technology/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "vnexpress",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "VnExpress International",
+    "url": "https://e.vnexpress.net/news/tech",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "itmedia-ai",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "ITmedia AI+",
+    "url": "https://www.itmedia.co.jp/aiplus/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "anadolu",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Anadolu Agency",
+    "url": "https://www.aa.com.tr/en/science-technology",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "wamda",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Wamda",
+    "url": "https://www.wamda.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "g1-tecnologia",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "g1",
+    "url": "https://g1.globo.com/tecnologia/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "convergencia-digital",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Convergência Digital",
+    "url": "https://convergenciadigital.com.br/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "pesquisa-fapesp",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Pesquisa FAPESP",
+    "url": "https://revistapesquisa.fapesp.br/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "latam-republic",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "LatAm Republic",
+    "url": "https://www.latamrepublic.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "impacto-tic",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Impacto TIC",
+    "url": "https://impactotic.co/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "cenia",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "CENIA",
+    "url": "https://cenia.cl/",
+    "type": "recherche",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "scielo-perspectives",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "SciELO in Perspective",
+    "url": "https://blog.scielo.org/en/",
+    "type": "recherche",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "itnews-australie",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "iTnews",
+    "url": "https://www.itnews.com.au/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "the-conversation-australie",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "The Conversation (Australia and New Zealand)",
+    "url": "https://theconversation.com/au/technology",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "ieee-spectrum-ia",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "IEEE Spectrum, AI",
+    "url": "https://spectrum.ieee.org/topic/artificial-intelligence/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "ieee-spectrum-robots",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "IEEE Spectrum, robotics",
+    "url": "https://spectrum.ieee.org/topic/robotics/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "the-robot-report",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "The Robot Report",
+    "url": "https://www.therobotreport.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "robohub",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Robohub",
+    "url": "https://robohub.org/",
+    "type": "recherche",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "rest-of-world",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Rest of World",
+    "url": "https://restofworld.org/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "global-voices",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Global Voices",
+    "url": "https://globalvoices.org/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "nature-actualites",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Nature news",
+    "url": "https://www.nature.com/news",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "science-daily",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/news/computers_math/artificial_intelligence/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "mit-news",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "MIT News",
+    "url": "https://news.mit.edu/topic/artificial-intelligence2",
+    "type": "recherche",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "hechinger-report",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "The Hechinger Report",
+    "url": "https://hechingerreport.org/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "agfunder-news",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "AgFunderNews",
+    "url": "https://agfundernews.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "semiconductor-engineering",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Semiconductor Engineering",
+    "url": "https://semiengineering.com/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "data-center-dynamics",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Data Center Dynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "commission-europeenne",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "European Commission, digital policy",
+    "url": "https://digital-strategy.ec.europa.eu/en/news",
+    "type": "organisme_public",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "cnil",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "CNIL",
+    "url": "https://www.cnil.fr/fr",
+    "type": "organisme_public",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "gouvernement-britannique",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "UK government",
+    "url": "https://www.gov.uk/search/news-and-communications?keywords=artificial+intelligence",
+    "type": "organisme_public",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "bce-blog",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "European Central Bank blog",
+    "url": "https://www.ecb.europa.eu/press/blog/",
+    "type": "organisme_public",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "nist",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "NIST",
+    "url": "https://www.nist.gov/artificial-intelligence",
+    "type": "organisme_public",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "cset",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Center for Security and Emerging Technology",
+    "url": "https://cset.georgetown.edu/",
+    "type": "recherche",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "tech-policy-press",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Tech Policy Press",
+    "url": "https://www.techpolicy.press/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "metr",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "METR",
+    "url": "https://metr.org/",
+    "type": "mesure_independante",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "404-media",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "404 Media",
+    "url": "https://www.404media.co/",
+    "type": "presse",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "ai-incident-database",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "AI Incident Database",
+    "url": "https://incidentdatabase.ai/",
+    "type": "donnees",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "hiring-lab",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Indeed Hiring Lab",
+    "url": "https://www.hiringlab.org/",
+    "type": "donnees",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
+  },
+  {
+    "id": "modeles-ouverts",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Hugging Face, new open models",
+    "url": "https://huggingface.co/models",
+    "type": "donnees",
+    "mode_collecte": "API",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Added to cover more regions and fields"
+      }
+    ]
   }
 ]

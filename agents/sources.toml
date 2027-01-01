@@ -1,39 +1,53 @@
 # Ce que la collecte lit chaque semaine. Les noms sont les identifiants de data/sources.json.
-# format  : flux (RSS ou Atom), papiers (API de Hugging Face), eurostat, annuel (surveille un nouveau rapport)
-# filtre  : true pour une source généraliste, dont on ne garde que les titres qui parlent d'IA
+# format  : flux (RSS ou Atom), papiers et modeles (API de Hugging Face), eurostat, annuel (surveille un nouveau rapport)
+# filtre  : true pour une source généraliste, dont on ne garde que les titres qui parlent d'IA ou de robots, dans toutes les langues
 # lecture : script     = `python -m agents --lire` peut ouvrir ses articles
-#           navigateur = une page à la fois dans le navigateur, car ses conditions limitent l'extraction par programme
-# Conditions d'utilisation lues le 2027-01-01 : voir pilotage/plan-collecte.md
+#           navigateur = le flux seul est lu par le programme ; les articles s'ouvrent un par un, car ses conditions
+#                        limitent l'extraction, son robots.txt écarte les robots d'entraînement ou ses conditions sont introuvables
+# region, theme : valeurs par défaut du sujet, corrigées au tri. Listes : agents/recherches.toml
+# Conditions d'utilisation lues le 2027-01-01 : voir pilotage/plan-collecte.md, avec les sources refusées
 
 [openai]
 format = "flux"
 url = "https://openai.com/news/rss.xml"
+region = "amerique-nord"
+theme = "modeles"
 lecture = "navigateur"
 
 [google-blog]
 format = "flux"
 url = "https://blog.google/innovation-and-ai/rss/"
+region = "amerique-nord"
+theme = "modeles"
 lecture = "script"
 
 [google-deepmind]
 format = "flux"
 url = "https://deepmind.google/blog/rss.xml"
+region = "europe"
+theme = "modeles"
 lecture = "script"
 
 [mistral]
 format = "flux"
 url = "https://mistral.ai/news/rss"
+region = "europe"
+theme = "modeles"
 lecture = "script"
 
 [hugging-face]
 format = "flux"
 url = "https://huggingface.co/blog/feed.xml"
+region = "monde"
+theme = "modeles"
 lecture = "script"
 
 [arxiv]
 format = "papiers"
 url = "https://huggingface.co/api/daily_papers?limit=100"
 garder = 10                 # les plus recommandés par les lecteurs
+region = "monde"
+theme = "science"
 lecture = "script"
 hotes = ["arxiv.org"]       # les articles s'ouvrent sur arXiv
 
@@ -41,44 +55,507 @@ hotes = ["arxiv.org"]       # les articles s'ouvrent sur arXiv
 format = "flux"
 url = "https://ourworldindata.org/atom.xml"
 filtre = true
+region = "monde"
+theme = "general"
 lecture = "script"
 
 [eurostat]
 format = "eurostat"
 url = "https://ec.europa.eu/eurostat/web/main/news"
 filtre = true
+region = "europe"
+theme = "emploi"
 lecture = "script"
 
 [pew-research]
 format = "flux"
 url = "https://www.pewresearch.org/feed/"
 filtre = true
+region = "amerique-nord"
+theme = "general"
 lecture = "navigateur"
 
 [ipsos]
 format = "flux"
 url = "https://www.ipsos.com/en/rss.xml"
 filtre = true
+region = "monde"
+theme = "general"
 lecture = "navigateur"      # conditions d'utilisation introuvables : prudence
 
 [mcp]
 format = "flux"
 url = "https://blog.modelcontextprotocol.io/index.xml"
+region = "monde"
+theme = "modeles"
 lecture = "script"
 
 [spotify-engineering]
 format = "flux"
 url = "https://engineering.atspotify.com/feed"
 filtre = true
+region = "europe"
+theme = "modeles"
 lecture = "script"
 
 [oxford-insights]
 format = "flux"
 url = "https://oxfordinsights.com/feed/"
 filtre = true
+region = "monde"
+theme = "services-publics"
 lecture = "script"
 
 [stanford-ai-index]
 format = "annuel"
 url = "https://hai.stanford.edu/ai-index"
+region = "monde"
+theme = "general"
+lecture = "script"
+
+# ======== Ajoutées le 2027-01-01 pour couvrir le monde et tous les domaines
+
+# --- Afrique
+
+[techcabal]
+format = "flux"
+url = "https://techcabal.com/feed/"
+filtre = true
+region = "afrique"
+theme = "entreprises"
+lecture = "script"
+
+[disrupt-africa]
+format = "flux"
+url = "https://disruptafrica.com/feed/"
+filtre = true
+region = "afrique"
+theme = "entreprises"
+lecture = "navigateur"
+
+[tech-in-africa]
+format = "flux"
+url = "https://www.techinafrica.com/feed/"
+filtre = true
+region = "afrique"
+theme = "entreprises"
+lecture = "navigateur"
+
+[cio-africa]
+format = "flux"
+url = "https://cioafrica.co/feed/"
+filtre = true
+region = "afrique"
+theme = "entreprises"
+lecture = "script"
+
+[itweb]
+format = "flux"
+url = "https://www.itweb.co.za/rss"
+filtre = true
+region = "afrique"
+theme = "services-publics"
+lecture = "navigateur"
+
+[techcentral]
+format = "flux"
+url = "https://techcentral.co.za/feed/"
+filtre = true
+region = "afrique"
+theme = "droit"
+lecture = "navigateur"
+
+[afrique-it-news]
+format = "flux"
+url = "https://www.afriqueitnews.com/feed/"
+filtre = true
+region = "afrique"
+theme = "services-publics"
+lecture = "navigateur"
+
+[digital-business-africa]
+format = "flux"
+url = "https://www.digitalbusiness.africa/feed/"
+filtre = true
+region = "afrique"
+theme = "services-publics"
+lecture = "navigateur"
+
+[research-ict-africa]
+format = "flux"
+url = "https://researchictafrica.net/feed/"
+filtre = true
+region = "afrique"
+theme = "droit"
+lecture = "script"
+
+[deep-learning-indaba]
+format = "flux"
+url = "https://deeplearningindaba.com/feed/"
+region = "afrique"
+theme = "langues"
+lecture = "navigateur"
+
+# --- Chine
+
+[pandaily]
+format = "flux"
+url = "https://pandaily.com/feed/"
+filtre = true
+region = "chine"
+theme = "robotique"
+lecture = "navigateur"
+
+[qbitai]
+format = "flux"
+url = "https://www.qbitai.com/feed"
+region = "chine"
+theme = "general"
+lecture = "navigateur"
+
+[solidot]
+format = "flux"
+url = "https://www.solidot.org/index.rss"
+filtre = true
+region = "chine"
+theme = "general"
+lecture = "script"
+
+# --- Inde
+
+[the-hindu]
+format = "flux"
+url = "https://www.thehindu.com/sci-tech/technology/feeder/default.rss"
+filtre = true
+region = "inde"
+theme = "general"
+lecture = "navigateur"
+
+# --- Reste de l'Asie
+
+[vnexpress]
+format = "flux"
+url = "https://e.vnexpress.net/rss/tech.rss"
+filtre = true
+region = "asie"
+theme = "general"
+lecture = "script"
+
+[itmedia-ai]
+format = "flux"
+url = "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
+hotes = ["www.itmedia.co.jp"]
+filtre = true
+region = "asie"
+theme = "general"
+lecture = "script"
+
+# --- Moyen-Orient
+
+[anadolu]
+format = "flux"
+url = "https://www.aa.com.tr/en/rss/default?cat=science-technology"
+filtre = true
+region = "moyen-orient"
+theme = "general"
+lecture = "navigateur"
+
+[wamda]
+format = "flux"
+url = "https://www.wamda.com/feed"
+filtre = true
+region = "moyen-orient"
+theme = "entreprises"
+lecture = "script"
+
+# --- Amérique latine
+
+[g1-tecnologia]
+format = "flux"
+url = "https://g1.globo.com/rss/g1/tecnologia/"
+filtre = true
+region = "amerique-latine"
+theme = "general"
+lecture = "script"
+
+[convergencia-digital]
+format = "flux"
+url = "https://convergenciadigital.com.br/feed/"
+filtre = true
+region = "amerique-latine"
+theme = "droit"
+lecture = "navigateur"
+
+[pesquisa-fapesp]
+format = "flux"
+url = "https://revistapesquisa.fapesp.br/feed/"
+filtre = true
+region = "amerique-latine"
+theme = "science"
+lecture = "navigateur"
+
+[latam-republic]
+format = "flux"
+url = "https://www.latamrepublic.com/feed/"
+filtre = true
+region = "amerique-latine"
+theme = "entreprises"
+lecture = "navigateur"
+
+[impacto-tic]
+format = "flux"
+url = "https://impactotic.co/feed/"
+filtre = true
+region = "amerique-latine"
+theme = "langues"
+lecture = "script"
+
+[cenia]
+format = "flux"
+url = "https://cenia.cl/feed/"
+filtre = true
+region = "amerique-latine"
+theme = "science"
+lecture = "navigateur"
+
+[scielo-perspectives]
+format = "flux"
+url = "https://blog.scielo.org/en/feed/"
+filtre = true
+region = "amerique-latine"
+theme = "science"
+lecture = "script"
+
+# --- Océanie
+
+[itnews-australie]
+format = "flux"
+url = "https://www.itnews.com.au/RSS/rss.ashx"
+filtre = true
+region = "oceanie"
+theme = "services-publics"
+lecture = "script"
+
+[the-conversation-australie]
+format = "flux"
+url = "https://theconversation.com/au/technology/articles.atom"
+filtre = true
+region = "oceanie"
+theme = "general"
+lecture = "navigateur"
+
+# --- Monde entier
+
+[ieee-spectrum-ia]
+format = "flux"
+url = "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss"
+filtre = true
+region = "monde"
+theme = "science"
+lecture = "navigateur"
+
+[ieee-spectrum-robots]
+format = "flux"
+url = "https://spectrum.ieee.org/feeds/topic/robotics.rss"
+filtre = true
+region = "monde"
+theme = "robotique"
+lecture = "navigateur"
+
+[the-robot-report]
+format = "flux"
+url = "https://www.therobotreport.com/feed/"
+filtre = true
+region = "monde"
+theme = "robotique"
+lecture = "script"
+
+[robohub]
+format = "flux"
+url = "https://robohub.org/feed/"
+filtre = true
+region = "monde"
+theme = "robotique"
+lecture = "script"
+
+[rest-of-world]
+format = "flux"
+url = "https://restofworld.org/feed/latest/"
+filtre = true
+region = "monde"
+theme = "services-publics"
+lecture = "navigateur"
+
+[global-voices]
+format = "flux"
+url = "https://globalvoices.org/feed/"
+filtre = true
+region = "monde"
+theme = "langues"
+lecture = "script"
+
+[nature-actualites]
+format = "flux"
+url = "https://www.nature.com/nature.rss"
+filtre = true
+region = "monde"
+theme = "science"
+lecture = "navigateur"
+
+[science-daily]
+format = "flux"
+url = "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml"
+filtre = true
+region = "monde"
+theme = "sante"
+lecture = "script"
+
+# --- Amérique du Nord
+
+[mit-news]
+format = "flux"
+url = "https://news.mit.edu/rss/topic/artificial-intelligence2"
+filtre = true
+region = "amerique-nord"
+theme = "science"
+lecture = "script"
+
+[hechinger-report]
+format = "flux"
+url = "https://hechingerreport.org/feed/"
+filtre = true
+region = "amerique-nord"
+theme = "education"
+lecture = "navigateur"
+
+# --- Monde entier
+
+[agfunder-news]
+format = "flux"
+url = "https://agfundernews.com/feed"
+filtre = true
+region = "monde"
+theme = "agriculture"
+lecture = "script"
+
+[semiconductor-engineering]
+format = "flux"
+url = "https://semiengineering.com/feed/"
+filtre = true
+region = "monde"
+theme = "puces-energie"
+lecture = "script"
+
+[data-center-dynamics]
+format = "flux"
+url = "https://www.datacenterdynamics.com/en/rss/"
+filtre = true
+region = "monde"
+theme = "puces-energie"
+lecture = "navigateur"
+
+# --- Europe
+
+[commission-europeenne]
+format = "flux"
+url = "https://digital-strategy.ec.europa.eu/en/rss.xml"
+filtre = true
+region = "europe"
+theme = "droit"
+lecture = "script"
+
+[cnil]
+format = "flux"
+url = "https://www.cnil.fr/fr/rss.xml"
+filtre = true
+region = "europe"
+theme = "droit"
+lecture = "script"
+
+[gouvernement-britannique]
+format = "flux"
+url = "https://www.gov.uk/search/news-and-communications.atom?keywords=artificial+intelligence"
+filtre = true
+region = "europe"
+theme = "services-publics"
+lecture = "script"
+
+[bce-blog]
+format = "flux"
+url = "https://www.ecb.europa.eu/rss/blog.html"
+filtre = true
+region = "europe"
+theme = "emploi"
+lecture = "script"
+
+# --- Amérique du Nord
+
+[nist]
+format = "flux"
+url = "https://www.nist.gov/news-events/news/rss.xml"
+filtre = true
+region = "amerique-nord"
+theme = "securite"
+lecture = "script"
+
+[cset]
+format = "flux"
+url = "https://cset.georgetown.edu/feed/"
+filtre = true
+region = "amerique-nord"
+theme = "securite"
+lecture = "script"
+
+[tech-policy-press]
+format = "flux"
+url = "https://www.techpolicy.press/rss/feed.xml"
+filtre = true
+region = "amerique-nord"
+theme = "droit"
+lecture = "navigateur"
+
+# --- Monde entier
+
+[metr]
+format = "flux"
+url = "https://metr.org/feed.xml"
+filtre = true
+region = "monde"
+theme = "securite"
+lecture = "navigateur"
+
+# --- Amérique du Nord
+
+[404-media]
+format = "flux"
+url = "https://www.404media.co/rss/"
+filtre = true
+region = "amerique-nord"
+theme = "incidents"
+lecture = "navigateur"
+
+# --- Monde entier
+
+[ai-incident-database]
+format = "flux"
+url = "https://incidentdatabase.ai/rss.xml"
+filtre = true
+region = "monde"
+theme = "incidents"
+lecture = "navigateur"
+
+[hiring-lab]
+format = "flux"
+url = "https://www.hiringlab.org/feed/"
+filtre = true
+region = "monde"
+theme = "emploi"
+lecture = "navigateur"
+
+[modeles-ouverts]
+format = "modeles"
+url = "https://huggingface.co/api/models?sort=trendingScore&limit=100"
+garder = 8
+region = "monde"
+theme = "modeles"
 lecture = "script"

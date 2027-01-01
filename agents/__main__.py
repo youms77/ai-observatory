@@ -2,23 +2,29 @@
 
     python -m agents --essai              contrôle l'installation, sans internet
     python -m agents --collecte           lit les sources, garde les sujets nouveaux
-    python -m agents --lire ADRESSE       garde le texte d'une source (--depuis FICHIER : texte copié du navigateur)
+    python -m agents --recherches         les recherches web à faire, dates remplies
+    python -m agents --ajouter            range collecte/trouves.json (résultats des recherches) avec les sujets
+    python -m agents --couverture         sujets par région et par thème
+    python -m agents --lire ADRESSE       garde le texte d'une source (--page : site hors liste ; --depuis FICHIER : texte copié du navigateur)
     python -m agents --photo NOM          prépare une photo déjà téléchargée
     python -m agents --preparer           contrôle le brouillon et prépare la vérification
     python -m agents --publier            publie ce que le vérificateur a accepté
     python -m agents --reste              avancement de « complète le site »
 
---preparer et --publier acceptent --lot NOM.
+--preparer et --publier acceptent --lot NOM. --collecte, --recherches et --ajouter acceptent --jours N.
+--collecte --blanc essaie la collecte dans collecte/essai/ sans rien retenir : ni sujets, ni état des sources.
 """
 import argparse
 import json
+import shutil
 import sys
 
-from .collecte import DOSSIER, collecter
+from .collecte import DOSSIER, FENETRE, ajouter, collecter, lire_json
 from .config import RACINE, ErreurConfig, charger
 from .journal import Journal, masquer
 from .lecture import lire
 from .photos import preparer as preparer_photo
+from .recherches import couverture, couverture_actuelle, requetes
 from .publication import Blocage, dossier_du_lot, preparer, publier, reste, valider
 from .reseau import Panne, Refus
 
@@ -38,14 +44,23 @@ def essai():
     return 1 if journal.erreurs else 0
 
 
-def collecte():
-    bilan, sujets, alertes, rappels = collecter()
+def collecte(jours, blanc):
+    dossier, data = DOSSIER, RACINE / "data"
+    if blanc:  # tout se passe dans une copie : rien n'est retenu, et aucun sujet n'est « déjà vu »
+        dossier = DOSSIER / "essai"
+        data = dossier / "data"
+        data.mkdir(parents=True, exist_ok=True)
+        for f in ("sujets.json", "vues.json", "etat.json"):
+            (dossier / f).unlink(missing_ok=True)
+        for f in ("sources", "nouvelles", "modeles", "indicateurs"):
+            shutil.copy2(RACINE / "data" / f"{f}.json", data)
+    bilan, sujets, alertes, rappels = collecter(dossier=dossier, data=data, fenetre=jours, journal=Journal(essai=blanc))
     for ident, nouveaux, message in bilan:
         print(f"{'PANNE' if nouveaux is None else f'{nouveaux:>5}'}  {ident} : {message}")
     for titre, liste in (("ALERTE", alertes), ("À FAIRE", rappels)):
         for x in liste:
             print(f"{titre} : {x}")
-    print(f"\n{len(sujets)} sujet(s) à trier, dans collecte/sujets.json")
+    print(f"\n{len(sujets)} sujet(s) à trier, dans {(dossier / 'sujets.json').relative_to(RACINE).as_posix()}\n\n{couverture(sujets)}")
 
 
 def main():
@@ -53,20 +68,32 @@ def main():
         flux.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(prog="python -m agents", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = p.add_mutually_exclusive_group(required=True)
-    for nom in ("essai", "collecte", "preparer", "publier", "reste"):
+    for nom in ("essai", "collecte", "recherches", "ajouter", "couverture", "preparer", "publier", "reste"):
         g.add_argument(f"--{nom}", action="store_true")
     g.add_argument("--lire", metavar="ADRESSE")
     g.add_argument("--photo", metavar="NOM")
     p.add_argument("--depuis", metavar="FICHIER", help="avec --lire : texte déjà copié")
+    p.add_argument("--page", action="store_true", help="avec --lire : une seule page d'un site hors de la liste")
+    p.add_argument("--jours", type=int, default=FENETRE, help="période couverte, en jours")
+    p.add_argument("--blanc", action="store_true", help="avec --collecte : essai sans rien retenir")
     p.add_argument("--lot", metavar="NOM", help="avec --preparer ou --publier")
     o = p.parse_args()
     try:
         if o.essai:
             return essai()
         if o.collecte:
-            collecte()
+            collecte(o.jours, o.blanc)
+        elif o.recherches:
+            for i, r in enumerate(requetes(fenetre=o.jours), 1):
+                print(f"{i:>2}. [{r.get('region') or r['theme']}{', ' + r['langue'] if 'langue' in r else ''}] {r['requete']}")
+            print(f"\nNe garder que ce qui date du {r['depuis']} ou d'après.")
+        elif o.ajouter:
+            n, refuses = ajouter(lire_json(DOSSIER / "trouves.json", []), fenetre=o.jours)
+            print(f"{n} sujet(s) ajouté(s)" + "".join(f"\nécarté : {t} ({raison})" for t, raison in refuses))
+        elif o.couverture:
+            print(couverture_actuelle())
         elif o.lire:
-            f, n = lire(o.lire, o.depuis)
+            f, n = lire(o.lire, o.depuis, page=o.page)
             print(f"{n} caractères dans {f.relative_to(RACINE).as_posix()}")
         elif o.photo:
             print(json.dumps(preparer_photo(o.photo), ensure_ascii=False, indent=2))

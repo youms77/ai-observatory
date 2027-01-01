@@ -1,0 +1,170 @@
+# Recherches web de la mise à jour, toujours les mêmes : au moins une par région et une par grand thème.
+# `python -m agents --recherches` les affiche avec les dates remplies. {mois} et {annee} sont en anglais dans une requête
+# anglaise, et dans la langue de la requête sinon. {depuis} est le premier jour de la période.
+# Un résultat de recherche sert à repérer. On ouvre ensuite la source d'origine et, si possible, un tiers.
+# Les résultats gardés vont dans collecte/trouves.json, puis `python -m agents --ajouter`.
+
+[regions]
+afrique = "Afrique"
+chine = "Chine"
+inde = "Inde"
+asie = "Reste de l'Asie"
+moyen-orient = "Moyen-Orient"
+amerique-latine = "Amérique latine"
+oceanie = "Océanie"
+europe = "Europe"
+amerique-nord = "Amérique du Nord"
+monde = "Monde entier"
+
+[themes]
+robotique = "Robotique"
+sante = "Santé"
+science = "Science"
+education = "Éducation"
+agriculture = "Agriculture"
+langues = "Langues peu dotées"
+puces-energie = "Puces et énergie"
+securite = "Sécurité"
+droit = "Droit et politiques publiques"
+entreprises = "Entreprises"
+emploi = "Emploi"
+services-publics = "Services publics"
+incidents = "Échecs et incidents"
+modeles = "Modèles et outils"
+general = "Autres sujets"
+
+# --- Éditeurs et mesures que le programme ne lit pas
+[[recherche]]
+groupe = "edite"
+region = "amerique-nord"
+requete = "Anthropic Claude announcement {mois} {annee}"
+[[recherche]]
+groupe = "edite"
+region = "monde"
+requete = "Artificial Analysis new model benchmark results {mois} {annee}"
+[[recherche]]
+groupe = "edite"
+region = "monde"
+requete = "Epoch AI new report data {mois} {annee}"
+[[recherche]]
+groupe = "edite"
+region = "monde"
+requete = "OECD artificial intelligence report {mois} {annee}"
+
+# --- Une par région, au moins
+[[recherche]]
+groupe = "region"
+region = "afrique"
+requete = "Africa AI launch government startup language model {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "afrique"
+langue = "français"
+requete = "intelligence artificielle Afrique gouvernement startup lancement {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "chine"
+requete = "China AI humanoid robot model regulation news {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "chine"
+langue = "chinois"
+requete = "人工智能 人形机器人 大模型 发布 {annee}年{mois}"
+[[recherche]]
+groupe = "region"
+region = "inde"
+requete = "India AI mission launch language model public service {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "asie"
+requete = "Japan Korea Indonesia Vietnam AI law model launch {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "moyen-orient"
+requete = "UAE Saudi Israel Turkey AI launch {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "moyen-orient"
+langue = "arabe"
+requete = "الذكاء الاصطناعي إطلاق نموذج حكومة {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "amerique-latine"
+langue = "portugais"
+requete = "inteligência artificial Brasil governo lançamento modelo {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "amerique-latine"
+langue = "espagnol"
+requete = "inteligencia artificial América Latina gobierno lanza {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "oceanie"
+requete = "Australia New Zealand Pacific artificial intelligence government {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "europe"
+requete = "Europe AI Act enforcement national AI project {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "europe"
+langue = "français"
+requete = "intelligence artificielle France étude décision {mois} {annee}"
+[[recherche]]
+groupe = "region"
+region = "amerique-nord"
+requete = "United States Canada AI law court decision agency {mois} {annee}"
+
+# --- Une par grand thème, au moins
+[[recherche]]
+groupe = "theme"
+theme = "robotique"
+requete = "humanoid robot demonstration deployment {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "sante"
+requete = "AI health clinical trial hospital results {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "science"
+requete = "AI scientific discovery study published {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "education"
+requete = "AI schools universities study policy {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "agriculture"
+requete = "AI farmers agriculture advisory pilot {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "langues"
+requete = "low-resource language AI model translation speech launch {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "puces-energie"
+requete = "AI chips data center electricity {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "securite"
+requete = "AI safety security evaluation incident report {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "droit"
+requete = "AI law adopted regulation takes effect {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "entreprises"
+requete = "AI consulting startup founded Africa Asia Latin America new model {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "emploi"
+requete = "AI jobs layoffs study employment data {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "services-publics"
+requete = "government deploys AI assistant citizens public service {mois} {annee}"
+[[recherche]]
+groupe = "theme"
+theme = "incidents"
+requete = "AI failure error lawsuit harm withdrawn {mois} {annee}"

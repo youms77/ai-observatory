@@ -69,5 +69,188 @@
  "arena": {
   "Arena": "Arena",
   "Only the ranking files published on Hugging Face are used.": "Seuls les fichiers de classement publiés sur Hugging Face sont utilisés."
+ },
+ "techcabal": {
+  "TechCabal": "TechCabal"
+ },
+ "disrupt-africa": {
+  "Disrupt Africa": "Disrupt Africa",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "tech-in-africa": {
+  "Tech In Africa": "Tech In Africa",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "cio-africa": {
+  "CIO Africa": "CIO Africa"
+ },
+ "itweb": {
+  "ITWeb": "ITWeb",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "techcentral": {
+  "TechCentral": "TechCentral",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "afrique-it-news": {
+  "Afrique IT News": "Afrique IT News",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "digital-business-africa": {
+  "Digital Business Africa": "Digital Business Africa",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "research-ict-africa": {
+  "Research ICT Africa": "Research ICT Africa"
+ },
+ "deep-learning-indaba": {
+  "Deep Learning Indaba": "Deep Learning Indaba",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "pandaily": {
+  "Pandaily": "Pandaily",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "qbitai": {
+  "QbitAI": "QbitAI",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "solidot": {
+  "Solidot": "Solidot"
+ },
+ "the-hindu": {
+  "The Hindu": "The Hindu",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "vnexpress": {
+  "VnExpress International": "VnExpress International"
+ },
+ "itmedia-ai": {
+  "ITmedia AI+": "ITmedia AI+"
+ },
+ "anadolu": {
+  "Anadolu Agency": "Agence Anadolu",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "wamda": {
+  "Wamda": "Wamda"
+ },
+ "g1-tecnologia": {
+  "g1": "g1"
+ },
+ "convergencia-digital": {
+  "Convergência Digital": "Convergência Digital",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "pesquisa-fapesp": {
+  "Pesquisa FAPESP": "Pesquisa FAPESP",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "latam-republic": {
+  "LatAm Republic": "LatAm Republic",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "impacto-tic": {
+  "Impacto TIC": "Impacto TIC"
+ },
+ "cenia": {
+  "CENIA": "CENIA",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "scielo-perspectives": {
+  "SciELO in Perspective": "SciELO in Perspective"
+ },
+ "itnews-australie": {
+  "iTnews": "iTnews"
+ },
+ "the-conversation-australie": {
+  "The Conversation (Australia and New Zealand)": "The Conversation (Australie et Nouvelle-Zélande)",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "ieee-spectrum-ia": {
+  "IEEE Spectrum, AI": "IEEE Spectrum, IA",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "ieee-spectrum-robots": {
+  "IEEE Spectrum, robotics": "IEEE Spectrum, robotique",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "the-robot-report": {
+  "The Robot Report": "The Robot Report"
+ },
+ "robohub": {
+  "Robohub": "Robohub"
+ },
+ "rest-of-world": {
+  "Rest of World": "Rest of World",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "global-voices": {
+  "Global Voices": "Global Voices"
+ },
+ "nature-actualites": {
+  "Nature news": "Actualités de Nature",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "science-daily": {
+  "ScienceDaily": "ScienceDaily"
+ },
+ "mit-news": {
+  "MIT News": "MIT News"
+ },
+ "hechinger-report": {
+  "The Hechinger Report": "The Hechinger Report",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "agfunder-news": {
+  "AgFunderNews": "AgFunderNews"
+ },
+ "semiconductor-engineering": {
+  "Semiconductor Engineering": "Semiconductor Engineering"
+ },
+ "data-center-dynamics": {
+  "Data Center Dynamics": "Data Center Dynamics",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "commission-europeenne": {
+  "European Commission, digital policy": "Commission européenne, politique numérique"
+ },
+ "cnil": {
+  "CNIL": "CNIL"
+ },
+ "gouvernement-britannique": {
+  "UK government": "Gouvernement britannique"
+ },
+ "bce-blog": {
+  "European Central Bank blog": "Blog de la Banque centrale européenne"
+ },
+ "nist": {
+  "NIST": "NIST"
+ },
+ "cset": {
+  "Center for Security and Emerging Technology": "Center for Security and Emerging Technology"
+ },
+ "tech-policy-press": {
+  "Tech Policy Press": "Tech Policy Press",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "metr": {
+  "METR": "METR",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "404-media": {
+  "404 Media": "404 Media",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "ai-incident-database": {
+  "AI Incident Database": "AI Incident Database",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "hiring-lab": {
+  "Indeed Hiring Lab": "Indeed Hiring Lab",
+  "The program reads only the headlines and summaries in the public feed. Articles are opened one at a time.": "Le programme ne lit que les titres et les résumés du flux public. Les articles sont ouverts un par un."
+ },
+ "modeles-ouverts": {
+  "Hugging Face, new open models": "Hugging Face, nouveaux modèles ouverts"
  }
 }

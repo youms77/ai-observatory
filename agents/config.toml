@@ -41,3 +41,11 @@ hotes = [
   "www.ebi.ac.uk", "www.myfico.com",                                    # lecture permise : reformuler, citer
   "incidentdatabase.ai",                                                 # quelques pages seulement, jamais en masse
 ]
+# Sites jamais ouverts par un programme, même une seule page : leurs conditions interdisent les robots, ou ils les bloquent.
+# Détail dans pilotage/plan-collecte.md. Les sous-domaines sont compris.
+refuses = [
+  "anthropic.com", "artificialanalysis.ai", "substack.com", "weforum.org", "oecd.org", "oecd.ai", "openai.com",
+  "nvidia.com", "deepseek.com", "who.int",
+  "technologyreview.com", "scmp.com", "cgtn.com", "analyticsindiamag.com", "livemint.com", "yourstory.com", "e27.co",
+  "rnz.co.nz", "aiforum.org.nz", "statnews.com", "edsurge.com", "quantamagazine.org", "theguardian.com", "newscientist.com",
+]

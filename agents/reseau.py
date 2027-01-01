@@ -71,18 +71,26 @@ class Reseau:
             self._robots[p.netloc] = regles
         return self._robots[p.netloc]
 
-    def lire(self, url, hotes=None):
-        """Texte de la page. `hotes` limite les sites permis, redirections comprises."""
+    def lire(self, url, hotes=None, aussi=(), refuses=()):
+        """Texte de la page. `hotes` limite les sites permis, redirections comprises.
+        `aussi` : autres noms de robots que robots.txt doit accepter. `refuses` : sites à ne jamais ouvrir."""
+        interdit = lambda u: any(h == r or h.endswith("." + r) for h in [urllib.parse.urlsplit(u).netloc] for r in refuses)
         if not url.startswith("https://"):
             raise Refus(f"adresse non sécurisée : {url}")
         if hotes is not None and urllib.parse.urlsplit(url).netloc not in hotes:
             raise Refus(f"site hors de la liste : {url}")
+        if interdit(url):
+            raise Refus("les conditions de ce site interdisent les robots")
         with self._verrous[urllib.parse.urlsplit(url).netloc]:
-            if not self._regles(url).can_fetch(self.agent, url):
+            if not all(self._regles(url).can_fetch(a, url) for a in (self.agent, *aussi)):
                 raise Refus(f"robots.txt interdit {url}")
             code, corps, finale = self._ouvrir(url)
         if hotes is not None and urllib.parse.urlsplit(finale).netloc not in hotes:
             raise Refus(f"redirection hors de la liste : {finale}")
+        if interdit(finale):
+            raise Refus(f"redirection vers un site qui interdit les robots : {finale}")
+        if aussi and urllib.parse.urlsplit(finale).netloc != urllib.parse.urlsplit(url).netloc and not all(self._regles(finale).can_fetch(a, finale) for a in (self.agent, *aussi)):
+            raise Refus(f"robots.txt interdit {finale}")
         if code in (401, 403):
             raise Refus(f"le site répond {code}")
         if code != 200:

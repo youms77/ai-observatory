@@ -2,6 +2,7 @@
 
 Exemples :
     python -m agents --lire https://deepmind.google/blog/...
+    python -m agents --lire https://www.gov.za/... --page                      une seule page, hors de la liste
     python -m agents --lire https://openai.com/index/... --depuis page.txt     texte copié depuis le navigateur
 """
 import hashlib
@@ -34,12 +35,19 @@ def hotes_permis():
             for h in [urllib.parse.urlsplit(s["url"]).netloc, *s.get("hotes", [])]}
 
 
-def lire(url, depuis=None, dossier=DOSSIER):
+LECTEUR = ("Claude-User",)  # le nom sous lequel Claude ouvre une page à la demande d'une personne
+
+
+def lire(url, depuis=None, dossier=DOSSIER, page=False):
+    """page=True : une seule page d'un site hors liste, si robots.txt accepte aussi Claude et si le site n'est pas refusé."""
     if depuis:
         texte = Path(depuis).read_text(encoding="utf-8")
+    elif page:
+        reglages = charger()
+        texte = en_texte(Reseau(reglages["collecte"]).lire(url, aussi=LECTEUR, refuses=reglages["lecture"]["refuses"]))
     else:
         if urllib.parse.urlsplit(url).netloc not in hotes_permis():
-            raise Refus("ce site ne se lit pas par script : ouvrir la page dans le navigateur, puis --depuis")
+            raise Refus("ce site n'est pas dans la liste : ajouter --page pour ouvrir cette seule page, ou la copier du navigateur, puis --depuis")
         texte = en_texte(Reseau(charger()["collecte"]).lire(url, hotes_permis()))
     if len(texte) < 200:
         raise Refus("moins de 200 caractères lus : la page n'a pas livré son texte")

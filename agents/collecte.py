@@ -8,6 +8,7 @@ import difflib
 import email.utils
 import hashlib
 import html
+import html.entities
 import json
 import re
 import tomllib
@@ -26,7 +27,18 @@ MEMOIRE = 400         # jours pendant lesquels une adresse reste connue (plus d'
 ALERTE = 7            # jours de panne avant l'alerte : deux mises à jour hebdomadaires de suite
 TRIMESTRE = 90
 PANNE = "The site did not answer on "
-MOTS = re.compile(r"\b(AI|A\.I\.|artificial intelligence|machine learning|deep learning|LLMs?|chatbots?|ChatGPT|generative)\b", re.I)
+# Ce qui parle d'IA ou de robots, pour les sources généralistes. Trois règles, car \b ne voit pas de limite entre « 生成 » et « AI ».
+SIGLES = re.compile(r"(?<![A-Za-zÀ-ÿ])(AI|A\.I\.|IA|KI|AGI|LLMs?|GPT|GPUs?)(?![A-Za-zÀ-ÿ])")  # en capitales seulement
+MOTS = re.compile(r"""\b(
+  artificial\ intelligence | (machine|deep)[ ]learning | generative | chat-?bots? | neural\ networks? | (language|foundation|frontier|world)\ models?
+  | computer\ vision | (facial|face|speech|voice)\ recognition | machine\ translation | deep-?fakes? | algorithm(s|ic)? | data\ cent(er|re)s?
+  | robots? | robotics? | robotaxis? | humanoids? | exoskeletons? | self-driving | driverless | autonomous\ (vehicles?|cars?|trucks?|drones?|systems?|weapons?)
+  | ChatGPT | OpenAI | Anthropic | Claude | Gemini | DeepSeek | Qwen | Mistral | Grok | Copilot | Nvidia
+  | intelligence\ artificielle | apprentissage\ (automatique|profond) | mod[eè]les?\ de\ langage | agents?\ conversationnels? | reconnaissance\ (faciale|vocale) | robotique | humano[iï]des?
+  | intelig[eê]ncia\ artificial | aprendizaje\ autom[aá]tico | aprendizado\ de\ m[aá]quina | modelos?\ de\ (lenguaje|linguagem) | reconocimiento\ facial | reconhecimento\ facial | rob[óô]s? | rob[oó]tic[ao] | humanoides?
+  | k[uü]nstliche[rn]?\ intelligenz | roboter | yapay\ zek[aâ] | kecerdasan\ (buatan|artifisial) | trí\ tuệ\ nhân\ tạo | akili\ (mnemba|bandia)
+)\b""", re.I | re.X)
+AUTRES_ECRITURES = re.compile(r"人工智能|人工知能|大模型|机器人|機器人|具身|智能体|算法|深度学习|机器学习|自动驾驶|ロボット|機械学習|인공지능|로봇|الذكاء الاصطناعي|ذكاء اصطناعي|روبوت|تعلم الآلة|कृत्रिम बुद्धिमत्ता|एआई|रोबोट|ปัญญาประดิษฐ์|искусственн\w+ интеллект|нейросет|робот")
 
 
 def lire_json(chemin, defaut):
@@ -43,6 +55,10 @@ def ecrire_json(chemin, valeur):
 
 def sources():
     return tomllib.loads(Path(__file__).with_name("sources.toml").read_text(encoding="utf-8"))
+
+
+def parle_d_ia(texte):
+    return bool(SIGLES.search(texte) or MOTS.search(texte) or AUTRES_ECRITURES.search(texte))
 
 
 def net(texte, limite=300):
@@ -66,11 +82,26 @@ def date(texte):
 
 # --- Un lecteur par format : texte téléchargé -> [{titre, url, date, extrait}]
 
+def reparer(texte):
+    """Fautes courantes des flux : entités HTML inconnues en XML, « & » seul, caractères de contrôle."""
+    texte = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", "", texte.lstrip("\ufeff \r\n\t"))
+    morceaux = re.split(r"(?s)(<!\[CDATA\[.*?\]\]>)", texte)  # un texte CDATA se garde tel quel
+    def entite(m):
+        nom = m[1]
+        if nom.startswith("#") or nom in ("amp", "lt", "gt", "quot", "apos"):
+            return m[0]
+        return html.entities.html5.get(nom + ";", "&amp;" + nom + ";")
+    for i in range(0, len(morceaux), 2):
+        morceaux[i] = re.sub(r"&(?!#?\w+;)", "&amp;", re.sub(r"&(#?\w+);", entite, morceaux[i]))
+    return "".join(morceaux)
+
+
 def lire_flux(texte, **_):
     if "<!ENTITY" in texte:
         raise Panne("flux refusé : il déclare des entités XML")
+    texte = reparer(texte)
     try:
-        racine = ET.fromstring(texte.lstrip("\ufeff \r\n\t").encode("utf-8"))
+        racine = ET.fromstring(re.sub(r"^<\?xml[^>]*\?>", "", texte).encode("utf-8"))  # déjà décodé : l'encodage annoncé ne compte plus
     except ET.ParseError as e:
         raise Panne(f"flux mal formé : {e}") from None
     nom = lambda e: e.tag.rsplit("}", 1)[-1]
@@ -92,16 +123,32 @@ def lire_flux(texte, **_):
     return sorties
 
 
-def lire_papiers(texte, garder=10, aujourd_hui=None, **_):
+def lire_papiers(texte, garder=10, aujourd_hui=None, fenetre=FENETRE, **_):
     try:
         papiers = [x["paper"] | {"publishedAt": x.get("publishedAt") or x["paper"].get("publishedAt")} for x in json.loads(texte)]
     except (ValueError, TypeError, KeyError) as e:
         raise Panne(f"réponse inattendue : {type(e).__name__}") from None
-    debut = aujourd_hui - dt.timedelta(days=FENETRE)
+    debut = aujourd_hui - dt.timedelta(days=fenetre)
     recents = [p for p in papiers if (date(p["publishedAt"]) or dt.date.min) >= debut]
     recents.sort(key=lambda p: -(p.get("upvotes") or 0))
     return [{"titre": net(p.get("title")), "url": f"https://arxiv.org/abs/{p['id']}", "date": date(p["publishedAt"]),
              "extrait": net(p.get("summary"))} for p in recents[:garder]]
+
+
+DERIVES = re.compile(r"gguf|awq|gptq|mlx|[-_]quant|\b[1-8](\.\d)?bpw|uncensored|abliterat|heretic|comfyui|lora\b", re.I)
+
+
+def lire_modeles(texte, garder=10, aujourd_hui=None, fenetre=FENETRE, **_):
+    """Modèles ouverts créés depuis peu et les plus consultés sur Hugging Face, sans les copies converties ou débridées."""
+    try:
+        modeles = [(m["id"], date(m["createdAt"]), m.get("likes") or 0, m.get("pipeline_tag"), m.get("tags") or []) for m in json.loads(texte)]
+    except (ValueError, TypeError, KeyError) as e:
+        raise Panne(f"réponse inattendue : {type(e).__name__}") from None
+    debut = aujourd_hui - dt.timedelta(days=fenetre)
+    xs = [m for m in modeles if m[1] and m[1] >= debut and not DERIVES.search(m[0]) and not any(t.startswith("base_model:quantized") for t in m[4])]
+    xs.sort(key=lambda m: -m[2])
+    return [{"titre": ident.replace("/", " : "), "url": f"https://huggingface.co/{ident}", "date": j,
+             "extrait": f"Open model, {genre or 'type not given'}, {likes} likes"} for ident, j, likes, genre, _ in xs[:garder]]
 
 
 def lire_eurostat(texte, **_):
@@ -126,7 +173,7 @@ def lire_annuel(texte, aujourd_hui=None, **_):
              "date": aujourd_hui if a >= aujourd_hui.year else dt.date(a, 1, 1), "extrait": "Annual report"}]
 
 
-LECTEURS = {"flux": lire_flux, "papiers": lire_papiers, "eurostat": lire_eurostat, "annuel": lire_annuel}
+LECTEURS = {"flux": lire_flux, "papiers": lire_papiers, "modeles": lire_modeles, "eurostat": lire_eurostat, "annuel": lire_annuel}
 
 
 # --- Doublons
@@ -146,6 +193,49 @@ def meme_titre(a, b):
         return False
     m = difflib.SequenceMatcher(None, a, b)
     return m.real_quick_ratio() >= 0.9 and m.quick_ratio() >= 0.9 and m.ratio() >= 0.9
+
+
+def deja_vus(vues, data):
+    """Les adresses connues : celles des collectes passées, et les sources des articles publiés."""
+    deja = dict(vues)
+    for f in ("nouvelles", "modeles"):
+        for x in lire_json(data / f"{f}.json", []):
+            deja |= {adresse(s["url"]): {"titre": ""} for s in x["sources"]}
+    return deja
+
+
+def retenir(x, ident, jour, vues, deja, sujets, **zone):
+    """Ajoute un sujet daté et nouveau. Renvoie True s'il a été ajouté."""
+    if doublon(x, deja):
+        return False
+    cle = adresse(x["url"])
+    vues[cle] = deja[cle] = {"titre": x["titre"], "vu": jour.isoformat()}
+    sujets.append({"id": hashlib.sha256(cle.encode()).hexdigest()[:8], "source": ident, **x, "date": x["date"].isoformat(), **zone})
+    return True
+
+
+def ajouter(trouves, jour=None, dossier=DOSSIER, data=RACINE / "data", fenetre=FENETRE, journal=None):
+    """Range les sujets des recherches web avec ceux de la collecte : même format, mêmes contrôles de date et de doublon.
+    Renvoie (ajoutés, [(titre, raison du refus)])."""
+    jour, journal = jour or dt.date.today(), journal or Journal()
+    vues, sujets = lire_json(dossier / "vues.json", {}), lire_json(dossier / "sujets.json", [])
+    deja, ajoutes, refuses = deja_vus(vues, data), 0, []
+    for t in trouves:
+        x = {"titre": net(t.get("titre")), "url": (t.get("url") or "").strip(), "date": date(t.get("date")), "extrait": net(t.get("extrait"))}
+        zone = {k: t[k] for k in ("region", "theme", "recherche") if t.get(k)}
+        if not x["titre"] or not x["url"].startswith("https://"):
+            raison = "titre ou adresse absent"
+        elif not x["date"] or not -1 <= (jour - x["date"]).days <= fenetre:
+            raison = "date absente ou hors de la période"
+        else:
+            raison = None if retenir(x, "recherche-web", jour, vues, deja, sujets, **zone) else "déjà vu"
+        if raison:
+            refuses.append((x["titre"] or x["url"], raison))
+        ajoutes += raison is None
+    ecrire_json(dossier / "sujets.json", sujets)
+    ecrire_json(dossier / "vues.json", vues)
+    journal.noter("recherche", "sujets des recherches web", trouves=len(trouves), nouveaux=ajoutes)
+    return ajoutes, refuses
 
 
 def doublon(sujet, vues):
@@ -198,25 +288,21 @@ def telecharger(lire, url):
         return e
 
 
-def collecter(jour=None, lire=None, dossier=DOSSIER, data=RACINE / "data", journal=None, liste=None):
+def collecter(jour=None, lire=None, dossier=DOSSIER, data=RACINE / "data", journal=None, liste=None, fenetre=FENETRE):
     jour, liste, journal = jour or dt.date.today(), liste or sources(), journal or Journal()
     lire = lire or Reseau(charger()["collecte"]).lire
     vues, etat = lire_json(dossier / "vues.json", {}), lire_json(dossier / "etat.json", {})
     sujets, registre = lire_json(dossier / "sujets.json", []), lire_json(data / "sources.json", [])
     vues = {u: v for u, v in vues.items() if (jour - dt.date.fromisoformat(v["vu"])).days <= MEMOIRE}
-    deja = dict(vues)  # les sources des articles publiés comptent aussi comme déjà vues
-    for f in ("nouvelles", "modeles"):
-        for x in lire_json(data / f"{f}.json", []):
-            deja |= {adresse(s["url"]): {"titre": ""} for s in x["sources"]}
-    bilan = []
-    with ThreadPoolExecutor(8) as file:
+    deja, bilan = deja_vus(vues, data), []
+    with ThreadPoolExecutor(16) as file:  # un site à la fois quand même : voir Reseau
         textes = list(file.map(lambda s: telecharger(lire, s["url"]), liste.values()))
     for (ident, s), texte in zip(liste.items(), textes):
         e = etat.setdefault(ident, {"derniere_reussite": None, "panne_depuis": None})
         try:
             if isinstance(texte, Exception):
                 raise texte
-            items = LECTEURS[s["format"]](texte, garder=s.get("garder", 10), aujourd_hui=jour)
+            items = LECTEURS[s["format"]](texte, garder=s.get("garder", 10), aujourd_hui=jour, fenetre=fenetre)
         except Exception as ex:
             refus = isinstance(ex, Refus)
             message = str(ex) if isinstance(ex, (Refus, Panne)) else f"{type(ex).__name__} : {ex}"
@@ -231,15 +317,10 @@ def collecter(jour=None, lire=None, dossier=DOSSIER, data=RACINE / "data", journ
         noter_registre(registre, ident, jour)
         nouveaux = 0
         for x in items:
-            recent = x["date"] and -1 <= (jour - x["date"]).days <= FENETRE
-            if not (recent and x["titre"] and x["url"].startswith("https://")) or s.get("filtre") and not MOTS.search(x["titre"] + " " + x["extrait"]):
+            recent = x["date"] and -1 <= (jour - x["date"]).days <= fenetre
+            if not (recent and x["titre"] and x["url"].startswith("https://")) or s.get("filtre") and not parle_d_ia(x["titre"] + " " + x["extrait"]):
                 continue
-            if doublon(x, deja):
-                continue
-            cle = adresse(x["url"])
-            vues[cle] = deja[cle] = {"titre": x["titre"], "vu": jour.isoformat()}
-            sujets.append({"id": hashlib.sha256(cle.encode()).hexdigest()[:8], "source": ident, **x, "date": x["date"].isoformat()})
-            nouveaux += 1
+            nouveaux += retenir(x, ident, jour, vues, deja, sujets, region=s.get("region", "monde"), theme=s.get("theme", "general"))
         journal.noter("collecte", "source lue", source=ident, elements=len(items), nouveaux=nouveaux)
         bilan.append((ident, nouveaux, f"{len(items)} éléments lus"))
     ecrire_json(dossier / "sujets.json", sujets)
