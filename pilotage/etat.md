@@ -10,12 +10,14 @@
 - **Site public :** https://youms77.github.io/ai-observatory/, reconstruit par GitHub à chaque envoi sur `main`.
 - **Pour mettre à jour :** l'utilisateur dit « mets à jour » ; suivre `.claude/skills/mets-a-jour/SKILL.md`.
 - **Relecture demandée** pour la première semaine réelle (lot 3). Retirer cette ligne ensuite.
-- Collecte du 2027-01-01 : 20 sujets en attente de tri dans `collecte/sujets.json`, sur l'ordinateur seulement.
+- **Collecte mondiale, branche `collecte-mondiale` (2027-01-01), pas encore en ligne.** Elle attend le « publie » de l'utilisateur. Ensuite : fusionner dans `main`, envoyer, vérifier le site public.
+- La semaine 2026-S53 passe de 5 à 64 nouveautés : 325 sujets triés, dont les 20 en attente. C'est la première collecte élargie et elle couvre dix jours : une semaine ordinaire sera plus courte.
+- Non publié après deux corrections : Xing4.1-Flash (China Telecom). Le tableau de ses tests est à relire avant de réessayer.
 - **Site complété et bilingue, en ligne depuis le 2027-01-01**, avec l'accord de l'utilisateur. Décisions à relire : `pilotage/completion.md`.
 - Le portfolio de l'utilisateur présente le site : fiche `project.json`, à la racine.
 - Plus aucun élément « Planned ». Le rapport du Forum économique mondial est publié (PDF fourni par l'utilisateur). Une carte retirée : bilan du mois.
 - Site en anglais et en français (`langues.py`, `data/fr/`, `src/fr.json`). Bleu plus foncé à l'essai : commit `811371c`.
-- À la première mise à jour : Gemini 4 Carbon (Google) figure dans le classement Arena mais pas dans la page Models ; vérifier.
+- Page Models à compléter : Gemini 4 Carbon (Google), présent dans le classement Arena, et Grok 5, en version d'essai depuis le 31 décembre. Artificial Analysis semble avoir révisé son indice : ne pas mêler ses anciens et ses nouveaux scores.
 - Tri : l'utilisateur choisit lui-même ce qu'il garde, au ressenti. Proposer varié, ne pas deviner son métier.
 
 ## Lots de la V2
@@ -23,7 +25,8 @@
 |---|---|---|
 | 0 | Dépôt git, `agents/`, configuration, journal | Fait |
 | 1 | Collecte et doublons | Fait : 20 sujets, puis 0 à la seconde exécution |
-| 2 | Procédure « mets à jour », publication contrôlée, site en ligne | Fait, pas encore essayée sur une vraie semaine |
+| 2 | Procédure « mets à jour », publication contrôlée, site en ligne | Fait, essayée sur une vraie semaine le 2027-01-01 |
+| Collecte mondiale | 66 sources, 36 recherches web, aucune limite, page pour semaine chargée, vérification par lots | Prête sur `collecte-mondiale` |
 | Compléter | 33 fiches et leurs questions, 6 mesures, page AI agents, page Models, quiz qui se souvient, état des sources | En ligne |
 | Français | Version française complète, bouton de langue, traduction contrôlée à chaque construction | En ligne |
 | 3 à 6 | Voir `passage-v2/PROMPT_V2.md` | À faire |
@@ -38,7 +41,13 @@
 | Commits avec l'adresse masquée de GitHub | Dépôt public |
 | Page « My archive » : sujets gardés par semaine, suppression possible, toute la semaine par défaut | Demande de l'utilisateur ; remplace « Past weeks » |
 | Pas d'indice de Moran ni de carte LISA | Demande de l'utilisateur : aucune matrice de voisinage propre à l'IA |
-| Dix sujets par semaine au plus | Demande de l'utilisateur, qui en garde quelques-uns |
+| Ni limite ni minimum de sujets, ni par semaine ni par entreprise (remplace « dix par semaine au plus ») | Demande de l'utilisateur le 2027-01-01 : il veut tout voir et choisit dans « My archive » |
+| Le tri n'écarte que des motifs listés ; en cas de doute, il garde | Même demande. Les sujets invérifiables ou écartés intéressants vont dans le compte rendu |
+| Recherches web fixes, en six langues, mode `extended` | Les flux laissent des régions vides ; le mode ordinaire ramène de vieux articles |
+| Un vérificateur par lot de huit textes ; un texte accepté et inchangé n'est pas relu | Un seul sous-agent ne suffit plus pour 60 textes |
+| L'empreinte d'un texte ne comprend pas ses photos | Le vérificateur compare à des articles, pas à des images ; les deux étapes avancent ensemble |
+| Champ `region` obligatoire pour une nouveauté publiée | Filtre de la page et alternance des régions |
+| Au-delà de 12 nouveautés : compteur, filtres, liste par 12 | La page restait illisible avec 25 sujets |
 | Photos en fichiers à part dans `dist/images/` | La page de 6 Mo aurait grossi chaque semaine |
 | La vérification porte sur l'empreinte du texte exact | Un texte retouché après coup ne peut pas passer |
 
@@ -86,6 +95,9 @@ En plus : l'API Eurostat (données), et deux pages sans contenu, WEF (refus 403)
 + 1 page depuis : test AA-Omniscience (définition du taux d'hallucination). Lot 3 : 2 (OpenAI, Artificial Analysis). Lot 4 : 3 (Anthropic, MCP, Spotify). Lot 5 : 1 (Epoch AI). **Total : 15 sur 15.** Les photos (Wikimedia Commons) et les données Eurostat `isoc_e_aits` sont des fichiers, non comptés.
 
 ## Points fragiles
+- Zones encore mal couvertes : Europe, Océanie, santé, éducation, agriculture, emploi. Détail et sources refusées : `pilotage/plan-collecte.md`.
+- Plusieurs nouveautés reposent sur une dépêche qui résume une source fermée (Wall Street Journal, Reuters) : le texte le dit.
+- Recherche de photos : la recherche par mots de Commons est saturée, passer par les catégories, une requête à la fois. Compter deux photos par nouveauté : c'est l'étape la plus lente.
 - Les archives dépendent du navigateur : elles ne passent pas d'un appareil à l'autre, et vider les données du site efface les choix.
 - Le taux d'hallucination d'Artificial Analysis ne porte que sur les questions ratées : incorrect / (incorrect + partiel + sans réponse). Ne pas écrire « 18 % des réponses ».
 - Photos en CC BY-SA : garder le crédit et le lien. L'image recadrée reste sous la même licence.
