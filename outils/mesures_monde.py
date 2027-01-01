@@ -1,10 +1,14 @@
 """Calcule les mesures ajoutées à « AI around the world » à partir de data/brut/.
 
-Sorties dans data/valeurs/ : recherche-par-habitant.csv, usage-entreprises.csv (cartes) ; investissement.csv, energie.csv (barres).
-Une carte a les colonnes code,pays,valeur,rang ; des barres ont nom,avant,valeur,genre (genre = monde ou zone).
+Sorties dans data/valeurs/ : recherche-par-habitant.csv, usage-entreprises.csv (cartes) ; investissement.csv, energie.csv (barres) ;
+opinion-publique.csv, preparation-etats.csv (points).
+Une carte a les colonnes code,pays,valeur,rang ; des barres ont nom,avant,valeur,genre ; des points ont pays,valeur,genre (genre = monde ou zone).
+pew_plus-inquiets est recopié à la main depuis le graphique de Pew. La page d'Oxford Insights, tous droits réservés, reste hors du dépôt :
+sans elle, preparation-etats.csv est gardé tel quel.
 Exemple : python outils/mesures_monde.py
 """
 import json
+import re
 
 from carte_monde import BRUT, ecrire_csv, lire_csv
 
@@ -53,7 +57,28 @@ def barres(nom, avant, apres, noms, echelle=1):
     return sorted(lignes, key=lambda l: (l["genre"] == "monde", -l["valeur"]))
 
 
+# Pays membres du G20 ; l'indice d'Oxford Insights emploie les noms des Nations unies
+G20 = {"Argentina": "", "Australia": "", "Brazil": "", "Canada": "", "China": "", "France": "", "Germany": "", "India": "", "Indonesia": "", "Italy": "", "Japan": "", "Mexico": "",
+       "Republic of Korea": "South Korea", "Russian Federation": "Russia", "Saudi Arabia": "", "South Africa": "", "Türkiye": "Turkey",
+       "United Kingdom of Great Britain and Northern Ireland": "United Kingdom", "United States of America": "United States"}
+
+
+def opinion():
+    lignes = [{"pays": l["pays"], "valeur": int(l["plus_inquiets"]), "genre": "zone"} for l in lire_csv(BRUT / f"pew_plus-inquiets_{JOUR}.csv")]
+    return lignes + [{"pays": "Median", "valeur": sorted(l["valeur"] for l in lignes)[len(lignes) // 2], "genre": "monde"}]
+
+
+def etats(page):
+    trouves = re.findall(r'"name":"([^"]+)","code":"\w\w","region":\[[^\]]*\],"income_group":\[[^\]]*\],"average":\[\],"total":([\d.]+)', page.read_text(encoding="utf-8"))
+    total = {json.loads(f'"{n}"'): float(v) for n, v in trouves}
+    return sorted(({"pays": affiche or n, "valeur": round(total[n], 1), "genre": "zone"} for n, affiche in G20.items()), key=lambda l: -l["valeur"])
+
+
 if __name__ == "__main__":
+    ecrire_csv("opinion-publique.csv", opinion())
+    page = BRUT / f"oxford-insights_readiness-2026_{JOUR}.html"
+    if page.is_file():
+        ecrire_csv("preparation-etats.csv", etats(page))
     ecrire_csv("recherche-par-habitant.csv", recherche())
     ecrire_csv("usage-entreprises.csv", entreprises())
     ecrire_csv("investissement.csv", barres("investissement", 2024, 2025, {"United States": "United States", "Europe": "Europe", "China": "China", "World": "World"}, 1e9))

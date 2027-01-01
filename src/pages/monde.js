@@ -37,7 +37,7 @@ ${texte(ind, `<thead><tr><th scope="col">Place</th><th scope="col">${a.annees[0]
     },
     points(z, ind) {
       const a = ind.affichage, ls = D.valeurs[ind.fichier_valeurs];
-      z.innerHTML = `${entete(ind)}<figure class="points-m"><div class="regle" aria-hidden="true">${[0, 25, 50, 75, 100].map(v => `<span style="left:${v}%">${v}%</span>`).join("")}</div>
+      z.innerHTML = `${entete(ind)}<figure class="points-m"><div class="regle" aria-hidden="true">${[0, 25, 50, 75, 100].map(v => `<span style="left:${v}%">${nombre(v, { ...a, decimales: 0 })}</span>`).join("")}</div>
   <ol>${ls.map(l => `<li${l.genre === "monde" ? ' class="monde-m"' : ""}><strong>${ech(l.pays)}</strong><span class="rail"><i style="left:${l.valeur}%"></i></span><b>${nombre(l.valeur, a)}</b></li>`).join("")}</ol></figure>
 ${texte(ind, `<thead><tr><th scope="col">Country</th><th scope="col">${ech(a.colonne)}</th></tr></thead><tbody>${ls.map(l => `<tr><th scope="row">${ech(l.pays)}</th><td>${nombre(l.valeur, a)}</td></tr>`).join("")}</tbody>`)}`;
     },

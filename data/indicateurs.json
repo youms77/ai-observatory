@@ -95,24 +95,44 @@
   },
   {
     "id": "preparation-etats",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "nom": "Government readiness",
-    "question": "How ready are governments to use AI?",
-    "representation": "carte_coloree",
-    "sources": [],
+    "question": "How ready are governments to put AI to good use?",
+    "representation": "points",
+    "sources": [
+      {
+        "titre": "Government AI Readiness Index 2026 (Oxford Insights)",
+        "url": "https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2026/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "unite": "score out of 100",
+    "fichier_valeurs": "valeurs/preparation-etats.csv",
+    "avertissement": "The index covers 196 governments. This page shows only the 19 countries that are members of the G20, and the source has the full list.",
+    "commentaire": "Oxford Insights, which publishes the index, gives the United States the highest score, 82.8 out of 100. France follows with 80.8 and the United Kingdom with 79.6. China gets 75.3, and India 68.7. Among these 19 countries, Argentina has the lowest score, 49.2. The firm says the United States leads because of its computing equipment and its AI companies, while France does well in every area it looked at.",
+    "definition": "A score out of 100 that sums up how far a government can use AI to benefit the public.",
+    "population": "National governments.",
+    "periode": "2026 edition.",
+    "methode": "Oxford Insights combines 67 indicators into six areas: policy, infrastructure, governance, use in public services, development in the economy, and resilience, which is the ability to handle the effects on society.",
+    "couverture": "19 countries here, out of 196 governments in the index.",
+    "limites": "The score depends on the indicators the firm chose, and nine of them are new this year. Oxford Insights says the smaller gap between the United States and France comes from these changes in method. A high score does not prove that public services already work better with AI.",
+    "affichage": {
+      "decimales": 1,
+      "colonne": "Score out of 100"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Each government's score on an index of AI readiness.",
-      "source_envisagee": "Oxford Insights",
-      "frequence": "Every year"
-    }
+    ]
   },
   {
     "id": "investissement",
@@ -219,24 +239,45 @@
   },
   {
     "id": "opinion-publique",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "nom": "Public opinion",
-    "question": "What do people think about AI?",
+    "question": "Share of adults who are more concerned than excited about AI in daily life",
     "representation": "points",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Globally, More People Expect AI to Cause Job Loss Than Growth (Pew Research Center)",
+        "url": "https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/",
+        "date_publication": "2026-09-17",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "unite": "% of adults, 2026",
+    "fichier_valeurs": "valeurs/opinion-publique.csv",
+    "avertissement": "People could also say that they were equally concerned and excited, or more excited than concerned. Only the first answer is shown here.",
+    "commentaire": "In Australia, 53% of adults say AI in daily life makes them more concerned than excited. The United States and Brazil are close behind with 52% each. South Korea is at 18%, and most people there say they feel both equally. Bangladesh (9%) and Sri Lanka (8%) have the lowest shares. The median, the middle value of the 37 places, is 37%. In Israel, 29% of adults are mainly excited and 19% mainly concerned.",
+    "definition": "The share of adults who answered that the increased use of AI in daily life makes them feel more concerned than excited.",
+    "population": "Adults in 37 places. Pew counts the West Bank and East Jerusalem as one of them.",
+    "periode": "February 8 to May 13, 2026, and June 22 to 28, 2026 in the United States.",
+    "methode": "Pew Research Center surveyed 42,151 people outside the United States and 3,488 American adults, with samples built to represent the adult population.",
+    "couverture": "37 places, too few for a world map.",
+    "limites": "People who did not answer are left out of the chart but still count in the total, so a low share can also come from many people having no opinion. Pew notes that people who know little about AI answer less often in many countries.",
+    "affichage": {
+      "apres": "%",
+      "decimales": 0,
+      "colonne": "More concerned than excited"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Survey answers, ranked as dots because too few countries are covered for a map.",
-      "source_envisagee": "Ipsos or Pew Research",
-      "frequence": "Every year"
-    }
+    ]
   },
   {
     "id": "usage-entreprises",
