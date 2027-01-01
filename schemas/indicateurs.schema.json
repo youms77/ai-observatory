@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "indicateurs.schema.json",
+  "title": "Indicateurs de l'IA dans le monde",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      }
+    ],
+    "required": [
+      "nom",
+      "question",
+      "representation"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": true,
+      "historique": true,
+      "prevu": true,
+      "nom": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "question": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "definition": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "population": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "periode": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "methode": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "couverture": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "limites": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "unite": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "representation": {
+        "enum": [
+          "carte_coloree",
+          "cercles",
+          "barres",
+          "points",
+          "carte_lisa"
+        ]
+      },
+      "avertissement": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "commentaire": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "fichier_valeurs": {
+        "type": "string",
+        "pattern": "^valeurs/[a-z0-9-]+\\.csv$"
+      }
+    },
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "statut": {
+          "const": "publie"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "definition",
+        "population",
+        "periode",
+        "methode",
+        "couverture",
+        "limites",
+        "unite",
+        "fichier_valeurs"
+      ],
+      "properties": {
+        "sources": {
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

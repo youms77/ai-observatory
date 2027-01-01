@@ -1,0 +1,475 @@
+[
+  {
+    "id": "eurostat",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/web/main/news",
+    "type": "statistique_publique",
+    "mode_collecte": "page",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "Statistics Explained pages are down for maintenance from December 23 to January 4. The news pages and the API work.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ]
+  },
+  {
+    "id": "google-blog",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Google blog",
+    "url": "https://blog.google/innovation-and-ai/",
+    "type": "editeur",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ]
+  },
+  {
+    "id": "artificial-analysis",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/articles",
+    "type": "mesure_independante",
+    "mode_collecte": "page",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "refuse",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Terms of use read: no automated reading"
+      }
+    ],
+    "remarque": "The site's terms don't allow automated reading, so a person has to read it."
+  },
+  {
+    "id": "anthropic",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Anthropic",
+    "url": "https://www.anthropic.com/news",
+    "type": "editeur",
+    "mode_collecte": "page",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "refuse",
+    "remarque": "The site's terms don't allow automated reading, so a person has to read it.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Terms of use read: no automated reading"
+      }
+    ]
+  },
+  {
+    "id": "forum-economique-mondial",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "World Economic Forum",
+    "url": "https://www.weforum.org/publications/",
+    "type": "enquete",
+    "mode_collecte": "page",
+    "frequence": "Every year",
+    "derniere_verification": "2027-01-01",
+    "etat": "refuse",
+    "remarque": "The site refuses automated reading, so a person has to read it.",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ]
+  },
+  {
+    "id": "arxiv",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "nom": "arXiv",
+    "url": "https://arxiv.org/",
+    "type": "recherche",
+    "mode_collecte": "API",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "mcp",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "nom": "Model Context Protocol documentation",
+    "url": "https://modelcontextprotocol.io/",
+    "type": "editeur",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "spotify-engineering",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "nom": "Spotify Engineering",
+    "url": "https://engineering.atspotify.com/",
+    "type": "editeur",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "our-world-in-data",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "nom": "Our World in Data",
+    "url": "https://ourworldindata.org/artificial-intelligence",
+    "type": "donnees",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "epoch-ai",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Limited to the data files"
+      }
+    ],
+    "nom": "Epoch AI",
+    "url": "https://epoch.ai/data",
+    "type": "donnees",
+    "mode_collecte": "CSV",
+    "frequence": "Every quarter",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible",
+    "remarque": "Only the data files are used. Articles are read by a person."
+  },
+  {
+    "id": "wikimedia-commons",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "nom": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/",
+    "type": "donnees",
+    "mode_collecte": "API",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "partiel",
+    "remarque": "Used for the photos. The search often refuses requests when it is busy."
+  },
+  {
+    "id": "openai",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Read by the weekly collection"
+      }
+    ],
+    "nom": "OpenAI",
+    "url": "https://openai.com/news/",
+    "type": "editeur",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "google-deepmind",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Read by the weekly collection"
+      }
+    ],
+    "nom": "Google DeepMind",
+    "url": "https://deepmind.google/blog/",
+    "type": "editeur",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "mistral",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Read by the weekly collection"
+      }
+    ],
+    "nom": "Mistral",
+    "url": "https://mistral.ai/news",
+    "type": "editeur",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "hugging-face",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Read by the weekly collection"
+      }
+    ],
+    "nom": "Hugging Face",
+    "url": "https://huggingface.co/blog",
+    "type": "editeur",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "stanford-ai-index",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Read by the weekly collection"
+      }
+    ],
+    "nom": "Stanford AI Index",
+    "url": "https://hai.stanford.edu/ai-index",
+    "type": "enquete",
+    "mode_collecte": "page",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "ocde",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "nom": "OECD",
+    "url": "https://oecd.ai/",
+    "type": "statistique_publique",
+    "mode_collecte": "page",
+    "frequence": "Every week",
+    "prevu": {
+      "contenu": "To be added once its terms of use have been read.",
+      "source_envisagee": "OECD",
+      "frequence": "Every week"
+    }
+  },
+  {
+    "id": "oxford-insights",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Read by the weekly collection"
+      }
+    ],
+    "nom": "Oxford Insights",
+    "url": "https://oxfordinsights.com/",
+    "type": "enquete",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "pew-research",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Read by the weekly collection"
+      }
+    ],
+    "nom": "Pew Research Center",
+    "url": "https://www.pewresearch.org/",
+    "type": "enquete",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  },
+  {
+    "id": "ipsos",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Read by the weekly collection"
+      }
+    ],
+    "nom": "Ipsos",
+    "url": "https://www.ipsos.com/en",
+    "type": "enquete",
+    "mode_collecte": "RSS",
+    "frequence": "Every week",
+    "derniere_verification": "2027-01-01",
+    "etat": "accessible"
+  }
+]

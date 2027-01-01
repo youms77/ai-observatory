@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fiches.schema.json",
+  "title": "Fiches du socle",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      }
+    ],
+    "required": [
+      "titre",
+      "domaine"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": true,
+      "historique": true,
+      "prevu": true,
+      "titre": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "domaine": {
+        "$ref": "commun.schema.json#/$defs/id"
+      },
+      "prerequis": {
+        "$ref": "commun.schema.json#/$defs/ids"
+      },
+      "fiches_liees": {
+        "$ref": "commun.schema.json#/$defs/ids"
+      },
+      "resume": {
+        "description": "Un paragraphe qui répond seul à la question du titre",
+        "type": "string",
+        "maxLength": 420
+      },
+      "sections": {
+        "description": "Le texte suivi. Un titre de section est facultatif et décrit son contenu, jamais un libellé passe-partout (« Definition », « Limits »)",
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "required": [
+            "paragraphes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "titre": {
+              "$ref": "commun.schema.json#/$defs/texte"
+            },
+            "paragraphes": {
+              "$ref": "commun.schema.json#/$defs/textes"
+            }
+          }
+        }
+      },
+      "schema": {
+        "$ref": "commun.schema.json#/$defs/schema_dessine"
+      },
+      "image": {
+        "$ref": "commun.schema.json#/$defs/photo"
+      }
+    },
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "statut": {
+          "const": "publie"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "resume",
+        "sections",
+        "prerequis",
+        "fiches_liees",
+        "image"
+      ],
+      "properties": {
+        "sources": {
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

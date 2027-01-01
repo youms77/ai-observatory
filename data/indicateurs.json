@@ -1,0 +1,243 @@
+[
+  {
+    "id": "usage-ia-generative",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Generative AI use",
+    "question": "Share of people aged 15 to 64 who use generative AI",
+    "representation": "carte_coloree",
+    "sources": [
+      {
+        "titre": "Our World in Data, generative AI use (data from Microsoft)",
+        "url": "https://ourworldindata.org/grapher/estimated-share-people-generative-ai",
+        "date_publication": "2026-06-12",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "world-atlas 2, country outlines",
+        "url": "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published with its figures"
+      }
+    ],
+    "unite": "% of people aged 15 to 64",
+    "avertissement": "These are modeled estimates, not a survey. Where Microsoft did not have enough data for a country, it gave it the average of its region.",
+    "commentaire": "The United Arab Emirates (70.1%) and Singapore (63.4%) have the highest figures. Norway, Ireland and France come next, each a little under half. The United States is at 31.3%, 21st of 147 economies. India (17.6%) and China (16.4%) are close to the world figure of 17.8%, and 86 economies are below it. In much of sub-Saharan Africa the figures are around 10% or lower, and several countries there show exactly the same number which suggests they were given a regional average.",
+    "definition": "The estimated share of people of working age who used a generative AI website or app during the period. One visit is enough to count, so occasional and daily users are counted alike.",
+    "population": "People aged 15 to 64.",
+    "periode": "January to March 2026.",
+    "methode": "Microsoft starts from anonymized usage data from its own software, mostly on Windows computers, and tracks visits to 19 AI tools. It then adjusts for how common computers and phones are in each country and for how many users share their data. Our World in Data republishes the results.",
+    "couverture": "147 economies. The other places on the map have no figure.",
+    "limites": "Use on phones and tablets is largely inferred. The file does not say which countries received a regional average, so the rank of a country with a shared figure means little. The 19 tracked tools may miss services that are popular in one country.",
+    "fichier_valeurs": "valeurs/usage-ia-generative.csv"
+  },
+  {
+    "id": "puissance-calcul",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Computing power",
+    "question": "Where AI chips have gone since 2022",
+    "representation": "cercles",
+    "sources": [
+      {
+        "titre": "Epoch AI, Data on AI chip imports (CC BY 4.0)",
+        "url": "https://epoch.ai/data/ai-chip-imports",
+        "date_publication": "2026-12-09",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "world-atlas 2, country outlines",
+        "url": "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published with its figures"
+      }
+    ],
+    "unite": "% of the computing power delivered since 2022",
+    "avertissement": "This counts the AI chips that have arrived since 2022, added up. The European Union is one customs territory, so its 27 countries share one circle.",
+    "commentaire": "About 70% of the computing power tracked since 2022 went to the United States. China comes second with 10.1%, ahead of the European Union with 5.2% for its 27 countries together and Malaysia with 3.5%. India, Japan and Australia each received between 1% and 2%. The figures record where chips arrived. They say nothing about who owns or rents them.",
+    "definition": "Each destination's share of the computing power of all the AI chips delivered from January 2022 to June 2026. Computing power is counted in H100e: one unit equals one Nvidia H100, a widely used AI chip.",
+    "population": "AI chips delivered around the world, including chips made and used in China.",
+    "periode": "Total from January 2022 to June 2026.",
+    "methode": "Epoch AI uses customs records to estimate where AI hardware went, then spreads its estimate of worldwide chip sales across destinations in proportion. The shares here are each destination's total divided by the total of all destinations in the file.",
+    "couverture": "52 destinations have a separate figure, with the European Union counted as one. Epoch AI considers its estimates too uncertain below 1,000 H100e. Those places have no circle but still count in the total.",
+    "limites": "These are estimates with wide ranges. For China, Epoch AI's range runs from about 2.1 to 4.8 million H100e. Chips received before 2022 are left out. A chip that has arrived may not be running in a data center yet. Epoch AI says its method is validated from mid 2023 onward.",
+    "fichier_valeurs": "valeurs/puissance-calcul.csv"
+  },
+  {
+    "id": "preparation-etats",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Government readiness",
+    "question": "How ready are governments to use AI?",
+    "representation": "carte_coloree",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Each government's score on an index of AI readiness.",
+      "source_envisagee": "Oxford Insights",
+      "frequence": "Every year"
+    }
+  },
+  {
+    "id": "investissement",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Investment",
+    "question": "Where does private money for AI go?",
+    "representation": "barres",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Private investment in AI by country, as bars.",
+      "source_envisagee": "Stanford AI Index",
+      "frequence": "Every year"
+    }
+  },
+  {
+    "id": "recherche-par-habitant",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Research per person",
+    "question": "Where is AI research done?",
+    "representation": "carte_coloree",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "AI publications and patents for each inhabitant.",
+      "source_envisagee": "Stanford AI Index and OECD",
+      "frequence": "Every year"
+    }
+  },
+  {
+    "id": "opinion-publique",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Public opinion",
+    "question": "What do people think about AI?",
+    "representation": "points",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Survey answers, ranked as dots because too few countries are covered for a map.",
+      "source_envisagee": "Ipsos or Pew Research",
+      "frequence": "Every year"
+    }
+  },
+  {
+    "id": "usage-entreprises",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Use by companies",
+    "question": "What share of companies use AI?",
+    "representation": "carte_coloree",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Share of companies that use AI, where official surveys exist.",
+      "source_envisagee": "Eurostat and OECD",
+      "frequence": "Every year"
+    }
+  },
+  {
+    "id": "energie",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Energy",
+    "question": "How much electricity does AI need?",
+    "representation": "carte_coloree",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Electricity used by data centers, by country or region.",
+      "source_envisagee": "To be chosen",
+      "frequence": "Every year"
+    }
+  },
+  {
+    "id": "analyse-spatiale",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Spatial analysis",
+    "question": "Do neighboring countries look alike?",
+    "representation": "carte_lisa",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Moran's index and a map of local clusters, computed from one indicator at a time.",
+      "source_envisagee": "Computed in Python from the data on this page",
+      "frequence": "With the second version"
+    }
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "test.schema.json",
+  "title": "Questions de test",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      }
+    ],
+    "required": [
+      "fiche_liee"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": true,
+      "historique": true,
+      "prevu": true,
+      "fiche_liee": {
+        "$ref": "commun.schema.json#/$defs/id"
+      },
+      "enonce": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "choix": {
+        "type": "array",
+        "items": {
+          "$ref": "commun.schema.json#/$defs/texte"
+        },
+        "minItems": 2,
+        "maxItems": 5,
+        "uniqueItems": true
+      },
+      "bonne_reponse": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "position dans choix, à partir de 0"
+      },
+      "explication": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      }
+    },
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "statut": {
+          "const": "publie"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "enonce",
+        "choix",
+        "bonne_reponse",
+        "explication"
+      ]
+    }
+  }
+}

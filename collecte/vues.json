@@ -1,0 +1,82 @@
+{
+  "openai.com/index/animating-worlds": {
+    "titre": "Animating worlds",
+    "vu": "2027-01-01"
+  },
+  "openai.com/index/surprising-agent-behavior-in-eim1": {
+    "titre": "A Sonnet for Another Machine",
+    "vu": "2027-01-01"
+  },
+  "openai.com/index/chatgpt-financial-services-updates": {
+    "titre": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+    "vu": "2027-01-01"
+  },
+  "openai.com/index/openai-safety-cases-update": {
+    "titre": "An update on OpenAI’s approach to safety cases",
+    "vu": "2027-01-01"
+  },
+  "openai.com/index/opening-an-openai-office-in-canada": {
+    "titre": "Opening an OpenAI Office in Canada",
+    "vu": "2027-01-01"
+  },
+  "deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini": {
+    "titre": "Dedicated cryptanalysis safeguards for Gemini",
+    "vu": "2027-01-01"
+  },
+  "deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents": {
+    "titre": "Bringing real-time security oversight to AI agents",
+    "vu": "2027-01-01"
+  },
+  "mistral.ai/news/mistral-discovery": {
+    "titre": "Mistral Discovery: Frontier AI in the hands of scientists",
+    "vu": "2027-01-01"
+  },
+  "huggingface.co/blog/agentic-resource-discovery": {
+    "titre": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.45408": {
+    "titre": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.45409": {
+    "titre": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.47164": {
+    "titre": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.48994": {
+    "titre": "Omni Agents' Last Exam",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.44245": {
+    "titre": "When Agents Can Rewrite Model Weights",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.45391": {
+    "titre": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.47620": {
+    "titre": "Learning the dynamics of clinical trajectories during hospitalization",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.48821": {
+    "titre": "SkyCUA: Towards Real-Time Computer-Use Agents",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.43788": {
+    "titre": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+    "vu": "2027-01-01"
+  },
+  "arxiv.org/abs/2612.47191": {
+    "titre": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+    "vu": "2027-01-01"
+  },
+  "pewresearch.org/newsletter/weekly-roundup/weekly-12-26-26-striking-findings": {
+    "titre": "⚡Striking findings from 2026",
+    "vu": "2027-01-01"
+  }
+}

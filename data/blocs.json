@@ -1,0 +1,457 @@
+[
+  {
+    "id": "archive-semaines",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "semaine",
+    "titre": "Past weeks",
+    "ordre": 2,
+    "genre": "module",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ],
+    "prevu": {
+      "contenu": "News from earlier weeks, by date.",
+      "source_envisagee": "This week's pages, kept over time",
+      "frequence": "Every week"
+    }
+  },
+  {
+    "id": "bilan-mensuel",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "semaine",
+    "titre": "The month in review",
+    "ordre": 3,
+    "genre": "module",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ],
+    "prevu": {
+      "contenu": "What turned out to matter this month, and what turned out to be wrong.",
+      "source_envisagee": "This week's pages, kept over time",
+      "frequence": "Every month"
+    }
+  },
+  {
+    "id": "schema-agents",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "agents",
+    "titre": "From chatbot to agent",
+    "ordre": 1,
+    "genre": "schema_agents",
+    "sources": [
+      {
+        "titre": "Building effective agents (Anthropic)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "date_publication": "2024-12-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "contenu": {
+      "types": [
+        {
+          "nom": "Chatbot",
+          "qui_decide": "You decide, one message at a time",
+          "outils": "None. It only writes text.",
+          "exemple": "You ask how to word a complaint, and it drafts one.",
+          "limite": "It cannot check or do anything outside the conversation."
+        },
+        {
+          "nom": "Assistant with tools",
+          "qui_decide": "You decide. It picks a tool to answer your request",
+          "outils": "A few, such as web search or a calendar.",
+          "exemple": "You ask for a free slot on Tuesday, and it reads your calendar.",
+          "limite": "It stops after answering. A wrong tool or a bad search gives a wrong reply."
+        },
+        {
+          "nom": "Workflow",
+          "qui_decide": "The code decides, in an order written in advance",
+          "outils": "Those the developer placed at each step.",
+          "exemple": "An incoming email is sorted, a reply is drafted, then a person checks it.",
+          "limite": "A case nobody planned for goes down the wrong path."
+        },
+        {
+          "nom": "Agent",
+          "qui_decide": "The model decides, until the goal or a limit is reached",
+          "outils": "Several, chosen and combined as it goes.",
+          "exemple": "It is told to fix a bug and edits files and runs tests until they pass.",
+          "limite": "Errors build on each other, and the cost is hard to predict."
+        }
+      ]
+    }
+  },
+  {
+    "id": "cas-spotify",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "agents",
+    "titre": "An agent that changes code at Spotify",
+    "ordre": 2,
+    "genre": "texte",
+    "sources": [
+      {
+        "titre": "1,500+ PRs Later: Spotify’s Journey with Our Background Coding Agent (Spotify Engineering)",
+        "url": "https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1",
+        "date_publication": "2025-11-06",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "contenu": {
+      "paragraphes": [
+        "Spotify has to apply the same kind of change across many pieces of software, for instance moving code to a newer version of a library. It used to write a script for each change. Scripts struggled with complicated cases, and one that updated software dependencies grew past 20,000 lines.",
+        "The company now gives the instruction in plain English to a coding agent it calls Honk. The agent edits the code, formatting and checking tools run on the result, a second model judges the changes, and a pull request (a proposed change waiting for approval) is opened for review. Engineers can also start a task from Slack.",
+        "In November 2025, Spotify reported more than 1,500 agent-made pull requests merged into production, the software its users rely on. For migrations it estimated a saving of 60 to 90% of the time compared with writing the code by hand.",
+        "These figures come from Spotify itself. The article gives no method for the time saving and no count of rejected or failed attempts. The authors say the agent can be slow, its output is unpredictable and running it at scale is expensive."
+      ]
+    }
+  },
+  {
+    "id": "echecs-documentes",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "agents",
+    "titre": "Documented failures",
+    "ordre": 3,
+    "genre": "module",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Cases where agents went wrong, with what happened and what was changed.",
+      "source_envisagee": "Incident reports and company postmortems",
+      "frequence": "Every month"
+    }
+  },
+  {
+    "id": "securite",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "agents",
+    "titre": "Security",
+    "ordre": 4,
+    "genre": "module",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How hidden instructions and wide permissions can turn an agent against its user.",
+      "source_envisagee": "Security research and official guidance",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "comparaison-outils",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "agents",
+    "titre": "Tool comparison",
+    "ordre": 5,
+    "genre": "module",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Agent tools set side by side on what they can do and what they cost.",
+      "source_envisagee": "Official documentation and independent tests",
+      "frequence": "Every month"
+    }
+  },
+  {
+    "id": "adoption",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "agents",
+    "titre": "Adoption",
+    "ordre": 6,
+    "genre": "module",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How many organizations use agents, and for which tasks.",
+      "source_envisagee": "Surveys and public statistics",
+      "frequence": "Every year"
+    }
+  },
+  {
+    "id": "experience-du-mois",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "page": "test",
+    "titre": "Try it: see when a chatbot bluffs",
+    "ordre": 1,
+    "genre": "etapes",
+    "contenu": {
+      "introduction": "You need any chatbot and a subject you know better than it does, such as your neighborhood, your club or your thesis.",
+      "etapes": [
+        "Write five questions you can check yourself. Make one of them impossible to answer, for example about an event that never took place.",
+        "Ask them one by one with web search turned off. For each answer, note whether it was right, wrong, or an honest \"I don't know\".",
+        "Paste in a document that contains the real answers, then ask the same five questions again.",
+        "Compare the two rounds. Look closely at the impossible question, because that is where a model is most tempted to make something up.",
+        "Ask once more, this time adding \"say so if the document doesn't answer\", and see whether that changes anything."
+      ]
+    }
+  },
+  {
+    "id": "rappels-espaces",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "page": "test",
+    "titre": "Spaced reminders",
+    "ordre": 2,
+    "genre": "module",
+    "prevu": {
+      "contenu": "The questions you missed come back after a few days, then a few weeks.",
+      "source_envisagee": "Your own answers, kept in the browser",
+      "frequence": "Every week"
+    }
+  },
+  {
+    "id": "suivi-des-progres",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "page": "test",
+    "titre": "Progress over time",
+    "ordre": 3,
+    "genre": "module",
+    "prevu": {
+      "contenu": "Your scores from one quiz to the next.",
+      "source_envisagee": "Your own answers, kept in the browser",
+      "frequence": "After each quiz"
+    }
+  },
+  {
+    "id": "questions-ouvertes",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "page": "test",
+    "titre": "Open questions",
+    "ordre": 4,
+    "genre": "module",
+    "prevu": {
+      "contenu": "You answer in your own words and compare with a model answer.",
+      "source_envisagee": "Published pages",
+      "frequence": "Every month"
+    }
+  },
+  {
+    "id": "methode",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "page": "sources",
+    "titre": "How we write",
+    "ordre": 1,
+    "genre": "texte",
+    "contenu": {
+      "paragraphes": [
+        "Every figure comes from a source that was opened and read before writing, and the article links to it. Sites that gather news from others help us find a story, but we don't rely on them as proof.",
+        "A company that launches a product also wants to sell it. So when a figure comes from the company, the text says so, and we keep it apart from what an outside tester measured. That goes for Anthropic too.",
+        "When something isn't confirmed, we say that it isn't. When we couldn't open a source, the subject stays in the planned list."
+      ]
+    }
+  },
+  {
+    "id": "etat-des-collectes",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "page": "sources",
+    "titre": "State of each source",
+    "ordre": 2,
+    "genre": "module",
+    "prevu": {
+      "contenu": "When each source was last read, and whether it answered.",
+      "source_envisagee": "The weekly collection log",
+      "frequence": "Every week"
+    }
+  },
+  {
+    "id": "alerte-source",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "page": "sources",
+    "titre": "Alert when a source stops",
+    "ordre": 3,
+    "genre": "module",
+    "prevu": {
+      "contenu": "A warning when a source has not answered for two weeks.",
+      "source_envisagee": "The weekly collection log",
+      "frequence": "Every week"
+    }
+  },
+  {
+    "id": "modeles-ouverts",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "modeles",
+    "titre": "Open models",
+    "ordre": 1,
+    "genre": "module",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "DeepSeek, Qwen and Mistral: models you can download and run yourself.",
+      "source_envisagee": "The makers’ model pages",
+      "frequence": "With each new version"
+    }
+  },
+  {
+    "id": "comparaison-par-tache",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "modeles",
+    "titre": "Comparison by task",
+    "ordre": 2,
+    "genre": "module",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How the models do on writing, code, documents and images, test by test.",
+      "source_envisagee": "Artificial Analysis",
+      "frequence": "Every month"
+    }
+  },
+  {
+    "id": "evolution-des-prix",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "page": "modeles",
+    "titre": "How prices change",
+    "ordre": 3,
+    "genre": "module",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "The price of each model family from one version to the next.",
+      "source_envisagee": "The companies’ price pages",
+      "frequence": "With each new version"
+    }
+  }
+]

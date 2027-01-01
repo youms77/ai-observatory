@@ -1,0 +1,84 @@
+# Ce que la collecte lit chaque semaine. Les noms sont les identifiants de data/sources.json.
+# format  : flux (RSS ou Atom), papiers (API de Hugging Face), eurostat, annuel (surveille un nouveau rapport)
+# filtre  : true pour une source généraliste, dont on ne garde que les titres qui parlent d'IA
+# lecture : script     = `python -m agents --lire` peut ouvrir ses articles
+#           navigateur = une page à la fois dans le navigateur, car ses conditions limitent l'extraction par programme
+# Conditions d'utilisation lues le 2027-01-01 : voir pilotage/plan-collecte.md
+
+[openai]
+format = "flux"
+url = "https://openai.com/news/rss.xml"
+lecture = "navigateur"
+
+[google-blog]
+format = "flux"
+url = "https://blog.google/innovation-and-ai/rss/"
+lecture = "script"
+
+[google-deepmind]
+format = "flux"
+url = "https://deepmind.google/blog/rss.xml"
+lecture = "script"
+
+[mistral]
+format = "flux"
+url = "https://mistral.ai/news/rss"
+lecture = "script"
+
+[hugging-face]
+format = "flux"
+url = "https://huggingface.co/blog/feed.xml"
+lecture = "script"
+
+[arxiv]
+format = "papiers"
+url = "https://huggingface.co/api/daily_papers?limit=100"
+garder = 10                 # les plus recommandés par les lecteurs
+lecture = "script"
+hotes = ["arxiv.org"]       # les articles s'ouvrent sur arXiv
+
+[our-world-in-data]
+format = "flux"
+url = "https://ourworldindata.org/atom.xml"
+filtre = true
+lecture = "script"
+
+[eurostat]
+format = "eurostat"
+url = "https://ec.europa.eu/eurostat/web/main/news"
+filtre = true
+lecture = "script"
+
+[pew-research]
+format = "flux"
+url = "https://www.pewresearch.org/feed/"
+filtre = true
+lecture = "navigateur"
+
+[ipsos]
+format = "flux"
+url = "https://www.ipsos.com/en/rss.xml"
+filtre = true
+lecture = "navigateur"      # conditions d'utilisation introuvables : prudence
+
+[mcp]
+format = "flux"
+url = "https://blog.modelcontextprotocol.io/index.xml"
+lecture = "script"
+
+[spotify-engineering]
+format = "flux"
+url = "https://engineering.atspotify.com/feed"
+filtre = true
+lecture = "script"
+
+[oxford-insights]
+format = "flux"
+url = "https://oxfordinsights.com/feed/"
+filtre = true
+lecture = "script"
+
+[stanford-ai-index]
+format = "annuel"
+url = "https://hai.stanford.edu/ai-index"
+lecture = "script"

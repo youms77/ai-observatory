@@ -1,0 +1,112 @@
+[
+  {
+    "id": "question-1",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche_liee": "rag",
+    "enonce": "An employee asks a chatbot about a leave policy that changed last week. What does RAG add?",
+    "choix": [
+      "It retrains the model overnight on the new policy",
+      "It finds the right passage in the handbook and gives it to the model with the question",
+      "It asks a second model to vote on the answer"
+    ],
+    "bonne_reponse": 1,
+    "explication": "The model itself doesn't change. A search step picks the passage, and the model reads it before writing."
+  },
+  {
+    "id": "question-2",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche_liee": "rag",
+    "enonce": "A RAG system gives a wrong answer even though its documents are correct. What is a likely cause?",
+    "choix": [
+      "The search brought back the wrong passage",
+      "Embeddings only work in English",
+      "The model is never allowed to use the documents"
+    ],
+    "bonne_reponse": 0,
+    "explication": "If the search picks the wrong passage, the model builds on the wrong text. Showing the passages used lets you catch it."
+  },
+  {
+    "id": "question-3",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche_liee": "agent-et-limites",
+    "enonce": "What makes a system an agent and not a workflow?",
+    "choix": [
+      "It uses a larger model",
+      "It has access to the internet",
+      "The model chooses the next step itself"
+    ],
+    "bonne_reponse": 2,
+    "explication": "In a workflow, the order of the steps is written in the code. In an agent, the model directs the process."
+  },
+  {
+    "id": "question-4",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche_liee": "outils-et-mcp",
+    "enonce": "A model wants to read your calendar. Who actually runs that request?",
+    "choix": [
+      "The model, directly",
+      "The application around the model",
+      "The company that trained the model"
+    ],
+    "bonne_reponse": 1,
+    "explication": "The model only writes a request. The application runs it, which is also why it can refuse or ask you first."
+  },
+  {
+    "id": "question-5",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche_liee": "carte-de-l-ia",
+    "enonce": "Eurostat says 32.5% of EU companies with at least 10 people used AI in 2026. What does that figure tell you?",
+    "choix": [
+      "How many of these companies use AI, even a little",
+      "How much work AI does in these companies",
+      "How many employees use AI"
+    ],
+    "bonne_reponse": 0,
+    "explication": "The survey counts companies. One that uses a single small tool counts as much as one that relies on AI every day."
+  }
+]

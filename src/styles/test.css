@@ -1,0 +1,13 @@
+.quiz{max-width:760px;margin-top:26px;padding:clamp(20px,3.5vw,40px);border-radius:16px;background:var(--panel)}
+.quiz h2{font-size:clamp(23px,2.6vw,32px);margin-top:8px;outline:0}
+.quiz .rang{color:var(--grey);font-size:16px}
+.choix{display:grid;gap:10px;margin-top:24px}
+.choix button{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:56px;padding:12px 18px;text-align:left;line-height:1.4;background:#fff;border:2px solid var(--line);border-radius:10px;color:var(--ink)}
+.choix button:not(:disabled):hover{border-color:var(--accent)}
+.choix .bon{border-color:var(--accent);background:var(--r1);font-weight:700}.choix .bon::after{content:"Correct";font-size:15px}
+.choix .faux{border-style:dashed;border-color:var(--grey)}.choix .faux::after{content:"Your answer";font-size:15px;color:var(--grey)}
+.suite-q p,.quiz>p:not(.rang){margin:20px 0}.quiz ul{margin:0 0 24px 20px}
+.essai{max-width:760px;margin-top:72px}.essai h2{font-size:30px}.essai>p{margin-top:12px;font-size:18px}
+.essai ol{margin:20px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:18px}
+.essai li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:14px;font-size:18px}
+.essai li::before{content:counter(n);width:40px;height:40px;border-radius:50%;background:var(--hi);display:grid;place-items:center;font-weight:800}

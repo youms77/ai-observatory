@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-barre="capsule">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Observatory</title>
+<meta name="claude:search" content="AI Observatory: weekly AI news, AI basics, models, agents, world maps of AI use and computing power, quiz">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<style>
+{{STYLES}}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu" onclick="event.preventDefault();document.getElementById('contenu').focus()">Skip to content</a>
+<div class="cadre">
+<header class="barre" id="barre"></header>
+<main id="contenu" tabindex="-1"></main>
+</div>
+<dialog id="article"></dialog>
+<dialog id="recherche" aria-label="Search"></dialog>
+<script type="application/json" id="donnees">{{DONNEES}}</script>
+<script>
+{
+{{SCRIPTS}}
+}
+</script>
+</body>
+</html>

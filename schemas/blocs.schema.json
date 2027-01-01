@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "blocs.schema.json",
+  "title": "Blocs propres à une page",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      },
+      {
+        "if": {
+          "required": [
+            "contenu"
+          ],
+          "properties": {
+            "genre": {
+              "const": "liste"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "contenu": {
+              "type": "object",
+              "required": [
+                "points"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "points": {
+                  "$ref": "commun.schema.json#/$defs/textes"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "contenu"
+          ],
+          "properties": {
+            "genre": {
+              "const": "etapes"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "contenu": {
+              "type": "object",
+              "required": [
+                "etapes"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "introduction": {
+                  "$ref": "commun.schema.json#/$defs/texte"
+                },
+                "etapes": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "commun.schema.json#/$defs/texte"
+                  },
+                  "minItems": 1,
+                  "maxItems": 5
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "contenu"
+          ],
+          "properties": {
+            "genre": {
+              "const": "texte"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "contenu": {
+              "type": "object",
+              "required": [
+                "paragraphes"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "paragraphes": {
+                  "$ref": "commun.schema.json#/$defs/textes"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "contenu"
+          ],
+          "properties": {
+            "genre": {
+              "const": "schema_agents"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "contenu": {
+              "type": "object",
+              "required": [
+                "types"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "types": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "nom",
+                      "qui_decide",
+                      "outils",
+                      "exemple",
+                      "limite"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "nom": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      },
+                      "qui_decide": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      },
+                      "outils": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      },
+                      "exemple": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      },
+                      "limite": {
+                        "$ref": "commun.schema.json#/$defs/texte"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "required": [
+      "page",
+      "titre",
+      "ordre",
+      "genre"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": true,
+      "historique": true,
+      "prevu": true,
+      "page": {
+        "$ref": "commun.schema.json#/$defs/id"
+      },
+      "titre": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "ordre": {
+        "type": "integer"
+      },
+      "genre": {
+        "enum": [
+          "liste",
+          "etapes",
+          "texte",
+          "schema_agents",
+          "module"
+        ]
+      },
+      "contenu": {
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "statut": {
+          "const": "publie"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "contenu"
+      ]
+    }
+  }
+}

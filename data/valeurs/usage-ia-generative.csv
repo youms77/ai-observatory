@@ -1,0 +1,149 @@
+code,pays,valeur,rang
+ARE,United Arab Emirates,70.1,1
+SGP,Singapore,63.4,2
+NOR,Norway,48.6,3
+IRL,Ireland,48.4,4
+FRA,France,47.8,5
+ESP,Spain,44.2,6
+NZL,New Zealand,43,7
+GBR,United Kingdom,42.2,8
+NLD,Netherlands,42.1,9
+QAT,Qatar,41.8,10
+AUS,Australia,39.5,11
+BEL,Belgium,39,12
+ISR,Israel,38.1,13
+CHE,Switzerland,37.8,14
+CAN,Canada,37.3,15
+KOR,South Korea,37.1,16
+SWE,Sweden,36.1,17
+AUT,Austria,34.1,18
+HUN,Hungary,32.2,19
+TWN,Taiwan,31.8,20
+USA,United States,31.3,21
+DNK,Denmark,31.2,22
+DEU,Germany,31.1,23
+POL,Poland,31,24
+ITA,Italy,30.2,25
+CZE,Czechia,30.1,26
+BGR,Bulgaria,29.7,27
+JOR,Jordan,29.7,27
+FIN,Finland,29.5,29
+SAU,Saudi Arabia,29.4,30
+SVN,Slovenia,29,31
+CRI,Costa Rica,28.5,32
+LBN,Lebanon,27.3,33
+OMN,Oman,26.5,34
+VNM,Vietnam,26.5,34
+PRT,Portugal,26.4,36
+HRV,Croatia,26.1,37
+SVK,Slovakia,26.1,37
+DOM,Dominican Republic,24.8,39
+URY,Uruguay,24.6,40
+COL,Colombia,24.5,41
+LTU,Lithuania,24.3,42
+SRB,Serbia,24.1,43
+JAM,Jamaica,24,44
+PAN,Panama,23.3,45
+ZAF,South Africa,23.1,46
+CHL,Chile,22.7,47
+JPN,Japan,22.5,48
+BIH,Bosnia and Herzegovina,22.1,49
+ARG,Argentina,21.9,50
+MYS,Malaysia,21.8,51
+KWT,Kuwait,21.1,52
+GRC,Greece,20.8,53
+GEO,Georgia,20.5,54
+MEX,Mexico,20.1,55
+PHL,Philippines,20.1,55
+ECU,Ecuador,19.5,57
+BRA,Brazil,19.1,58
+ALB,Albania,18.5,59
+MDA,Moldova,18.5,59
+SLV,El Salvador,18.3,61
+AZE,Azerbaijan,17.7,62
+IND,India,17.6,63
+ROU,Romania,17.5,64
+TUR,Turkey,17.4,65
+MNG,Mongolia,16.7,66
+CHN,China,16.4,67
+GTM,Guatemala,16.4,67
+PER,Peru,16.4,67
+KAZ,Kazakhstan,15.9,70
+NAM,Namibia,15.1,71
+GAB,Gabon,15,72
+LBY,Libya,15,72
+BWA,Botswana,14.8,74
+EGY,Egypt,14.8,74
+NPL,Nepal,14.2,76
+IDN,Indonesia,14.1,77
+HND,Honduras,14,78
+SEN,Senegal,13.9,79
+TUN,Tunisia,13.5,80
+DZA,Algeria,13.2,81
+CIV,Cote d'Ivoire,13.1,82
+ZMB,Zambia,13.1,82
+BOL,Bolivia,12.7,84
+IRN,Iran,12.6,85
+IRQ,Iraq,12.5,86
+THA,Thailand,12.4,87
+PRY,Paraguay,12.2,88
+NIC,Nicaragua,11.8,89
+MAR,Morocco,11.7,90
+GMB,Gambia,11.4,91
+PAK,Pakistan,11.4,91
+AGO,Angola,10.9,93
+MDG,Madagascar,10.9,93
+MWI,Malawi,10.9,93
+MOZ,Mozambique,10.9,93
+GUF,French Guiana,10.3,97
+GUY,Guyana,10.3,97
+SUR,Suriname,10.3,97
+VEN,Venezuela,10.3,97
+BEN,Benin,10.1,101
+BFA,Burkina Faso,10.1,101
+GHA,Ghana,10.1,101
+GIN,Guinea,10.1,101
+GNB,Guinea-Bissau,10.1,101
+LBR,Liberia,10.1,101
+MLI,Mali,10.1,101
+MRT,Mauritania,10.1,101
+NER,Niger,10.1,101
+NGA,Nigeria,10.1,101
+SLE,Sierra Leone,10.1,101
+TGO,Togo,10.1,101
+MMR,Myanmar,10,113
+LSO,Lesotho,9.8,114
+BLR,Belarus,9.6,115
+KGZ,Kyrgyzstan,9.5,116
+RUS,Russia,9.5,116
+UKR,Ukraine,9.4,118
+CMR,Cameroon,8.7,119
+CAF,Central African Republic,8.7,119
+TCD,Chad,8.7,119
+COG,Congo,8.7,119
+COD,Democratic Republic of Congo,8.7,119
+KEN,Kenya,8.7,119
+HTI,Haiti,8.5,125
+ZWE,Zimbabwe,8.5,125
+BGD,Bangladesh,7.8,127
+LAO,Laos,7.8,127
+PNG,Papua New Guinea,7.7,129
+BDI,Burundi,7.6,130
+ERI,Eritrea,7.6,130
+ETH,Ethiopia,7.6,130
+SOM,Somalia,7.6,130
+SSD,South Sudan,7.6,130
+SDN,Sudan,7.6,130
+TZA,Tanzania,7.6,130
+UGA,Uganda,7.6,130
+SYR,Syria,7.5,138
+ARM,Armenia,7.4,139
+LKA,Sri Lanka,7.3,140
+RWA,Rwanda,7.2,141
+UZB,Uzbekistan,7.2,141
+CUB,Cuba,6.7,143
+AFG,Afghanistan,6.1,144
+TJK,Tajikistan,6.1,144
+TKM,Turkmenistan,6.1,144
+KHM,Cambodia,5.7,147
+WLD,World,17.8,

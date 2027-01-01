@@ -1,0 +1,424 @@
+[
+  {
+    "id": "claude-opus-5-6",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fournisseur": "Anthropic",
+    "famille": "Claude",
+    "version": "Opus 5.6",
+    "sources": [
+      {
+        "titre": "Claude Opus 5.6 and Claude Sonnet 5.6 (Anthropic)",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "date_publication": "2026-12-21",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "GPT-6.3 Astra results (Artificial Analysis)",
+        "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+        "date_publication": "2026-12-11",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Gemini Helium results (Artificial Analysis)",
+        "url": "https://artificialanalysis.ai/articles/gemini-helium",
+        "date_publication": "2026-12-18",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ],
+    "date_sortie": "2026-12-21",
+    "disponibilite": "Paid Claude plans, the Claude Platform and the large cloud services",
+    "acces": [
+      "Claude apps, on all paid plans",
+      "Claude Platform API, as claude-opus-5-6",
+      "Amazon Web Services, Google Cloud and Microsoft Foundry"
+    ],
+    "modalites": {
+      "entree": [
+        "Text",
+        "Images"
+      ],
+      "sortie": [
+        "Text"
+      ]
+    },
+    "prix": {
+      "entree": 4,
+      "sortie": 20,
+      "devise": "USD",
+      "unite": "million tokens",
+      "date": "2026-12-21"
+    },
+    "mesures_independantes": [
+      {
+        "nom": "DeepRSI v1.1, a test of AI research work (Elo rating, higher is better)",
+        "valeur": "1987, ahead of every other model tested",
+        "organisme": "Artificial Analysis",
+        "date": "2026-12-24"
+      }
+    ],
+    "annonces_editeur": [
+      "It reads its sources more closely and checks its work more than Opus 5.5 did.",
+      "It is much better with images: dense charts and documents, simulations, 3D models.",
+      "Some requests about biology, cybersecurity, cryptography and the pretraining of language models are passed to an older Claude model, and the user is told."
+    ],
+    "version_precedente": "Opus 5.5",
+    "comparaison": [
+      {
+        "critere": "AA Intelligence Index, a general score",
+        "avant": "55",
+        "apres": "65",
+        "origine": "editeur"
+      },
+      {
+        "critere": "Long programming tasks (FrontierCode 2.0)",
+        "avant": "47.3%",
+        "apres": "57.6%",
+        "origine": "editeur"
+      },
+      {
+        "critere": "Work in a computer terminal (Terminal-Bench 4.1)",
+        "avant": "69.2%",
+        "apres": "73.0%",
+        "origine": "editeur"
+      },
+      {
+        "critere": "Scientific research in a terminal (Terminal-Bench-Science)",
+        "avant": "58.7%",
+        "apres": "79.3%",
+        "origine": "editeur"
+      },
+      {
+        "critere": "Legal work (Harvey LAB 2.0, Elo rating)",
+        "avant": "2031",
+        "apres": "2219",
+        "origine": "editeur"
+      },
+      {
+        "critere": "Business workflows (AutomationBench 1.5)",
+        "avant": "27.0%",
+        "apres": "63.0%",
+        "origine": "editeur"
+      },
+      {
+        "critere": "Reasoning about technical drawings (BenchCAD 2.1)",
+        "avant": "65.3%",
+        "apres": "91.4%",
+        "origine": "editeur"
+      },
+      {
+        "critere": "Simulated robot tasks (RoboDojo, run by Anthropic)",
+        "avant": "39.4%",
+        "apres": "82.2%",
+        "origine": "editeur"
+      }
+    ],
+    "resume": "Anthropic’s new Opus costs the same as Opus 5.5 and, going by the company’s own table, does much better on long tasks. On one test of business workflows it jumps from 27% to 63%. Outside results are still few, and new filters send some science and security questions to an older model.",
+    "article": [
+      "Claude Opus 5.6 came out on December 21. The price hasn’t moved: $4 per million tokens it reads and $20 per million it writes (a token is a piece of a word). Anthropic says the new model reads its sources more closely, checks its work more often and handles images far better, from crowded charts to 3D models.",
+      "The before and after figures here all come from Anthropic’s announcement, even for tests designed by other groups. One outside result has appeared since. On December 24, the testing firm Artificial Analysis put Opus 5.6 ahead on a test of AI research work, without giving a figure for Opus 5.5. Who runs a test also matters. Artificial Analysis measured Opus 5.5 at 59% on Terminal-Bench 4.1, while Anthropic’s table shows 69.2%."
+    ],
+    "image": {
+      "fichier": "images/modele-claude-opus-5-6.jpg",
+      "alt": "Dario Amodei speaking on stage",
+      "legende": "Dario Amodei, who runs Anthropic, at a conference in 2023",
+      "cadrage": "50% 42%",
+      "auteur": "TechCrunch",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg"
+    }
+  },
+  {
+    "id": "gpt-6-3-astra",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fournisseur": "OpenAI",
+    "famille": "GPT-6.3",
+    "version": "Astra",
+    "sources": [
+      {
+        "titre": "Introducing GPT-6.3 Astra (OpenAI)",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "GPT-6.3 Astra results (Artificial Analysis)",
+        "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+        "date_publication": "2026-12-11",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ],
+    "date_sortie": "2026-12-11",
+    "disponibilite": "ChatGPT and Codex on paid plans, and the API",
+    "acces": [
+      "ChatGPT and Codex, for Plus, Pro, Business, Edu and Enterprise users",
+      "OpenAI’s API, as gpt-6.3-astra"
+    ],
+    "modalites": {
+      "entree": [
+        "Text",
+        "Images",
+        "Audio",
+        "Video"
+      ],
+      "sortie": [
+        "Text"
+      ]
+    },
+    "prix": {
+      "entree": 8,
+      "sortie": 40,
+      "devise": "USD",
+      "unite": "million tokens",
+      "date": "2026-12-11"
+    },
+    "mesures_independantes": [
+      {
+        "nom": "Intelligence Index, a general score",
+        "valeur": "64",
+        "organisme": "Artificial Analysis",
+        "date": "2026-12-11"
+      },
+      {
+        "nom": "Cost of one task of that index, at the highest setting",
+        "valeur": "$6.13",
+        "organisme": "Artificial Analysis",
+        "date": "2026-12-11"
+      }
+    ],
+    "annonces_editeur": [
+      "It takes in audio and video directly.",
+      "Its API answers 25% faster.",
+      "Plus, Pro and Business users can use it three times as much as GPT-6.2 Astra.",
+      "It is more likely than GPT-6.2 to continue past warnings or do more than asked, mostly in minor ways."
+    ],
+    "version_precedente": "GPT-6.2 Astra",
+    "comparaison": [
+      {
+        "critere": "Price per million tokens, read / written",
+        "avant": "$8 / $40",
+        "apres": "$8 / $40",
+        "origine": "editeur"
+      },
+      {
+        "critere": "Intelligence Index, a general score",
+        "avant": "62",
+        "apres": "64",
+        "origine": "tiers"
+      },
+      {
+        "critere": "Scientific research in a terminal (Terminal-Bench-Science)",
+        "avant": "78%",
+        "apres": "83%",
+        "origine": "tiers"
+      },
+      {
+        "critere": "Office work (AA-Briefcase, Elo rating)",
+        "avant": "1642",
+        "apres": "1755",
+        "origine": "tiers"
+      },
+      {
+        "critere": "Wrong guesses instead of “I don’t know” (lower is better)",
+        "avant": "59%",
+        "apres": "64%",
+        "origine": "tiers"
+      },
+      {
+        "critere": "Warmth of tone, rank among tested models (percentile)",
+        "avant": "63rd",
+        "apres": "81st",
+        "origine": "tiers"
+      }
+    ],
+    "resume": "OpenAI’s GPT-6.3 Astra costs the same as the version before it and scores a little higher in outside tests. The catch is that it guesses more. When it can’t get a question right on one knowledge test, it now gives a wrong answer 64% of the time instead of saying it doesn’t know, up from 59%.",
+    "article": [
+      "OpenAI released GPT-6.3 Astra on December 11. It costs $8 per million tokens it reads and $40 per million it writes, as GPT-6.2 Astra did (a token is a piece of a word). Very long requests, above 272,000 tokens, are billed at $16 and $60. Paying users get it in ChatGPT and Codex, and developers can reach it through the API.",
+      "Artificial Analysis, a firm that tests models, gave it 64 on its general score, two points more than GPT-6.2 Astra and one fewer than Claude Fable 5.2, for about a quarter of Fable’s cost per task. The company’s figures and the firm’s don’t always match. On a science test, OpenAI’s table shows 78.9% where Artificial Analysis measured 83%."
+    ],
+    "image": {
+      "fichier": "images/modele-gpt-6-3-astra.jpg",
+      "alt": "Sam Altman sitting in an armchair on a stage",
+      "legende": "Sam Altman, who runs OpenAI, at the TED conference in 2025",
+      "cadrage": "50% 22%",
+      "auteur": "Steve Jurvetson",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sam_Altman_speaking_at_TED.jpg"
+    }
+  },
+  {
+    "id": "gemini-helium",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fournisseur": "Google",
+    "famille": "Gemini",
+    "version": "Helium",
+    "sources": [
+      {
+        "titre": "Introducing Gemini Helium (Google)",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "date_publication": "2026-12-18",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Gemini Helium results (Artificial Analysis)",
+        "url": "https://artificialanalysis.ai/articles/gemini-helium",
+        "date_publication": "2026-12-18",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ],
+    "date_sortie": "2026-12-18",
+    "disponibilite": "The Gemini app, Google’s developer tools and its business products",
+    "acces": [
+      "Gemini app, including free accounts",
+      "Gemini API, Google AI Studio and Google Antigravity",
+      "Gemini for business",
+      "AI Mode in Google Search, for AI Pro and Ultra subscribers"
+    ],
+    "modalites": {
+      "entree": [
+        "Text",
+        "Images",
+        "Video",
+        "Speech"
+      ],
+      "sortie": [
+        "Text"
+      ]
+    },
+    "prix": {
+      "entree": 1.5,
+      "sortie": 7.5,
+      "devise": "USD",
+      "unite": "million tokens",
+      "date": "2026-12-18"
+    },
+    "mesures_independantes": [
+      {
+        "nom": "Intelligence Index, a general score",
+        "valeur": "55",
+        "organisme": "Artificial Analysis",
+        "date": "2026-12-18"
+      },
+      {
+        "nom": "Cost of one task of that index, at the highest setting",
+        "valeur": "$3.80",
+        "organisme": "Artificial Analysis",
+        "date": "2026-12-18"
+      }
+    ],
+    "annonces_editeur": [
+      "At its default setting it writes over 40% fewer tokens than Gemini 4 Hydrogen.",
+      "In Google’s own coding tests, estimated costs fall by 20% to 30% at the medium setting.",
+      "It can take in 1 million tokens at once."
+    ],
+    "version_precedente": "Gemini 4 Hydrogen",
+    "comparaison": [
+      {
+        "critere": "Price per million tokens, read / written",
+        "avant": "$1.50 / $7.50",
+        "apres": "$1.50 / $7.50",
+        "origine": "editeur"
+      },
+      {
+        "critere": "Intelligence Index, a general score",
+        "avant": "50",
+        "apres": "55",
+        "origine": "tiers"
+      },
+      {
+        "critere": "Cost of one task, at the highest setting",
+        "avant": "$3.61",
+        "apres": "$3.80",
+        "origine": "tiers"
+      },
+      {
+        "critere": "Work in a computer terminal (Terminal-Bench 4.1)",
+        "avant": "55%",
+        "apres": "62%",
+        "origine": "tiers"
+      },
+      {
+        "critere": "Scientific research in a terminal (Terminal-Bench-Science)",
+        "avant": "50%",
+        "apres": "59%",
+        "origine": "tiers"
+      },
+      {
+        "critere": "Office work (AA-Briefcase, Elo rating)",
+        "avant": "1563",
+        "apres": "1753",
+        "origine": "tiers"
+      },
+      {
+        "critere": "Wrong guesses instead of “I don’t know” (lower is better)",
+        "avant": "8%",
+        "apres": "18%",
+        "origine": "tiers"
+      }
+    ],
+    "resume": "Gemini Helium is Google’s new model for companies that send huge numbers of requests. It costs the same as Gemini 4 Hydrogen, which it replaces, and outside tests put it ahead on coding and office work. It also makes up an answer more often when it doesn’t know.",
+    "article": [
+      "Google released Gemini Helium on December 18, at $1.50 per million tokens it reads and $7.50 per million it writes (a token is a piece of a word). The price is the same as for Hydrogen. The model is meant for quick, repeated work, and it is also in the Gemini app, free accounts included.",
+      "Artificial Analysis, a firm that tests models, found Helium ahead of Hydrogen at every setting, with gains in programming and office work. At the highest setting a test task costs a bit more, $3.80 against $3.61. The weak point is honesty about gaps. On a knowledge test, Helium guessed wrong on 18% of the questions it could not get right, where Hydrogen did so on 8%."
+    ],
+    "image": {
+      "fichier": "images/modele-gemini-helium.jpg",
+      "alt": "Sundar Pichai standing alone on a large stage",
+      "legende": "Sundar Pichai, who runs Google, on stage in 2017",
+      "cadrage": "50% 55%",
+      "auteur": "Steven Zimmerman",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sundar_Pichai_at_Google_IO_2017_Keynote.jpg"
+    }
+  }
+]

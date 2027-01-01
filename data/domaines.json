@@ -1,0 +1,554 @@
+[
+  {
+    "id": "fondements",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Foundations",
+    "nom_court": "Foundations",
+    "description": "Data, learning, neural networks, training, and how a model copes with cases it has never seen.",
+    "position": {
+      "x": 36,
+      "y": 20
+    },
+    "liens": [
+      "predictifs",
+      "generatifs",
+      "vision"
+    ],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-fondements.jpg",
+      "alt": "Empty classroom with wooden desks facing a blackboard covered in math",
+      "legende": "A classroom in Thiès, Senegal, after a math lesson",
+      "cadrage": "50% 40%",
+      "auteur": "GastelEtzwane",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Salle_de_classe_avec_maths_et_Kiwix_%C3%A0_Thi%C3%A8s_-_01.jpg"
+    },
+    "presentation": "Most AI today learns from examples. You show a program thousands of photos or sentences, it makes a guess, and its settings are adjusted each time it is wrong. Repeat that enough and it starts to get new cases right too, including some it has never seen. Everything else on this page builds on that idea, from a weather forecast to a chatbot, and so do many of the failures. A model that learned from poor examples gives poor answers."
+  },
+  {
+    "id": "generatifs",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Generative models",
+    "nom_court": "Generative models",
+    "description": "Models that produce text, images, sound or code when you ask for it.",
+    "position": {
+      "x": 62,
+      "y": 16
+    },
+    "liens": [
+      "langage",
+      "vision",
+      "infrastructures"
+    ],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-generatifs.jpg",
+      "alt": "Painter with a palette working on a canvas",
+      "legende": "An artist painting in Bagamoyo, Tanzania",
+      "cadrage": "60% 45%",
+      "auteur": "Rwebogora",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:A_painter_at_work.jpg"
+    },
+    "presentation": "A generative model makes something new: a paragraph, a picture, a song, a piece of code. It learned from a very large number of existing works and picked up how they are usually put together. When you ask for something, it builds a likely answer step by step. That is why the result can look so natural. It is also why it can be wrong, since a likely sentence is not always a true one."
+  },
+  {
+    "id": "langage",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Language",
+    "nom_court": "Language",
+    "description": "What machines do with text and speech: understand, search, translate, write.",
+    "position": {
+      "x": 65,
+      "y": 49
+    },
+    "liens": [
+      "agents",
+      "ingenierie"
+    ],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-langage.jpg",
+      "alt": "Two interpreters wearing headphones, speaking into microphones",
+      "legende": "Interpreters at work in their booth",
+      "cadrage": "60% 30%",
+      "auteur": "Blossom Ozurumba",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Erika_at_the_Interpreter_Booth.jpg"
+    },
+    "presentation": "Language is how people write and speak, and computers are bad at it by default because they only handle numbers. This field is about closing that gap. A text is cut into small pieces, each piece is turned into numbers, and a model learns which pieces tend to go together. That is enough to translate a page, sort emails, search by meaning or hold a conversation. ChatGPT, Claude and Gemini all come from this field."
+  },
+  {
+    "id": "vision",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Vision and perception",
+    "nom_court": "Vision",
+    "description": "Recognizing what is in images, video, sound and sensor readings.",
+    "position": {
+      "x": 39,
+      "y": 53
+    },
+    "liens": [
+      "robotique",
+      "scientifique"
+    ],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-vision.jpg",
+      "alt": "White driverless car covered in sensors on a steep city street",
+      "legende": "A Waymo driverless car on California Street in San Francisco, in 2022",
+      "cadrage": "50% 60%",
+      "auteur": "Dietmar Rabich",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_California_Street,_autonomes_Fahrzeug_(Waymo)_--_2022_--_2925.jpg"
+    },
+    "presentation": "To a computer, a photo is a grid of colored dots and a voice is a line that goes up and down. Vision and perception is the work of finding something meaningful in there: a face, a road sign, a tumor, a spoken word. Phones use it to unlock, cars use it to follow the road and hospitals use it on scans. It depends a lot on the examples used for training, so it can do well on some people or places and badly on others."
+  },
+  {
+    "id": "predictifs",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Predictive systems",
+    "nom_court": "Prediction",
+    "description": "Estimating a value or a category from past data, such as a credit score or a weather forecast.",
+    "position": {
+      "x": 12,
+      "y": 16
+    },
+    "liens": [
+      "scientifique"
+    ],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-predictifs.jpg",
+      "alt": "The eye of a hurricane seen from above",
+      "legende": "Hurricane Florence seen from the International Space Station in 2018",
+      "cadrage": "50% 50%",
+      "auteur": "Alexander Gerst",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Staring_Down_Hurricane_Florence.jpg"
+    },
+    "presentation": "This is the oldest and most common use of machine learning, and you probably know it from statistics. You take past data, find the patterns in it and use them to estimate something you don't know yet: tomorrow's temperature, the price of a house, the chance that a loan is repaid. The result is an estimate, so it comes with an error. It also assumes that tomorrow looks like yesterday, which is where many of these systems go wrong."
+  },
+  {
+    "id": "agents",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Agents",
+    "nom_court": "Agents",
+    "description": "Systems that use tools and take several steps to reach a goal.",
+    "position": {
+      "x": 42,
+      "y": 86
+    },
+    "liens": [
+      "robotique",
+      "evaluation"
+    ],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-agents.jpg",
+      "alt": "Air traffic controller in silhouette above an airport",
+      "legende": "An air traffic controller in the tower at Amsterdam Schiphol",
+      "cadrage": "50% 50%",
+      "auteur": "Mark Brouwer",
+      "licence": "CC BY-SA 2.5",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Air_traffic_controller_schiphol_tower.jpg"
+    },
+    "presentation": "A chatbot answers and stops. An agent keeps going: it is given a goal, picks a tool, looks at the result and decides what to do next. It can search the web, edit files or run a program along the way. This works well when nobody can write down the steps in advance. The price is that one early mistake can spread to everything that follows, so people still set limits and check the work."
+  },
+  {
+    "id": "robotique",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Robotics",
+    "nom_court": "Robotics",
+    "description": "AI connected to a machine that senses and acts in the physical world.",
+    "position": {
+      "x": 15,
+      "y": 82
+    },
+    "liens": [],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-robotique.jpg",
+      "alt": "White robot arms behind glass in an exhibition",
+      "legende": "Robot arms on show at Le Vaisseau in Strasbourg, France",
+      "cadrage": "50% 60%",
+      "auteur": "Gzen92",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Bras_robotis%C3%A9s.jpg"
+    },
+    "presentation": "A robot has to deal with the real world, where floors are slippery and objects are never quite where you expect them. AI helps it in two ways. It turns what the cameras and sensors pick up into a picture of the surroundings, and it chooses the next movement. Learning on a real machine is slow and things break, so a good part of the training happens in a simulator first."
+  },
+  {
+    "id": "scientifique",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "AI in science and industry",
+    "nom_court": "Science and industry",
+    "description": "AI applied to one field, such as health, farming, climate or finance.",
+    "position": {
+      "x": 11,
+      "y": 49
+    },
+    "liens": [],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-scientifique.jpg",
+      "alt": "Gloved hands next to a microscope and a rack of test tubes",
+      "legende": "Lab work with a microscope and test tubes",
+      "cadrage": "60% 60%",
+      "auteur": "Nenad Stojkovic",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Doctor_looking_in_the_microscope.jpg"
+    },
+    "presentation": "Here AI is used by people who already have a job to do: a doctor reading a scan, a farmer looking at a sick plant, a biologist studying a protein. The methods are the same as in the other fields. What changes is the cost of being wrong, and the need for someone who knows the subject to check the result. A model that works in one hospital or one country may not work in the next."
+  },
+  {
+    "id": "ingenierie",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Engineering",
+    "nom_court": "Engineering",
+    "description": "Building, deploying and monitoring an application that uses AI.",
+    "position": {
+      "x": 89,
+      "y": 52
+    },
+    "liens": [
+      "infrastructures",
+      "evaluation"
+    ],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-ingenierie.jpg",
+      "alt": "Three people leaning over the same laptop",
+      "legende": "A team at a hackathon in Korçë, Albania",
+      "cadrage": "50% 45%",
+      "auteur": "Silva.1994",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Code4Culture_Hackathon_Kor%C3%A7%C3%AB_15.jpg"
+    },
+    "presentation": "Having a good model is only the start. Someone has to write the instructions, connect the model to the right data, decide what happens when it fails and keep an eye on it once people use it. That is the engineering side. It looks a lot like ordinary software work, with one difference: the same question can get two different answers, so you test many cases where you would normally test one."
+  },
+  {
+    "id": "infrastructures",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Computing and costs",
+    "nom_court": "Computing and costs",
+    "description": "The chips, data centers and energy behind the models, and what they cost to train and run.",
+    "position": {
+      "x": 87,
+      "y": 19
+    },
+    "liens": [],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-infrastructures.jpg",
+      "alt": "Wall of servers lit in blue",
+      "legende": "Servers in a BalticServers data center",
+      "cadrage": "50% 50%",
+      "auteur": "BalticServers.com",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg"
+    },
+    "presentation": "Behind every answer there is a building full of computers. Training a large model keeps thousands of chips busy, and every question asked afterwards uses some of them again. This field covers the chips, the data centers, the electricity and the bill. It explains why a few companies lead, why prices are counted in tokens and why AI now comes up in debates about energy."
+  },
+  {
+    "id": "evaluation",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Testing, safety and law",
+    "nom_court": "Testing and law",
+    "description": "Measuring what a system is worth, limiting its risks and following the rules.",
+    "position": {
+      "x": 67,
+      "y": 82
+    },
+    "liens": [
+      "economie"
+    ],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-evaluation.jpg",
+      "alt": "Crash test dummy with one arm raised in a car seat",
+      "legende": "A crash test dummy after a simulated frontal crash",
+      "cadrage": "55% 40%",
+      "auteur": "University of Virginia, National Highway Traffic Safety Administration",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:THOR-Mod_Kit_Post-Test.jpg"
+    },
+    "presentation": "How do you know a model is any good, and that it won't cause harm? You test it on cases it has never seen, you look at who it gets wrong and you try to break it before someone else does. Laws add their own rules, depending on the country and on what the system is used for. A single score never tells the whole story, so always ask who ran the test and on what."
+  },
+  {
+    "id": "economie",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "nom": "Economy, work and society",
+    "nom_court": "Economy and society",
+    "description": "What AI does to companies, jobs, education and public life.",
+    "position": {
+      "x": 89,
+      "y": 85
+    },
+    "liens": [],
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Overview added"
+      }
+    ],
+    "image": {
+      "fichier": "images/domaine-economie.jpg",
+      "alt": "Busy open-air market with sellers and shoppers",
+      "legende": "The Mfoundi market in Yaoundé, Cameroon",
+      "cadrage": "50% 70%",
+      "auteur": "MBATAKA Jean-Louis Aimé",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ambiance_du_march%C3%A9_du_Mfoundi.jpg"
+    },
+    "presentation": "AI changes things well outside computing: how companies work, which tasks people do all day, how students learn, who gets paid for what was written or drawn. Research here moves more slowly than the announcements. Many studies measure what AI could do in a job, which is different from what has actually happened in that job. It helps to keep the two apart when you read a headline."
+  }
+]

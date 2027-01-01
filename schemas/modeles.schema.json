@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "modeles.schema.json",
+  "title": "Modèles d'IA",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      }
+    ],
+    "required": [
+      "fournisseur",
+      "famille",
+      "version"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": true,
+      "historique": true,
+      "prevu": true,
+      "fournisseur": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "famille": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "version": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "date_sortie": {
+        "$ref": "commun.schema.json#/$defs/date"
+      },
+      "disponibilite": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "acces": {
+        "$ref": "commun.schema.json#/$defs/textes"
+      },
+      "modalites": {
+        "type": "object",
+        "required": [
+          "entree",
+          "sortie"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "entree": {
+            "$ref": "commun.schema.json#/$defs/textes"
+          },
+          "sortie": {
+            "$ref": "commun.schema.json#/$defs/textes"
+          }
+        }
+      },
+      "prix": {
+        "type": "object",
+        "required": [
+          "entree",
+          "sortie",
+          "devise",
+          "unite",
+          "date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "entree": {
+            "type": "number"
+          },
+          "sortie": {
+            "type": "number"
+          },
+          "devise": {
+            "$ref": "commun.schema.json#/$defs/texte"
+          },
+          "unite": {
+            "$ref": "commun.schema.json#/$defs/texte"
+          },
+          "date": {
+            "$ref": "commun.schema.json#/$defs/date"
+          }
+        }
+      },
+      "mesures_independantes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "nom",
+            "valeur",
+            "organisme",
+            "date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "nom": {
+              "$ref": "commun.schema.json#/$defs/texte"
+            },
+            "valeur": {
+              "$ref": "commun.schema.json#/$defs/texte"
+            },
+            "organisme": {
+              "$ref": "commun.schema.json#/$defs/texte"
+            },
+            "date": {
+              "$ref": "commun.schema.json#/$defs/date"
+            },
+            "rapporte_par": {
+              "$ref": "commun.schema.json#/$defs/texte"
+            }
+          }
+        }
+      },
+      "annonces_editeur": {
+        "type": "array",
+        "items": {
+          "$ref": "commun.schema.json#/$defs/texte"
+        }
+      },
+      "version_precedente": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "comparaison": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "critere",
+            "avant",
+            "apres",
+            "origine"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "critere": {
+              "$ref": "commun.schema.json#/$defs/texte"
+            },
+            "avant": {
+              "$ref": "commun.schema.json#/$defs/texte"
+            },
+            "apres": {
+              "$ref": "commun.schema.json#/$defs/texte"
+            },
+            "origine": {
+              "enum": [
+                "tiers",
+                "editeur"
+              ]
+            }
+          }
+        }
+      },
+      "resume": {
+        "type": "string",
+        "maxLength": 420
+      },
+      "article": {
+        "type": "array",
+        "items": {
+          "$ref": "commun.schema.json#/$defs/texte"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "image": {
+        "$ref": "commun.schema.json#/$defs/photo"
+      }
+    },
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "statut": {
+          "const": "publie"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "date_sortie",
+        "disponibilite",
+        "acces",
+        "modalites",
+        "prix",
+        "mesures_independantes",
+        "annonces_editeur",
+        "version_precedente",
+        "resume",
+        "article",
+        "image"
+      ],
+      "properties": {
+        "sources": {
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

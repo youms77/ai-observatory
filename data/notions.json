@@ -1,0 +1,1144 @@
+[
+  {
+    "id": "n-donnees",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "fondements",
+    "titre": "Training data",
+    "texte": "A model learns from examples, and it only knows what they show. If every cat in the photos is orange, a black cat may confuse it.",
+    "dessin": {
+      "fichier": "dessins/donnees.svg",
+      "alt": "Five orange cats go into a model, which then hesitates in front of a black cat"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "donnees-apprentissage"
+  },
+  {
+    "id": "n-neurones",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "fondements",
+    "titre": "Neural networks",
+    "texte": "Small calculations are arranged in layers, and each layer passes its results to the next one. Training adjusts the strength of the connections.",
+    "dessin": {
+      "fichier": "dessins/neurones.svg",
+      "alt": "Circles in four columns, each linked to all the circles of the next column"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "reseaux-de-neurones"
+  },
+  {
+    "id": "n-surapprentissage",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "fondements",
+    "titre": "Overfitting",
+    "texte": "The model has learned its examples by heart, noise included. It looks perfect on them and fails on new cases.",
+    "dessin": {
+      "fichier": "dessins/surapprentissage.svg",
+      "alt": "Two charts with the same points: a smooth curve follows the trend, a wavy curve touches every point"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "surapprentissage"
+  },
+  {
+    "id": "n-carte",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "fondements",
+    "titre": "The AI map",
+    "texte": "The fields of AI overlap. This site sorts them into twelve, which is our own choice, so that you can see where a piece of news belongs.",
+    "dessin": {
+      "fichier": "dessins/carte.svg",
+      "alt": "Twelve linked dots, with Language, Vision, Agents and Robotics named"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "carte-de-l-ia"
+  },
+  {
+    "id": "n-diffusion",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "generatifs",
+    "titre": "Diffusion models",
+    "texte": "The model learns to remove noise from a picture. To make a new one, it starts from pure noise and cleans it up a little at a time.",
+    "dessin": {
+      "fichier": "dessins/diffusion.svg",
+      "alt": "Four frames, from random dots to a landscape with a sun"
+    },
+    "sources": [
+      {
+        "titre": "Denoising Diffusion Probabilistic Models",
+        "url": "https://arxiv.org/abs/2006.11239",
+        "date_publication": "2020-06-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "modeles-de-diffusion"
+  },
+  {
+    "id": "n-rlhf",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "generatifs",
+    "titre": "Learning from human feedback",
+    "texte": "People compare answers and say which one is better. The model is then adjusted to give more answers like the ones they preferred. This is called RLHF.",
+    "dessin": {
+      "fichier": "dessins/rlhf.svg",
+      "alt": "Two answers, the second one is chosen by a person and sent back to the model"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "rlhf"
+  },
+  {
+    "id": "n-hallucinations",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "generatifs",
+    "titre": "Made-up answers",
+    "texte": "A model can state something false in a perfectly confident tone. It was trained to produce likely text, and nothing in the sentence tells you it is wrong.",
+    "dessin": {
+      "fichier": "dessins/hallucinations.svg",
+      "alt": "A chat where the model answers Sydney when asked for the capital of Australia, which is Canberra"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "hallucinations"
+  },
+  {
+    "id": "n-temperature",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "generatifs",
+    "titre": "Temperature",
+    "texte": "This setting controls how much chance goes into the answer. Low, the model nearly always picks the likeliest word. High, it takes more risks.",
+    "dessin": {
+      "fichier": "dessins/temperature.svg",
+      "alt": "Two bar charts for the next word: one tall bar at low temperature, similar bars at high temperature"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "temperature"
+  },
+  {
+    "id": "n-tokens",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "langage",
+    "titre": "Tokens",
+    "texte": "A model doesn't read whole words. It reads tokens, which can be a word, a part of a word or a single character.",
+    "dessin": {
+      "fichier": "dessins/tokens.svg",
+      "alt": "The word unbelievable cut into three pieces, each with a number"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "tokens"
+  },
+  {
+    "id": "n-embeddings",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "langage",
+    "titre": "Embeddings",
+    "texte": "Each text becomes a list of numbers, like a position on a map. Texts that mean similar things end up close together.",
+    "dessin": {
+      "fichier": "dessins/embeddings.svg",
+      "alt": "Cat and dog close together on a map, bus and train close together further away"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ]
+  },
+  {
+    "id": "n-mot-suivant",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "langage",
+    "titre": "How an LLM writes",
+    "texte": "A large language model works out which word is likely to come next, adds one, and starts again with the longer sentence.",
+    "dessin": {
+      "fichier": "dessins/mot-suivant.svg",
+      "alt": "The sentence The cat sat on the, followed by three possible words with bars of different lengths"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ]
+  },
+  {
+    "id": "n-contexte",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "langage",
+    "titre": "The context window",
+    "texte": "This is how much text the model can take in at once, counted in tokens. Even inside that limit, it finds details less reliably when there is a lot to read.",
+    "dessin": {
+      "fichier": "dessins/contexte.svg",
+      "alt": "A long conversation with a frame around the recent part, the older part is out of view"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Effective context engineering for AI agents (Anthropic)",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "fenetre-de-contexte"
+  },
+  {
+    "id": "n-rag",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "langage",
+    "titre": "RAG",
+    "texte": "Before answering, the system looks for useful passages in documents you chose and gives them to the model along with the question.",
+    "dessin": {
+      "fichier": "dessins/rag.svg",
+      "alt": "A question goes to a search in documents, the passages found go to the model, which answers"
+    },
+    "sources": [
+      {
+        "titre": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "url": "https://arxiv.org/abs/2005.11401",
+        "date_publication": "2020-05-22",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "rag"
+  },
+  {
+    "id": "n-images",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "vision",
+    "titre": "Recognizing images",
+    "texte": "The program receives a grid of colored dots and returns a name. It learned the link from photos that people had already labeled.",
+    "dessin": {
+      "fichier": "dessins/images.svg",
+      "alt": "A cat drawn in large pixels, then three names with bars, cat being the longest"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "classification-images"
+  },
+  {
+    "id": "n-voix",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "vision",
+    "titre": "Speech recognition",
+    "texte": "A recording goes in and written words come out. Models like Whisper learned this from large amounts of audio that already had a transcript.",
+    "dessin": {
+      "fichier": "dessins/voix.svg",
+      "alt": "A sound wave turning into the words Good morning"
+    },
+    "sources": [
+      {
+        "titre": "Robust Speech Recognition via Large-Scale Weak Supervision",
+        "url": "https://arxiv.org/abs/2212.04356",
+        "date_publication": "2022-12-06",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "reconnaissance-vocale"
+  },
+  {
+    "id": "n-visages",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "vision",
+    "titre": "Face recognition",
+    "texte": "Checking that you are the owner of a phone compares two photos. Finding someone in a crowd compares one photo with many, and a mistake there can point at the wrong person.",
+    "dessin": {
+      "fichier": "dessins/visages.svg",
+      "alt": "On the left one face compared with one face, on the right one face compared with six"
+    },
+    "sources": [
+      {
+        "titre": "NIST study of face recognition software",
+        "url": "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software",
+        "date_publication": "2019-12-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "reconnaissance-faciale"
+  },
+  {
+    "id": "n-regression",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "predictifs",
+    "titre": "Regression and classification",
+    "texte": "Regression predicts a number, such as the price of a house. Classification predicts a category, such as spam or not spam.",
+    "dessin": {
+      "fichier": "dessins/regression.svg",
+      "alt": "On the left a line through points, on the right a border between two groups of points"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "regression-et-classification"
+  },
+  {
+    "id": "n-credit",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "predictifs",
+    "titre": "Credit scoring",
+    "texte": "Past payments and debts are turned into one number. A lender uses it to judge a new request, along with its own rules.",
+    "dessin": {
+      "fichier": "dessins/credit.svg",
+      "alt": "A list of past payments leads to a gauge, then to a lender"
+    },
+    "sources": [
+      {
+        "titre": "What's in your FICO score (myFICO)",
+        "url": "https://www.myfico.com/credit-education/whats-in-your-credit-score",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "score-de-credit"
+  },
+  {
+    "id": "n-derive",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "predictifs",
+    "titre": "Data drift",
+    "texte": "The world changes and the model doesn't. Once today's data stops looking like the data it learned from, its predictions get worse.",
+    "dessin": {
+      "fichier": "dessins/derive.svg",
+      "alt": "Two bell curves, the one for today has moved to the right of the one used for training"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Model monitoring (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "derive-des-donnees"
+  },
+  {
+    "id": "n-boucle",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "agents",
+    "titre": "What an agent is",
+    "texte": "The model chooses an action, uses a tool, looks at what came back and decides again. It stops when the goal or a limit is reached.",
+    "dessin": {
+      "fichier": "dessins/boucle.svg",
+      "alt": "A loop with three steps: decide, use a tool, look at the result"
+    },
+    "sources": [
+      {
+        "titre": "Building effective agents (Anthropic)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "agent-et-limites"
+  },
+  {
+    "id": "n-outils",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "agents",
+    "titre": "Tools and MCP",
+    "texte": "A tool is a function the model can ask a program to run. MCP is a shared standard for plugging tools and data into AI applications.",
+    "dessin": {
+      "fichier": "dessins/outils.svg",
+      "alt": "An assistant connected through MCP to a calendar, files and a database"
+    },
+    "sources": [
+      {
+        "titre": "Model Context Protocol documentation",
+        "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "outils-et-mcp"
+  },
+  {
+    "id": "n-memoire",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "agents",
+    "titre": "Memory in agents",
+    "texte": "A long job doesn't fit in the context window. So the agent writes notes outside it and reads them again when it needs them.",
+    "dessin": {
+      "fichier": "dessins/memoire.svg",
+      "alt": "An agent writes in a notebook, then reads it again later"
+    },
+    "sources": [
+      {
+        "titre": "Effective context engineering for AI agents (Anthropic)",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "memoire-des-agents"
+  },
+  {
+    "id": "n-equipe",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "agents",
+    "titre": "Several agents together",
+    "texte": "A lead agent splits the question between helpers that work at the same time, then puts their answers together. It costs far more tokens than one chat.",
+    "dessin": {
+      "fichier": "dessins/equipe.svg",
+      "alt": "One lead agent linked to three helpers, whose results join in one answer"
+    },
+    "sources": [
+      {
+        "titre": "How we built our multi-agent research system (Anthropic)",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "plusieurs-agents"
+  },
+  {
+    "id": "n-capteurs",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "robotique",
+    "titre": "How a robot sees",
+    "texte": "Two cameras side by side give a sense of distance, as our eyes do. NASA's Perseverance rover uses this kind of view to avoid rocks.",
+    "dessin": {
+      "fichier": "dessins/capteurs.svg",
+      "alt": "A rover with two lines of sight, one of them hits a rock and the path goes around it"
+    },
+    "sources": [
+      {
+        "titre": "Perseverance rover components (NASA)",
+        "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "robots-et-perception"
+  },
+  {
+    "id": "n-essais",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "robotique",
+    "titre": "Learning by trial and error",
+    "texte": "The machine tries something and gets a reward when it works. After many attempts it keeps the actions that pay off. This is reinforcement learning.",
+    "dessin": {
+      "fichier": "dessins/essais.svg",
+      "alt": "A small maze with two dead ends and one path that reaches a star"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "apprentissage-par-renforcement"
+  },
+  {
+    "id": "n-simulation",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "robotique",
+    "titre": "Training in simulation",
+    "texte": "The robot practices in a virtual world where nothing breaks. Changing the colors and lighting each time helps it cope with the real room later.",
+    "dessin": {
+      "fichier": "dessins/simulation.svg",
+      "alt": "Three simulated rooms in different colors, then one real room"
+    },
+    "sources": [
+      {
+        "titre": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
+        "url": "https://arxiv.org/abs/1703.06907",
+        "date_publication": "2017-03-20",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "simulation"
+  },
+  {
+    "id": "n-sante",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "scientifique",
+    "titre": "AI in health",
+    "texte": "Software can point to a suspicious spot on a scan. WHO says people should stay in control of medical decisions.",
+    "dessin": {
+      "fichier": "dessins/sante.svg",
+      "alt": "A lung scan with a circled spot, then a doctor who decides"
+    },
+    "sources": [
+      {
+        "titre": "WHO report on AI in health",
+        "url": "https://www.who.int/news/item/28-06-2021-who-issues-first-global-report-on-ai-in-health-and-six-guiding-principles-for-its-design-and-use",
+        "date_publication": "2021-06-28",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "ia-en-sante"
+  },
+  {
+    "id": "n-agriculture",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "scientifique",
+    "titre": "AI in farming",
+    "texte": "A photo of a leaf taken with a phone can be enough to suggest a disease. Results in a field are harder to get right than in a lab.",
+    "dessin": {
+      "fichier": "dessins/agriculture.svg",
+      "alt": "A phone framing a leaf with brown spots"
+    },
+    "sources": [
+      {
+        "titre": "Using Deep Learning for Image-Based Plant Disease Detection",
+        "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full",
+        "date_publication": "2016-09-22",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "ia-en-agriculture"
+  },
+  {
+    "id": "n-proteines",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "scientifique",
+    "titre": "Predicting protein shapes",
+    "texte": "A protein is a chain that folds into a shape, and the shape largely decides what it does. AlphaFold predicts that shape from the chain.",
+    "dessin": {
+      "fichier": "dessins/proteines.svg",
+      "alt": "A straight chain of beads, then the same beads folded into a compact shape"
+    },
+    "sources": [
+      {
+        "titre": "What is AlphaFold? (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/what-is-alphafold/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "repliement-des-proteines"
+  },
+  {
+    "id": "n-prompt",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "ingenierie",
+    "titre": "Writing a good prompt",
+    "texte": "The clearer the request, the more useful the answer. Say who it is for, what you want and what it should look like.",
+    "dessin": {
+      "fichier": "dessins/prompt.svg",
+      "alt": "A vague request next to a clear one that gives the reader, the length and the tone"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "ecrire-un-prompt"
+  },
+  {
+    "id": "n-fine-tuning",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "ingenierie",
+    "titre": "Fine-tuning",
+    "texte": "You take a model that already knows a lot and train it a bit more on examples of one task, such as answering medical questions.",
+    "dessin": {
+      "fichier": "dessins/fine-tuning.svg",
+      "alt": "A general model plus a stack of examples gives a specialized model"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "fine-tuning"
+  },
+  {
+    "id": "n-surveillance",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "ingenierie",
+    "titre": "Watching an application in use",
+    "texte": "Once people rely on it, you track what goes in and what comes out. An alert tells you when something moves too far from normal.",
+    "dessin": {
+      "fichier": "dessins/surveillance.svg",
+      "alt": "A line that stays in a normal range, then leaves it and triggers an alert"
+    },
+    "sources": [
+      {
+        "titre": "Model monitoring (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "surveiller-une-application"
+  },
+  {
+    "id": "n-gpu",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "infrastructures",
+    "titre": "Graphics chips",
+    "texte": "An ordinary processor does a few things at a time. A graphics chip, or GPU, does thousands of small calculations at once, which is what a neural network needs.",
+    "dessin": {
+      "fichier": "dessins/gpu.svg",
+      "alt": "On the left a chip with four large blocks, on the right a chip with many small ones"
+    },
+    "sources": [
+      {
+        "titre": "Why GPUs are great for AI (NVIDIA)",
+        "url": "https://blogs.nvidia.com/blog/why-gpus-are-great-for-ai/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "puces-graphiques"
+  },
+  {
+    "id": "n-cout",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "infrastructures",
+    "titre": "What one request costs",
+    "texte": "You pay for the tokens the model reads and for those it writes, which cost more. Here is a short request to Claude Opus 5.6 at its December 2026 price.",
+    "dessin": {
+      "fichier": "dessins/cout.svg",
+      "alt": "1,000 tokens read cost 0.4 cents and 500 tokens written cost 1 cent, so 1.4 cents in total"
+    },
+    "sources": [
+      {
+        "titre": "Claude Opus 5.6 and Sonnet 5.6 (Anthropic)",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "date_publication": "2026-12-21",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "cout-d-une-requete"
+  },
+  {
+    "id": "n-energie",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "infrastructures",
+    "titre": "Energy and data centers",
+    "texte": "Data centers used about 1.5% of the world's electricity in 2024. The IEA expects their use to more than double by 2030, and AI is the main reason.",
+    "dessin": {
+      "fichier": "dessins/energie.svg",
+      "alt": "A grid of 200 squares with three of them colored, which makes 1.5%"
+    },
+    "sources": [
+      {
+        "titre": "Energy and AI, executive summary (IEA)",
+        "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "energie-des-centres"
+  },
+  {
+    "id": "n-mesurer",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "evaluation",
+    "titre": "Testing a model",
+    "texte": "You keep some examples aside and never show them during training. The score on those is the one that counts.",
+    "dessin": {
+      "fichier": "dessins/mesurer.svg",
+      "alt": "A row of examples, most are for training and the last ones are kept for the test"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "evaluer-un-modele"
+  },
+  {
+    "id": "n-securite",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "evaluation",
+    "titre": "Agent security",
+    "texte": "A web page can hide an instruction meant for the agent reading it. This is called prompt injection. Asking a person to approve sensitive actions limits the damage.",
+    "dessin": {
+      "fichier": "dessins/securite.svg",
+      "alt": "A web page with a hidden order reaches an agent, a person blocks the email it was about to send"
+    },
+    "sources": [
+      {
+        "titre": "Prompt injection (OWASP)",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "securite-des-agents"
+  },
+  {
+    "id": "n-equite",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "evaluation",
+    "titre": "Bias and fairness",
+    "texte": "A good average can hide a group for which the system is often wrong. You only see it by counting the errors group by group.",
+    "dessin": {
+      "fichier": "dessins/equite.svg",
+      "alt": "Two groups of twenty dots, with one error in the first and six in the second"
+    },
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "NIST study of face recognition software",
+        "url": "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software",
+        "date_publication": "2019-12-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "biais-et-equite"
+  },
+  {
+    "id": "n-emploi",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "economie",
+    "titre": "AI and jobs",
+    "texte": "A job is made of many tasks, and AI reaches some of them. The ILO finds that one worker in four has a job with some exposure, and expects jobs to change more than disappear.",
+    "dessin": {
+      "fichier": "dessins/emploi.svg",
+      "alt": "Four figures with one colored, next to a job cut into tasks of which two are colored"
+    },
+    "sources": [
+      {
+        "titre": "Generative AI and jobs (ILO)",
+        "url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "ia-et-emploi"
+  },
+  {
+    "id": "n-auteurs",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "domaine": "economie",
+    "titre": "Copyright and training",
+    "texte": "Models learn from books, images and music made by people. Whether that needs permission or payment is still being argued, and the answer depends on the country.",
+    "dessin": {
+      "fichier": "dessins/auteurs.svg",
+      "alt": "A book, a picture and a song go into a model, with a question mark on the way"
+    },
+    "sources": [
+      {
+        "titre": "Copyright and Artificial Intelligence (U.S. Copyright Office)",
+        "url": "https://www.copyright.gov/ai/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "fiche": "droits-d-auteur"
+  }
+]

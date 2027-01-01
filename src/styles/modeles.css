@@ -1,0 +1,37 @@
+/* Page Models */
+#page-modeles>h1{max-width:980px}
+.mprix{max-width:980px;margin:28px auto 0;background:var(--panel);border-radius:14px;padding:26px clamp(16px,3vw,32px) 20px}
+.mprix figcaption{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.mprix>p{margin-top:8px;font-size:16px}
+.mprix>p.petit{margin-top:20px;font-size:14px}
+.mligne{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;margin-top:22px;align-items:center}
+.mligne strong{line-height:1.25}
+.mbarre{display:grid;grid-template-columns:62px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:16px}
+.mbarre+.mbarre{margin-top:5px}
+.mbarre>i{display:block;height:18px}
+.mbarre>i>i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--r3)}
+.mbarre.ecrit>i>i{background:var(--r5)}
+.mbarre b{text-align:right}
+.mdit,.mmesure{margin-top:34px;padding-top:4px;border-top:3px solid var(--r2)}
+.mmesure{border-top-color:var(--r5)}
+.corps .mdit h3,.corps .mmesure h3{margin-top:14px}
+.mdit ul,.mmesure ul{margin-top:12px;padding-left:20px;display:grid;gap:8px}
+.mmesure li .petit{display:block}
+.mtable{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:22px;font-size:16px;line-height:1.35}
+.mtable caption{text-align:left;font-weight:700;padding-bottom:6px}
+.mtable thead td{width:52%}
+.mtable th,.mtable td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+.mtable thead th{font-size:14px;text-align:right}
+.mtable tbody th{text-align:left;font-weight:400;padding-left:0}
+.mtable tbody td{text-align:right;font-variant-numeric:tabular-nums}
+.mtable tbody td:last-child{font-weight:800}
+.minfos{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 18px;margin:14px 0 0;font-size:16px}
+.minfos dt{color:var(--grey)}.minfos dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:760px){
+ .mprix{margin-inline:-20px;border-radius:0;padding-inline:16px}
+ .mligne{grid-template-columns:1fr;gap:6px}
+ .mtable{font-size:15px}
+ .mtable thead td{width:46%}
+ .mtable th,.mtable td{padding-inline:4px}.mtable tbody th{padding-left:0}
+ .minfos{grid-template-columns:1fr;gap:2px}.minfos dd{margin-bottom:10px}
+}

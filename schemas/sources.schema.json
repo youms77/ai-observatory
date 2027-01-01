@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sources.schema.json",
+  "title": "Registre des sources",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      }
+    ],
+    "required": [
+      "nom",
+      "url",
+      "type",
+      "mode_collecte",
+      "frequence"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": true,
+      "historique": true,
+      "prevu": true,
+      "nom": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "type": {
+        "enum": [
+          "editeur",
+          "mesure_independante",
+          "statistique_publique",
+          "recherche",
+          "enquete",
+          "donnees"
+        ]
+      },
+      "mode_collecte": {
+        "enum": [
+          "RSS",
+          "API",
+          "page",
+          "CSV"
+        ]
+      },
+      "frequence": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "derniere_verification": {
+        "$ref": "commun.schema.json#/$defs/date"
+      },
+      "etat": {
+        "enum": [
+          "accessible",
+          "partiel",
+          "refuse"
+        ]
+      },
+      "remarque": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      }
+    },
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "statut": {
+          "const": "publie"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "derniere_verification",
+        "etat"
+      ]
+    }
+  }
+}

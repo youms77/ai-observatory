@@ -1,0 +1,29 @@
+# Secrets : jamais dans le dépôt
+.env
+.env.*
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Se refabrique avec : python build.py
+dist/
+
+# Journaux des essais (ceux des vraies exécutions sont gardés)
+journal/essais/
+
+# Articles complets d'autres sites : gardés sur l'ordinateur, jamais rediffusés
+pilotage/sources/
+data/brut/*.html
+collecte/*
+!collecte/vues.json
+!collecte/etat.json
+
+# Anciennes maquettes
+pilotage/directions/
+pilotage/maquette-2/
+
+# Réglages personnels de Claude Code
+.claude/settings.local.json

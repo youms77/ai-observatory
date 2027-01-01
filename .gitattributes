@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Fichiers téléchargés : conservés tels quels
+data/brut/** -text
+*.jpg binary

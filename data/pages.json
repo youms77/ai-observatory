@@ -1,0 +1,143 @@
+[
+  {
+    "id": "semaine",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "ordre": 1,
+    "nom": "This week",
+    "question": "What changed, and what should I read first?",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ]
+  },
+  {
+    "id": "socle",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "ordre": 2,
+    "nom": "Basics",
+    "question": "What do I need to know to understand AI?",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ],
+    "titre": "The ideas behind the AI news"
+  },
+  {
+    "id": "modeles",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "ordre": 3,
+    "nom": "Models",
+    "question": "Which models exist, and what changes from one version to the next?",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ]
+  },
+  {
+    "id": "agents",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "ordre": 4,
+    "nom": "AI agents",
+    "question": "What can agents do today, and where do they fail?",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ]
+  },
+  {
+    "id": "monde",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "ordre": 5,
+    "nom": "AI around the world",
+    "question": "How is AI spread across the world?",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ]
+  },
+  {
+    "id": "test",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "ordre": 6,
+    "nom": "My quiz",
+    "question": "What do I remember?",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ]
+  },
+  {
+    "id": "sources",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "ordre": 7,
+    "nom": "Sources and method",
+    "question": "Where does the information come from, and is it up to date?",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+"""Garde le texte d'une source ouverte dans collecte/lectures/ (jamais envoyé sur GitHub).
+
+Exemples :
+    python -m agents --lire https://deepmind.google/blog/...
+    python -m agents --lire https://openai.com/index/... --depuis page.txt     texte copié depuis le navigateur
+"""
+import hashlib
+import html
+import re
+import urllib.parse
+from pathlib import Path
+
+from .collecte import DOSSIER, adresse, sources
+from .config import charger
+from .reseau import Refus, Reseau
+
+
+def fichier(url, dossier=DOSSIER):
+    """Un fichier par adresse : le contrôle des chiffres retrouve ainsi la lecture de chaque source."""
+    cle = adresse(url)
+    return dossier / "lectures" / f"{re.sub(r'[^a-z0-9]+', '-', cle.lower())[:60].strip('-')}-{hashlib.sha256(cle.encode()).hexdigest()[:6]}.txt"
+
+
+def en_texte(page):
+    page = re.sub(r"(?is)<(script|style|noscript|svg|nav|footer)\b.*?</\1>", " ", page)
+    page = re.sub(r"(?i)<(br|/p|/h\d|/li|/tr|/div)\b[^>]*>", "\n", page)
+    page = html.unescape(re.sub(r"<[^>]+>", " ", page))
+    return "\n".join(x for x in (re.sub(r"\s+", " ", ligne).strip() for ligne in page.split("\n")) if len(x) > 1)
+
+
+def hotes_permis():
+    """Sites que le script peut ouvrir : ceux dont agents/sources.toml dit lecture = "script"."""
+    return {h for s in sources().values() if s["lecture"] == "script"
+            for h in [urllib.parse.urlsplit(s["url"]).netloc, *s.get("hotes", [])]}
+
+
+def lire(url, depuis=None, dossier=DOSSIER):
+    if depuis:
+        texte = Path(depuis).read_text(encoding="utf-8")
+    else:
+        if urllib.parse.urlsplit(url).netloc not in hotes_permis():
+            raise Refus("ce site ne se lit pas par script : ouvrir la page dans le navigateur, puis --depuis")
+        texte = en_texte(Reseau(charger()["collecte"]).lire(url, hotes_permis()))
+    if len(texte) < 200:
+        raise Refus("moins de 200 caractères lus : la page n'a pas livré son texte")
+    f = fichier(url, dossier)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(texte, encoding="utf-8", newline="\n")
+    return f, len(texte)

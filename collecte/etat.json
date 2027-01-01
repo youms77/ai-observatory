@@ -1,0 +1,58 @@
+{
+  "openai": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "google-blog": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "google-deepmind": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "mistral": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "hugging-face": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "arxiv": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "our-world-in-data": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "eurostat": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "pew-research": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "ipsos": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "mcp": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "spotify-engineering": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "oxford-insights": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  },
+  "stanford-ai-index": {
+    "derniere_reussite": "2027-01-01",
+    "panne_depuis": null
+  }
+}

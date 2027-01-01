@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nouvelles.schema.json",
+  "title": "Nouveautés du fil",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      }
+    ],
+    "required": [
+      "titre",
+      "domaine",
+      "titre_court"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": true,
+      "historique": true,
+      "prevu": true,
+      "titre": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "domaine": {
+        "$ref": "commun.schema.json#/$defs/id"
+      },
+      "date_evenement": {
+        "$ref": "commun.schema.json#/$defs/date"
+      },
+      "date_collecte": {
+        "$ref": "commun.schema.json#/$defs/date"
+      },
+      "importance": {
+        "enum": [
+          "forte",
+          "moyenne",
+          "faible"
+        ]
+      },
+      "preuve": {
+        "enum": [
+          "confirme_tiers",
+          "annonce_editeur",
+          "non_confirme"
+        ]
+      },
+      "fiches_liees": {
+        "$ref": "commun.schema.json#/$defs/ids"
+      },
+      "modeles_lies": {
+        "$ref": "commun.schema.json#/$defs/ids"
+      },
+      "titre_court": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 36
+      },
+      "images": {
+        "description": "Deux photos dans la page (grande : carrousel ; seconde : sous le titre). Le schéma, facultatif, ne s'affiche que dans l'article",
+        "type": "object",
+        "required": [
+          "grande",
+          "seconde"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "grande": {
+            "$ref": "commun.schema.json#/$defs/photo"
+          },
+          "seconde": {
+            "$ref": "commun.schema.json#/$defs/photo"
+          },
+          "schema": {
+            "$ref": "commun.schema.json#/$defs/schema_dessine"
+          }
+        }
+      },
+      "resume": {
+        "description": "Le paragraphe affiché dans la page de la semaine",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 420
+      },
+      "article": {
+        "description": "Le détail, affiché au clic sur le titre : deux paragraphes, sans intertitre",
+        "type": "array",
+        "items": {
+          "$ref": "commun.schema.json#/$defs/texte"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "statut": {
+          "const": "publie"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "date_evenement",
+        "date_collecte",
+        "importance",
+        "preuve",
+        "fiches_liees",
+        "modeles_lies",
+        "images",
+        "resume",
+        "article"
+      ],
+      "properties": {
+        "sources": {
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

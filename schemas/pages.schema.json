@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pages.schema.json",
+  "title": "Les sept pages",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      }
+    ],
+    "required": [
+      "nom",
+      "question",
+      "ordre"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": true,
+      "historique": true,
+      "prevu": true,
+      "nom": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "question": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "ordre": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "titre": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      }
+    },
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "statut": {
+          "const": "publie"
+        }
+      }
+    },
+    "then": {
+      "required": []
+    }
+  }
+}

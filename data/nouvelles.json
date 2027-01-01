@@ -1,0 +1,357 @@
+[
+  {
+    "id": "eurostat-entreprises-2026",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "One in three EU companies now uses AI",
+    "titre_court": "AI in EU companies",
+    "domaine": "economie",
+    "date_evenement": "2026-12-15",
+    "date_collecte": "2027-01-01",
+    "importance": "forte",
+    "preuve": "confirme_tiers",
+    "fiches_liees": [
+      "carte-de-l-ia"
+    ],
+    "modeles_lies": [],
+    "sources": [
+      {
+        "titre": "1 in 3 EU businesses used AI in 2026 (Eurostat)",
+        "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+        "date_publication": "2026-12-15",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Dataset isoc_e_aits (Eurostat)",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+        "date_publication": "2026-12-15",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Written as a short article, with a second photo"
+      }
+    ],
+    "images": {
+      "grande": {
+        "fichier": "images/eurostat-entreprises-2026.jpg",
+        "alt": "Office towers lit up at night in a European business district",
+        "legende": "La Défense, the business district outside Paris, in 2011",
+        "cadrage": "50% 62%",
+        "auteur": "Dimitri Destugues",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Panorama_La_D%C3%A9fense.jpg"
+      },
+      "seconde": {
+        "fichier": "images/eurostat-entreprises-2026-2.jpg",
+        "alt": "Hands typing on a laptop at a wooden desk, next to a cup of coffee",
+        "legende": "Someone working on a laptop, in 2021",
+        "cadrage": "50% 55%",
+        "auteur": "Shixart1985",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Woman_working_on_her_laptop._External_hard_drive_plugged_into_the_laptop.jpg"
+      },
+      "schema": {
+        "genre": "carte_europe",
+        "titre": "Share of companies using AI in 2026, by country",
+        "alt": "Map of Europe. Use is highest in the north: 58.8% in Denmark and the Netherlands, 55.1% in Finland. It is lowest in the southeast: 12.0% in Romania and Albania.",
+        "donnees": {
+          "fichier_valeurs": "valeurs/entreprises-ia-2026.csv",
+          "etiquettes": [
+            {
+              "code": "DK",
+              "x": 412,
+              "y": 232
+            },
+            {
+              "code": "FI",
+              "x": 705,
+              "y": 120
+            },
+            {
+              "code": "FR",
+              "x": 424,
+              "y": 412
+            },
+            {
+              "code": "RO",
+              "x": 742,
+              "y": 362
+            }
+          ]
+        }
+      }
+    },
+    "resume": "In 2026, 32.5% of EU companies with at least 10 people used AI, up from 20% the year before. Big companies are far ahead of small ones, and the north of Europe is far ahead of the southeast. In Denmark and the Netherlands almost six companies in ten use it. In Romania it's about one in eight.",
+    "article": [
+      "Eurostat asks companies every year whether they use AI. In 2026, 32.5% of those with at least 10 people said yes, compared with 20.0% in 2025 and 13.5% in 2024. Size makes a big difference: 70.8% of companies with 250 people or more use it, but only 28.8% of those with 10 to 49. The two most common uses are analyzing text and making images, video or sound.",
+      "The gap between countries is just as wide. Denmark and the Netherlands lead with 58.8%, Finland follows with 55.1%, and Romania is last in the EU with 12.0%. Keep in mind that the survey counts every company that uses AI, so a firm with one small tool weighs as much as one that relies on AI every day. Eurostat also changed how it sorts businesses in 2026 and had to estimate a new figure for 2025 to compare the two years."
+    ]
+  },
+  {
+    "id": "gemini-helium-sortie",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Google launches Gemini Helium for high-volume work",
+    "titre_court": "Gemini Helium",
+    "domaine": "generatifs",
+    "date_evenement": "2026-12-18",
+    "date_collecte": "2027-01-01",
+    "importance": "moyenne",
+    "preuve": "confirme_tiers",
+    "fiches_liees": [
+      "rag"
+    ],
+    "modeles_lies": [
+      "gemini-helium"
+    ],
+    "sources": [
+      {
+        "titre": "Introducing Gemini Helium (Google)",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "date_publication": "2026-12-18",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Gemini Helium results (Artificial Analysis)",
+        "url": "https://artificialanalysis.ai/articles/gemini-helium",
+        "date_publication": "2026-12-18",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "AA-Omniscience test (Artificial Analysis)",
+        "url": "https://artificialanalysis.ai/evaluations/omniscience",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Written as a short article, with a second photo"
+      }
+    ],
+    "images": {
+      "grande": {
+        "fichier": "images/gemini-helium-sortie.jpg",
+        "alt": "Google sign in front of tall redwood trees",
+        "legende": "A Google sign in Mountain View, California, in 2022",
+        "cadrage": "50% 88%",
+        "auteur": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Mountain_View_(CA,_USA),_Charleston_Road,_Google-Schild_--_2022_--_2896.jpg"
+      },
+      "seconde": {
+        "fichier": "images/gemini-helium-sortie-2.jpg",
+        "alt": "Sundar Pichai standing alone on a large stage",
+        "legende": "Sundar Pichai, who runs Google, on stage in 2017",
+        "cadrage": "50% 55%",
+        "auteur": "Steven Zimmerman",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Sundar_Pichai_at_Google_IO_2017_Keynote.jpg"
+      },
+      "schema": {
+        "genre": "piles",
+        "titre": "What one test task costs, for two models with the same score",
+        "alt": "Two stacks of one-dollar coins. Gemini Helium: 3.80 dollars. Claude Opus 5.5: 11.99 dollars. Both models score 55.",
+        "donnees": {
+          "unite": "One coin is one dollar",
+          "piles": [
+            {
+              "nom": "Gemini Helium",
+              "valeur": 3.8,
+              "affiche": "$3.80",
+              "detail": "Score: 55"
+            },
+            {
+              "nom": "Claude Opus 5.5",
+              "valeur": 11.99,
+              "affiche": "$11.99",
+              "detail": "Score: 55"
+            }
+          ]
+        }
+      }
+    },
+    "resume": "Google has replaced Gemini 4 Hydrogen with a new model, Gemini Helium, and kept the same price. In tests by the firm Artificial Analysis, Helium scores as high as Claude Opus 5.5 and costs about a third as much per task. It has a weak spot, though: when it doesn't know something, it makes up an answer more often than Hydrogen did.",
+    "article": [
+      "Google released Gemini Helium on December 18. It is meant for companies that send a model a very large number of requests. It costs $1.50 per million tokens it reads and $7.50 per million it writes, the same as Hydrogen (a token is a piece of a word). Artificial Analysis, a firm that tests models, gives Helium 55 on its Intelligence Index, where Hydrogen had 50. Claude Opus 5.5 also has 55, but each test task costs $11.99 with Opus and $3.80 with Helium.",
+      "Helium is less careful than the model it replaces. Artificial Analysis looked at the questions each model failed to get right on a knowledge test. Helium gave a wrong answer to 18% of them when it could have said it didn't know. Hydrogen did that for 8%. Opus 5.5 does it far more often, at 50%. Google also says Helium makes coding cheaper, but those figures come from its own tests."
+    ]
+  },
+  {
+    "id": "claude-5-6-sortie",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Claude Opus 5.6 and Sonnet 5.6 arrive with strict filters",
+    "titre_court": "Claude Opus and Sonnet 5.6",
+    "domaine": "generatifs",
+    "date_evenement": "2026-12-21",
+    "date_collecte": "2027-01-01",
+    "importance": "moyenne",
+    "preuve": "annonce_editeur",
+    "fiches_liees": [
+      "evaluer-un-modele"
+    ],
+    "modeles_lies": [
+      "claude-opus-5-6"
+    ],
+    "sources": [
+      {
+        "titre": "Claude Opus 5.6 and Claude Sonnet 5.6 (Anthropic)",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "date_publication": "2026-12-21",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Written as a short article, with a second photo"
+      }
+    ],
+    "images": {
+      "grande": {
+        "fichier": "images/claude-5-6-sortie.jpg",
+        "alt": "Dario Amodei speaking on stage",
+        "legende": "Dario Amodei, who runs Anthropic, at a conference in 2023",
+        "cadrage": "50% 42%",
+        "auteur": "TechCrunch",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg"
+      },
+      "seconde": {
+        "fichier": "images/claude-5-6-sortie-2.jpg",
+        "alt": "A scientist in gloves and safety glasses working with glass flasks",
+        "legende": "A scientist at work in a laboratory of the National Eye Institute in the United States, in 2012",
+        "cadrage": "50% 40%",
+        "auteur": "National Eye Institute",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Laboratory_scientist_conducts_an_experiment_with_a_Rotary_evaporator.jpg"
+      },
+      "schema": {
+        "genre": "aiguillage",
+        "titre": "What happens to a request sent to Claude Opus 5.6",
+        "alt": "Most requests are answered by Opus 5.6. Some requests about biology, cybersecurity, cryptography and language model pretraining go to an earlier Claude model.",
+        "donnees": {
+          "garde": {
+            "entree": "Most requests",
+            "sortie": "Opus 5.6 answers"
+          },
+          "renvoi": {
+            "sortie": "An earlier Claude model answers"
+          },
+          "sujets": [
+            {
+              "nom": "Biology",
+              "icone": "biologie"
+            },
+            {
+              "nom": "Cybersecurity",
+              "icone": "cybersecurite"
+            },
+            {
+              "nom": "Cryptography",
+              "icone": "cryptographie"
+            },
+            {
+              "nom": "Pretraining of language models",
+              "icone": "calcul"
+            }
+          ],
+          "note": "Only some requests on these four topics are passed on."
+        }
+      }
+    },
+    "resume": "Anthropic has released two new models, Claude Opus 5.6 and Sonnet 5.6, at the same prices as the versions they replace. They come with strict filters. Some questions about biology, cybersecurity or cryptography now go to an older Claude model, and Anthropic admits this may get in the way of legitimate work.",
+    "article": [
+      "Opus 5.6 and Sonnet 5.6 came out on December 21. Opus costs $4 per million tokens it reads and $20 per million it writes. Sonnet costs $2 and $10, and it is now the model people get on Claude's free plan. Anthropic says both are clearly better than the 5.5 versions. Its evidence is a table it published itself, with some outside tests and some of its own, so independent results will tell us more.",
+      "The company held Opus 5.6 back until its protections were stronger. A filter now checks requests and passes some of those about biology, cybersecurity, cryptography and the pretraining of language models to an older Claude model. The user sees a message when that happens. Anthropic says it would rather start too strict and loosen the filters later. Until then, people doing honest research in these fields may run into them."
+    ]
+  },
+  {
+    "id": "gpt-6-3-astra-sortie",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "GPT-6.3 Astra",
+    "titre_court": "GPT-6.3 Astra",
+    "domaine": "generatifs",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ],
+    "prevu": {
+      "contenu": "What version 6.3 changes compared with the one before it.",
+      "source_envisagee": "OpenAI and Artificial Analysis",
+      "frequence": "Once"
+    }
+  },
+  {
+    "id": "wef-emploi-2027",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "World Economic Forum report on jobs",
+    "titre_court": "WEF report on jobs",
+    "domaine": "economie",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ],
+    "prevu": {
+      "contenu": "Where AI skills rank among the skills employers want.",
+      "source_envisagee": "World Economic Forum, read by hand",
+      "frequence": "Once"
+    }
+  }
+]

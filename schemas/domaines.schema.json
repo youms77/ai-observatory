@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "domaines.schema.json",
+  "title": "Domaines de la carte de l'IA",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      }
+    ],
+    "required": [
+      "nom",
+      "nom_court",
+      "position"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": true,
+      "historique": true,
+      "prevu": true,
+      "nom": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "nom_court": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+      },
+      "description": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "position": {
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "liens": {
+        "$ref": "commun.schema.json#/$defs/ids"
+      },
+      "image": {
+        "$ref": "commun.schema.json#/$defs/photo"
+      },
+      "presentation": {
+        "description": "Un paragraphe : ce qu'est le domaine, à quoi il sert, sa limite",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 620
+      }
+    },
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "statut": {
+          "const": "publie"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "description",
+        "liens",
+        "image",
+        "presentation"
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+/* Basics : barre des domaines, photo, présentation, notions dessinées */
+#page-socle .onglets{margin-top:16px;border-bottom:2px solid var(--line)}
+#page-socle .onglets ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 26px;position:relative}
+#page-socle .onglets a{display:block;padding:9px 0 8px;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;border-bottom:4px solid transparent}
+#page-socle .onglets a:hover{border-color:var(--r2)}
+#page-socle .onglets a[aria-current]{color:var(--ink);font-weight:800;border-color:var(--hi)}
+#page-socle .domaine{margin-top:24px}
+#page-socle .ouverture{border-radius:14px;overflow:hidden;height:clamp(220px,40vh,380px)}
+#page-socle .ouverture img{width:100%;height:100%;object-fit:cover}
+#page-socle .domaine>h2{font-size:clamp(30px,3.4vw,46px);margin-top:28px}
+#page-socle .presentation{font-size:19px;line-height:1.62;margin-top:12px;max-width:45em}
+.notions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(26px,3vw,44px);margin:44px 0 40px}
+.notion{scroll-margin:24px}
+.dessin{background:var(--panel);border-radius:12px;padding:14px 18px}
+.dessin svg{width:100%;height:auto;max-width:520px;margin:auto;font-family:inherit}
+.notion h3{font-size:25px;margin-top:18px}
+.notion p{margin-top:8px;max-width:36em}
+.notion a{font-weight:600}
+.fiche .entree{font-size:20px!important;line-height:1.55;font-weight:500}
+@media (min-width:761px){
+ .notion:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+ .notion:last-child:nth-child(odd) h3{margin-top:0}
+}
+@media (max-width:760px){
+ #page-socle .onglets{margin-inline:-20px}
+ #page-socle .onglets ul{flex-wrap:nowrap;overflow-x:auto;padding:0 20px;gap:0 22px;scrollbar-width:none}
+ #page-socle .ouverture{margin-inline:-20px;border-radius:0}
+ .notions{grid-template-columns:minmax(0,1fr);gap:40px}
+ .dessin{padding:10px}
+}

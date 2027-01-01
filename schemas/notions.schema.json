@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "notions.schema.json",
+  "title": "Notions à connaître dans chaque domaine : un dessin et deux ou trois phrases",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "commun.schema.json#/$defs/base"
+      }
+    ],
+    "required": [
+      "domaine",
+      "titre",
+      "texte",
+      "dessin"
+    ],
+    "properties": {
+      "id": true,
+      "statut": true,
+      "cree_le": true,
+      "maj_le": true,
+      "sources": {
+        "minItems": 1
+      },
+      "historique": true,
+      "prevu": true,
+      "domaine": {
+        "$ref": "commun.schema.json#/$defs/id"
+      },
+      "titre": {
+        "$ref": "commun.schema.json#/$defs/texte"
+      },
+      "texte": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 260
+      },
+      "fiche": {
+        "description": "Fiche complète, publiée ou prévue",
+        "$ref": "commun.schema.json#/$defs/id"
+      },
+      "dessin": {
+        "type": "object",
+        "required": [
+          "fichier",
+          "alt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "fichier": {
+            "type": "string",
+            "pattern": "^dessins/[a-z0-9-]+\\.svg$"
+          },
+          "alt": {
+            "$ref": "commun.schema.json#/$defs/texte"
+          }
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

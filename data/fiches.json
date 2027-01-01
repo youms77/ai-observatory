@@ -1,0 +1,1075 @@
+[
+  {
+    "id": "carte-de-l-ia",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "The AI map",
+    "domaine": "fondements",
+    "sources": [
+      {
+        "titre": "1 in 3 EU businesses used AI in 2026 (Eurostat)",
+        "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+        "date_publication": "2026-12-15",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      }
+    ],
+    "prerequis": [],
+    "fiches_liees": [
+      "rag",
+      "agent-et-limites"
+    ],
+    "resume": "AI is a group of related fields. This site sorts them into twelve, from the basics of learning to the effects on work. The split is our own choice, made so that you can see where a piece of news belongs.",
+    "sections": [
+      {
+        "titre": "Where everything starts",
+        "paragraphes": [
+          "Most of today’s AI rests on machine learning. A program is shown many examples and adjusts its own settings until its answers fit them. To build a spam filter, you give it thousands of messages already marked as spam or not, and it finds the patterns itself. Nobody writes the rules one by one.",
+          "A neural network is one way of doing this. It is a long chain of simple calculations with numbers that can be tuned, and training means tuning them. A model is what you get at the end, and you can then ask it about cases it has never seen. The Foundations field covers these ideas."
+        ]
+      },
+      {
+        "titre": "What the other fields do",
+        "paragraphes": [
+          "Some fields are named after the material they work on. Language deals with text and speech, and Vision with images, video and sensor readings. Generative models produce new content when asked, for example a paragraph or a picture. Predictive systems estimate a value from past data, such as tomorrow’s temperature.",
+          "Other fields are about action. An agent is a program built around a model that takes several steps and uses tools to reach a goal, like searching a calendar and then sending an invitation. Robotics connects AI to a machine that moves in the physical world.",
+          "The rest surrounds the models. Engineering turns a model into an application that people can use, while Computing and costs looks at the chips and electricity it needs. Testing, safety and law asks whether a system can be trusted."
+        ]
+      },
+      {
+        "titre": "Reading the links",
+        "paragraphes": [
+          "A line on the map means that two fields lean on each other. A chat assistant, for instance, is a generative model that works with language and is delivered through engineering. No official body fixes these twelve fields or their links, and another site could draw the map differently. A single product often belongs to several of them.",
+          "The last field, Economy and society, is where you find figures about use. Eurostat, the statistics office of the European Union, reports that 32.5% of EU companies with at least 10 people used AI in 2026. That number says how many companies use it, and nothing about how much or how well."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-carte-de-l-ia.jpg",
+      "alt": "Old world map drawn as two large circles",
+      "legende": "A wall map of the world by Samuel Dunn, 1794",
+      "cadrage": "50% 42%",
+      "auteur": "Thomas Kitchin",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:1794_Samuel_Dunn_Wall_Map_of_the_World_in_Hemispheres_-_Geographicus_-_World2-dunn-1794.jpg"
+    }
+  },
+  {
+    "id": "rag",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "RAG",
+    "domaine": "langage",
+    "sources": [
+      {
+        "titre": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al.)",
+        "url": "https://arxiv.org/abs/2005.11401",
+        "date_publication": "2020-05-22",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Building effective agents (Anthropic)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "date_publication": "2024-12-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "outils-et-mcp",
+      "fine-tuning"
+    ],
+    "resume": "RAG stands for retrieval-augmented generation. Before the model answers, a search step finds relevant passages in documents you chose and hands them over with the question. The model then writes from that text as well as from what it learned in training.",
+    "sections": [
+      {
+        "titre": "Why memory is not enough",
+        "paragraphes": [
+          "A language model is a program that writes by guessing the next word, again and again. What it knows was fixed during training. It has never read your company’s leave policy, and it cannot know what changed last week. Asked anyway, it may produce a confident answer that is wrong.",
+          "RAG gives it something to read first. Suppose an employee asks how many days of leave can be carried over. The system looks in the staff handbook, pulls out the paragraph about unused days, and sends it to the model along with the question."
+        ]
+      },
+      {
+        "titre": "How the right passage is found",
+        "paragraphes": [
+          "The search usually relies on embeddings. An embedding is a list of numbers that stands for a text, built so that texts with similar meanings get similar numbers. This is why a question about “holiday left over” can find a paragraph titled “unused annual leave”, even though the words differ.",
+          "The documents are prepared in advance. They are cut into passages, each passage gets its embedding, and the results are stored in an index, which is a catalogue made for this kind of search. When a question arrives, it gets an embedding too, and the closest passages are picked."
+        ]
+      },
+      {
+        "titre": "Where it came from and where it breaks",
+        "paragraphes": [
+          "Patrick Lewis and his coauthors described the method in 2020. Their system paired a text-writing model with a searchable index of Wikipedia. They reported good results on questions about any subject, and text that was more specific and factual than the same kind of model produced without search.",
+          "RAG lowers the risk of invented answers without removing it. If the search brings back the wrong passage, the model builds on the wrong text. An outdated document gives an outdated answer. The model can also misread a correct passage or mix it with what it remembers. Showing the passages used lets a reader check, and for an important decision someone should. It also helps to tell the model to say when the documents hold no answer."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "From question to answer",
+      "alt": "The five steps of retrieval-augmented generation",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Prepare the documents",
+            "detail": "Cut them into passages and give each one an embedding. This is done before any question."
+          },
+          {
+            "nom": "Read the question",
+            "detail": "The question gets its own embedding."
+          },
+          {
+            "nom": "Search",
+            "detail": "The passages whose numbers are closest to the question are picked."
+          },
+          {
+            "nom": "Hand over",
+            "detail": "The passages and the question go to the model together."
+          },
+          {
+            "nom": "Answer",
+            "detail": "The model writes a reply and can point to the passages it used."
+          }
+        ]
+      }
+    },
+    "image": {
+      "fichier": "images/fiche-rag.jpg",
+      "alt": "Open drawer of a wooden library card catalog",
+      "legende": "The card catalog of the Library of Congress in Washington",
+      "cadrage": "50% 50%",
+      "auteur": "Ted Eytan",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2011_Library_of_Congress_USA_5466788868_card_catalog.jpg"
+    }
+  },
+  {
+    "id": "agent-et-limites",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "What an agent is, and where it falls short",
+    "domaine": "agents",
+    "sources": [
+      {
+        "titre": "Building effective agents (Anthropic)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "date_publication": "2024-12-19",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "1,500+ PRs Later: Spotify’s Journey with Our Background Coding Agent (Spotify Engineering)",
+        "url": "https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1",
+        "date_publication": "2025-11-06",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "outils-et-mcp",
+      "securite-des-agents"
+    ],
+    "resume": "An agent is a system in which a language model chooses its own next step. You give it a goal, it picks a tool, looks at what came back and decides what to do then. That freedom suits open problems, and it also lets mistakes pile up.",
+    "sections": [
+      {
+        "titre": "Who chooses the next step",
+        "paragraphes": [
+          "A chatbot waits for you. You ask, it replies, and you decide what happens next. An agent carries on by itself. Asked to fix a bug, it might open files, change a line, run the tests, read the error and try again. A test here is a small program that checks whether the code does what it should.",
+          "Anthropic, which makes the Claude models, separates agents from workflows. In a workflow, the order of the steps is written in the code in advance, and the model fills in each one. In an agent, the model directs the process and the use of tools. A workflow that drafts a letter, checks it and translates it always goes in that order."
+        ]
+      },
+      {
+        "titre": "When one is worth it",
+        "paragraphes": [
+          "Anthropic’s advice is to start with the simplest thing that works and add complexity only when needed. Agents tend to cost more and take longer than a single request. They make sense when you cannot tell in advance how many steps a job will need, and when each step can be checked against something real, such as a test result.",
+          "Code is a good case for this reason. At Spotify, an agent takes instructions in plain English and prepares pull requests, which are proposed code changes that wait for approval. The company reported in November 2025 that more than 1,500 of them had been merged into its software."
+        ]
+      },
+      {
+        "titre": "Where agents fail",
+        "paragraphes": [
+          "Each step builds on the one before. If the agent misreads a file early on, later steps inherit the error, and the final result can look tidy while being wrong. Anthropic calls this risk compounding errors.",
+          "An agent can also loop on a problem it cannot solve, which spends time and money. A common guard is a stopping condition, for example a maximum number of attempts. It can act on a wrong guess too, so deleting data or sending a message should wait for a person’s approval.",
+          "Testing in a sandbox, a closed space where nothing real can be damaged, is the usual first step. Spotify’s engineers write that the output is unpredictable and needs new kinds of checks, and that they do not yet have all the answers."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-agent-et-limites.jpg",
+      "alt": "Small six-wheeled delivery robot on a street",
+      "legende": "A Starship delivery robot in Niittykumpu, Finland",
+      "cadrage": "50% 60%",
+      "auteur": "JIP",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Starship_food_delivery_robot_in_Niittykumpu.jpg"
+    }
+  },
+  {
+    "id": "outils-et-mcp",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Tools and MCP",
+    "domaine": "agents",
+    "sources": [
+      {
+        "titre": "What is the Model Context Protocol? (MCP documentation)",
+        "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Building effective agents (Anthropic)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "date_publication": "2024-12-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Photo added"
+      }
+    ],
+    "prerequis": [
+      "agent-et-limites"
+    ],
+    "fiches_liees": [
+      "agent-et-limites",
+      "rag",
+      "securite-des-agents"
+    ],
+    "resume": "A tool is a function that a model can ask a program to run, such as searching a database or sending an email. MCP, the Model Context Protocol, is an open standard for plugging such tools and data into AI applications.",
+    "sections": [
+      {
+        "titre": "How a model uses a tool",
+        "paragraphes": [
+          "On its own, a model only produces text. To check your calendar, it needs help from the program around it. That program tells the model which tools exist, what each one does and what information it needs. When the model wants one, it writes a request in a set format, for example “list the meetings on Tuesday”.",
+          "The program runs the request, not the model. It then gives the result back, and the model uses it to answer or to choose another step. Because the program sits in the middle, it can refuse a request or ask you to confirm first."
+        ]
+      },
+      {
+        "titre": "What MCP changes",
+        "paragraphes": [
+          "Without a shared standard, every application needs its own code for every service. A protocol is an agreed way for two programs to talk to each other. With MCP, a service is wrapped once in what is called a server, which offers its data and tools. An application that can connect to servers is called a client.",
+          "The official documentation compares MCP to a USB-C port, the same socket for many devices. It gives examples such as an assistant that reads your Google Calendar and Notion, or a company chatbot that queries several databases. It lists Claude, ChatGPT, Visual Studio Code and Cursor among the applications that support it."
+        ]
+      },
+      {
+        "titre": "What to watch out for",
+        "paragraphes": [
+          "A badly described tool gets misused. Anthropic recommends writing tool descriptions with the same care as the main instructions given to the model, with examples and limits, and then testing them on many inputs to see where the model goes wrong. In one of its coding projects, requiring full file paths stopped errors that appeared after the agent changed folders.",
+          "Connecting a tool also gives access. A server that can read your files can expose them, and one that can send messages can send the wrong one. Text that comes back from a tool, such as a web page, may contain instructions written to mislead the model. Connect only servers you trust, give them the narrowest rights that do the job, and keep a person’s approval for actions that cannot be undone."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "One tool call, step by step",
+      "alt": "The five steps of a tool call",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "List the tools",
+            "detail": "The application tells the model what it can use. With MCP, the list comes from the connected servers."
+          },
+          {
+            "nom": "Ask",
+            "detail": "The model writes a request naming a tool and the details it needs."
+          },
+          {
+            "nom": "Check",
+            "detail": "The application can allow it, refuse it or ask you."
+          },
+          {
+            "nom": "Run",
+            "detail": "The tool does the work and sends back a result."
+          },
+          {
+            "nom": "Continue",
+            "detail": "The model reads the result, then answers or asks for another tool."
+          }
+        ]
+      }
+    },
+    "image": {
+      "fichier": "images/fiche-outils-et-mcp.jpg",
+      "alt": "Pliers, wrenches and screwdrivers hanging on a board",
+      "legende": "Tools hanging on a workshop wall",
+      "cadrage": "50% 45%",
+      "auteur": "Shixart1985",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg"
+    }
+  },
+  {
+    "id": "fine-tuning",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Fine-tuning",
+    "domaine": "ingenierie",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ],
+    "prevu": {
+      "contenu": "Training a model further on examples of one task.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "rlhf",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "RLHF",
+    "domaine": "generatifs",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ],
+    "prevu": {
+      "contenu": "Adjusting a model with preferences given by people.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "evaluer-un-modele",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Testing a model",
+    "domaine": "evaluation",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ],
+    "prevu": {
+      "contenu": "How to choose a test, read a score and spot its traps.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "securite-des-agents",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Agent security",
+    "domaine": "evaluation",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Rewritten in English"
+      }
+    ],
+    "prevu": {
+      "contenu": "The risks of systems that act on their own, and how to protect against them.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "donnees-apprentissage",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Training data",
+    "domaine": "fondements",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "What a model learns from, and what happens when those examples are skewed.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "reseaux-de-neurones",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Neural networks",
+    "domaine": "fondements",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How many small calculations add up to a system that recognizes patterns.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "surapprentissage",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Overfitting",
+    "domaine": "fondements",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Why a model can shine on its own examples and fail on new ones.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "modeles-de-diffusion",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Diffusion models",
+    "domaine": "generatifs",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How a picture is built up from random noise.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "hallucinations",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Made-up answers",
+    "domaine": "generatifs",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Why a model can state false things with confidence.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "temperature",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Temperature and randomness",
+    "domaine": "generatifs",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Why the same question can get two different answers.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "tokens",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Tokens",
+    "domaine": "langage",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "The pieces of words that a model reads and writes.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "fenetre-de-contexte",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "The context window",
+    "domaine": "langage",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How much text a model can take into account at once.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "classification-images",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Recognizing images",
+    "domaine": "vision",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How a program learns to name what is in a photo.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "reconnaissance-vocale",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Speech recognition",
+    "domaine": "vision",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How spoken words become written text.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "reconnaissance-faciale",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Face recognition",
+    "domaine": "vision",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "What it can do, where it errs and why it is contested.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "regression-et-classification",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Regression and classification",
+    "domaine": "predictifs",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Predicting a number compared with predicting a category.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "score-de-credit",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Credit scoring",
+    "domaine": "predictifs",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How past repayments are used to judge a new request.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "derive-des-donnees",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Data drift",
+    "domaine": "predictifs",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Why predictions get worse when the world changes.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "memoire-des-agents",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Memory in agents",
+    "domaine": "agents",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How an agent keeps track of what it has already done.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "plusieurs-agents",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Several agents together",
+    "domaine": "agents",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Splitting a job between agents, and what it costs.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "robots-et-perception",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "How a robot sees",
+    "domaine": "robotique",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Turning camera and sensor readings into a picture of the room.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "apprentissage-par-renforcement",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Learning by trial and error",
+    "domaine": "robotique",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How rewards teach a machine which actions work.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "simulation",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Training in simulation",
+    "domaine": "robotique",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Practicing in a virtual world before touching the real one.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "ia-en-sante",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "AI in health",
+    "domaine": "scientifique",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Reading scans and records, with a doctor still responsible.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "ia-en-agriculture",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "AI in farming",
+    "domaine": "scientifique",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Spotting crop disease and estimating harvests.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "repliement-des-proteines",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Predicting protein shapes",
+    "domaine": "scientifique",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Why knowing the shape of a protein helps research.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "ecrire-un-prompt",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Writing a good prompt",
+    "domaine": "ingenierie",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Giving a model clear instructions and useful examples.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "surveiller-une-application",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Watching an application in use",
+    "domaine": "ingenierie",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "What to record once real people rely on it.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "puces-graphiques",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Graphics chips",
+    "domaine": "infrastructures",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Why chips made for images now train AI models.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "cout-d-une-requete",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "What one request costs",
+    "domaine": "infrastructures",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How the price of a question is worked out.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "energie-des-centres",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Energy and data centers",
+    "domaine": "infrastructures",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "The electricity and cooling that models need.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "biais-et-equite",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Bias and fairness",
+    "domaine": "evaluation",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "How to check whether a system treats groups differently.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "ia-et-emploi",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "AI and jobs",
+    "domaine": "economie",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "Which tasks change, and what the studies can and cannot show.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  },
+  {
+    "id": "droits-d-auteur",
+    "statut": "prevu",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "titre": "Copyright and training",
+    "domaine": "economie",
+    "sources": [],
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Created"
+      }
+    ],
+    "prevu": {
+      "contenu": "The dispute over the works used to train models.",
+      "source_envisagee": "Original papers and official documentation",
+      "frequence": "Reviewed every quarter"
+    }
+  }
+]

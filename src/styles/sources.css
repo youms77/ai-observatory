@@ -1,0 +1,7 @@
+#page-sources>section:not(.suite){max-width:980px;margin-top:52px}
+#page-sources section h2{font-size:27px;margin:0 0 14px}
+#page-sources section>p{max-width:44em}#page-sources section>p+p{margin-top:12px}
+.registre{list-style:none}
+.registre li{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:6px 32px;padding:15px 0;border-top:1px solid var(--line)}
+.registre a{font-weight:700;font-size:18px}.registre p{font-size:16px;line-height:1.5;color:var(--grey)}
+@media (max-width:760px){.registre li{grid-template-columns:1fr}}

@@ -1,0 +1,30 @@
+# Réglages des agents. Aucune clé ici : elle vient de la variable d'environnement ANTHROPIC_API_KEY.
+# [depense], [modeles] et [prix] ne servent pas encore : la mise à jour se fait dans Claude Code, avec l'abonnement.
+# Ils serviront le jour où l'API prendra le relais (lot 6 de passage-v2/PROMPT_V2.md).
+
+[depense]
+plafond_usd = 2.00          # par exécution ; valeur proposée, à revoir après la première semaine mesurée
+
+[modeles]                   # un modèle par rôle ; chacun doit avoir ses prix plus bas
+trieur = "claude-sonnet-5-6"
+redacteur = "claude-sonnet-5-6"
+verificateur = "claude-sonnet-5-6"
+
+# Dollars par million de tokens.
+# Source : https://platform.claude.com/docs/en/about-claude/pricing, lue le 2027-01-01
+[prix."claude-sonnet-5-6"]
+entree = 2.00
+sortie = 10.00
+cache_ecriture = 2.50       # cache de 5 minutes
+cache_lecture = 0.10
+
+[prix."claude-opus-5-6"]
+entree = 4.00
+sortie = 20.00
+cache_ecriture = 5.00
+cache_lecture = 0.20
+
+[collecte]
+agent_utilisateur = "ai-observatory-collector/2.0"   # nom générique, sans donnée personnelle
+pause_s = 3                 # entre deux requêtes vers le même site
+delai_max_s = 20            # au-delà, la source est notée en panne
