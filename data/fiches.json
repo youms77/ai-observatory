@@ -2329,23 +2329,83 @@
   },
   {
     "id": "ia-en-sante",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "AI in health",
     "domaine": "scientifique",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Confounding variables can degrade generalization performance of radiological deep learning models (Zech et al.)",
+        "url": "https://arxiv.org/abs/1807.00431",
+        "date_publication": "2018-07-02",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Scalable and accurate deep learning for electronic health records (Rajkomar et al.)",
+        "url": "https://arxiv.org/abs/1801.07860",
+        "date_publication": "2018-01-24",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Legal and Ethical Consideration in Artificial Intelligence in Healthcare: Who Takes Responsibility? (Naik et al.)",
+        "url": "https://www.frontiersin.org/journals/surgery/articles/10.3389/fsurg.2022.862322/full",
+        "date_publication": "2022-03-14",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia",
+      "classification-images"
+    ],
+    "fiches_liees": [
+      "derive-des-donnees",
+      "ia-en-agriculture"
+    ],
+    "resume": "Software can be trained to look for disease on an X-ray or to estimate from a patient's file what may happen next. A good score at one hospital does not show that it will work at another. The authors of a 2022 review argue that the hospitals and practitioners who use these tools remain responsible for them.",
+    "sections": [
+      {
+        "titre": "Reading an X-ray and a patient file",
+        "paragraphes": [
+          "A chest X-ray arrives and a program says whether it looks like pneumonia. The study described below built such programs with neural networks, software that learns patterns from many examples.",
+          "Written records can be used too. In 2018 Alvin Rajkomar and coauthors built models that read patient files, and validated their approach with the anonymized records of 216,221 adults hospitalized at two US university medical centers. The models estimated who might die in hospital or come back unplanned. The authors report that they did better than the traditional statistical methods, and they showed in a case study how a clinician could see which parts of a file weighed on a prediction."
+        ]
+      },
+      {
+        "titre": "When the hospital changes",
+        "paragraphes": [
+          "John Zech and coauthors trained pneumonia detectors on chest X-rays and tested them on images from other hospital systems. In three of five comparisons, the results were clearly worse outside. Their study used 158,323 X-rays from three sources.",
+          "The programs could also tell with very high accuracy which hospital system an image came from, and they adjusted their answers to it. So part of a good score may come from clues about where the picture was taken, on top of signs of disease. The authors concluded that a tool should be checked across a variety of hospitals before it helps with real diagnoses."
+        ]
+      },
+      {
+        "titre": "Who answers for the decision",
+        "paragraphes": [
+          "Nithesh Naik and coauthors reviewed the legal and ethical questions in 2022. They warn that people may accept the advice of a decision tool without questioning its limits. They also note that much clinical research data comes from selected groups of patients, so a program can fail more often for people who are missing from it.",
+          "In their view, practitioners and hospitals need training to use these systems and carry the final responsibility for their use. The tools should help with decisions about treatment and leave people in charge of them."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-ia-en-sante.jpg",
+      "alt": "Black and white X-ray of a human chest showing the ribs, lungs and spine",
+      "legende": "A chest X-ray",
+      "cadrage": "50% 50%",
+      "auteur": "Nevit Dilmen (talk)",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Chest_X-ray_1300275.JPG"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Reading scans and records, with a doctor still responsible.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "ia-en-agriculture",

@@ -16,13 +16,14 @@
 | fiches-3 | 4 fiches et 4 questions publiées ; deux fiches corrigées une fois |
 | fiches-4 | 4 fiches et 4 questions publiées, acceptées du premier coup |
 | fiches-5 | 3 fiches et 4 questions publiées ; `plusieurs-agents` reste « Planned » |
+| fiches-6 | 4 fiches et 4 questions publiées ; la fiche santé corrigée une fois |
 
 **Test du vérificateur :** réussi du premier coup, cinq erreurs trouvées sur cinq (nombre, date, nom, cause inventée, affirmation d'éditeur).
 **Consommation du pilote :** rédacteur 69 000 tokens, chaque passage du vérificateur 30 000. Soit environ 130 000 par lot de deux fiches.
 
 ## Restés « Planned »
 - `plusieurs-agents` (fiches-5) : refusée à la deuxième relecture pour un détail, le nombre d'institutions des auteurs d'une étude. Le texte corrigé attend dans `collecte/lots/fiches-5/brouillon.json` ; une relecture de plus suffirait.
-Voir « Pas maintenant » dans `plan-completion.md`.
+- Voir « Pas maintenant » dans `plan-completion.md`.
 
 ## Décisions à relire
 - Google a déplacé la documentation de Gemini de `ai.google.dev` vers `aistudio.google.com`. Sa licence ne s'affiche pas dans la page lue par script : le site n'est pas ajouté à `agents/config.toml`. Ces pages se lisent une à une dans le navigateur.
