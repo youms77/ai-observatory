@@ -19,7 +19,7 @@ La branche `completer` n'est jamais mise en ligne : seul `main` l'est.
 2. À son retour : `python -m agents --preparer --lot <lot>`. Regarde chaque photo.
 3. Lance le sous-agent `verificateur` avec le seul chemin `collecte/lots/<lot>/a_verifier.json`. Enregistre sa réponse telle quelle dans `collecte/lots/<lot>/verification.json`. N'écris jamais un verdict toi-même.
 4. Un écart : corrige, prépare et fais vérifier à nouveau, deux fois au plus. Ensuite l'élément reste « Planned ».
-5. `python -m agents --publier --lot <lot>`, `python build.py`, `python -m unittest discover tests`, puis un commit : « Lot <lot> ».
+5. `python -m agents --publier --lot <lot>`, la traduction (`agents/consignes/traducteur.md`), `python build.py`, `python -m unittest discover tests`, puis un commit : « Lot <lot> ».
 
 ## Un lot de code ou de données
 Fais-le toi-même : `quiz-et-sources`, `monde-1`, `monde-2`, et l'affichage de `agents` et `modeles`.
@@ -50,4 +50,4 @@ Fais-le toi-même : `quiz-et-sources`, `monde-1`, `monde-2`, et l'affichage de `
 5. Ouvre la page construite dans le navigateur intégré. Rends compte en quinze lignes au plus : ce qui est prêt, ce qui manque, trois à cinq pages à regarder en priorité, les décisions à relire. Demande un seul accord : publier.
 
 ## « Publie »
-`git switch main`, `git pull --ff-only`, `git merge completer`, `python build.py`, tests, contrôle qu'aucune clé ni donnée personnelle ne part, `git push`. Suis la mise en ligne avec `gh run watch`, puis vérifie le site.
+`git switch main`, `git pull --ff-only`, `git merge completer`, `python langues.py` (0 texte à traduire), `python build.py`, tests, contrôle qu'aucune clé ni donnée personnelle ne part, `git push`. Suis la mise en ligne avec `gh run watch`, puis vérifie le site.

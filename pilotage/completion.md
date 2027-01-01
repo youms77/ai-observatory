@@ -15,7 +15,7 @@
 | fiches-2 | 4 fiches et 4 questions publiées ; une fiche corrigée une fois |
 | fiches-3 | 4 fiches et 4 questions publiées ; deux fiches corrigées une fois |
 | fiches-4 | 4 fiches et 4 questions publiées, acceptées du premier coup |
-| fiches-5 | 3 fiches et 4 questions publiées ; `plusieurs-agents` reste « Planned » |
+| fiches-5 | 4 fiches et 4 questions publiées ; `plusieurs-agents` acceptée à la troisième lecture |
 | fiches-6 | 4 fiches et 4 questions publiées ; la fiche santé corrigée une fois |
 | fiches-7 | 4 fiches et 4 questions publiées ; trois fiches corrigées une fois |
 | fiches-8 | 4 fiches et 4 questions publiées ; deux fiches et une question corrigées une fois |
@@ -26,10 +26,12 @@
 **Contrôle final :** un vérificateur neuf a relu deux fiches, une mesure et un bloc déjà publiés, sans trouver d'écart. Les 8 pages et toutes les fiches ont été parcourues à 1280 et 360 px.
 
 ## Restés « Planned »
-- `plusieurs-agents` (fiches-5) : refusée à la deuxième relecture pour un détail, le nombre d'institutions des auteurs d'une étude. Le texte corrigé attend dans `collecte/lots/fiches-5/brouillon.json` ; une relecture de plus suffirait.
-- Voir « Pas maintenant » dans `plan-completion.md`.
+Aucun. Deux cartes ont été retirées, avec leur raison, dans « Pas maintenant » de `plan-completion.md`.
 
 ## Décisions à relire
+- Bleu des liens et du menu plus foncé, à l'essai. Pour revenir : `--accent:#1b4fc4` dans `src/styles/00-base.css`.
+- Comparaison par tâche : votes d'internautes sur Arena. C'est une préférence, pas une mesure d'exactitude, et le texte le dit.
+- GPT-6.3 Astra : première version refusée deux fois (annonces d'OpenAI non attribuées), acceptée à la troisième lecture.
 - Google a déplacé la documentation de Gemini de `ai.google.dev` vers `aistudio.google.com`. Sa licence ne s'affiche pas dans la page lue par script : le site n'est pas ajouté à `agents/config.toml`. Ces pages se lisent une à une dans le navigateur.
 - Quiz : une question manquée revient après 3 jours, puis 21. Les 20 dernières notes sont gardées.
 

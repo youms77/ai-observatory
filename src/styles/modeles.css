@@ -44,5 +44,6 @@
 .familles{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px;margin-top:26px}
 .famille h3{font-size:20px;margin-bottom:10px}
 .famille .mbarre{grid-template-columns:32px minmax(0,1fr) 58px 92px}
+[lang=fr] .famille .mbarre{grid-template-columns:32px minmax(0,1fr) 58px 126px}
 .famille .lu{color:var(--grey);font-size:15px;text-align:right;white-space:nowrap}
 @media (max-width:760px){.familles{grid-template-columns:1fr}}

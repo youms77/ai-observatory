@@ -41,12 +41,14 @@ Dire « complète le site » vaut accord pour ceux-ci, et seulement ceux-ci :
 Les schémas peuvent recevoir les champs que ces affichages exigent. Rien d'existant n'est retiré.
 
 ## Pas maintenant
-| Élément | Raison |
+Réglé le 2027-01-01 : plus aucun élément « Planned ».
+
+| Élément | Suite |
 |---|---|
-| The month in review | Il faut un mois de nouveautés |
-| Comparison by task | Artificial Analysis se lit à la main |
-| World Economic Forum report | Le site refuse les robots |
-| GPT-6.3 Astra, en nouveauté | Annonce du 11 décembre, déjà traitée dans Models |
+| GPT-6.3 Astra, en nouveauté | Publié |
+| Comparison by task | Publié avec le jeu de données ouvert d'Arena (CC BY 4.0) |
+| World Economic Forum report | Carte retirée. Le site refuse les robots ; à traiter si l'utilisateur colle le texte de la page |
+| The month in review | Carte retirée. À proposer après un mois de nouveautés |
 
 ## Retiré : l'analyse spatiale
 Décision de l'utilisateur, 2027-01-01. Un indice de Moran dépend entièrement de la matrice de voisinage. Pour l'IA, la contiguïté entre pays n'est pas le bon voisinage : les liens passent par la recherche commune, les puces, les entreprises, la langue. Sans matrice construite et justifiée pour l'IA, le résultat serait faux ou ne montrerait que les écarts de richesse entre régions. Ne pas la réintroduire sans son accord.

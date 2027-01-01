@@ -1,10 +1,10 @@
 # Observatoire de l'IA : règles du projet
 
 Site statique public de veille sur l'IA, mis à jour chaque semaine dans Claude Code. Trois espaces : le socle, le fil, la mesure.
-État d'avancement et décisions : `pilotage/etat.md`. Le code, les schémas et le pilotage sont en français ; **ce que lit le visiteur est en anglais**.
+État d'avancement et décisions : `pilotage/etat.md`. Le code, les schémas et le pilotage sont en français ; **ce que lit le visiteur est en anglais, avec une version française**.
 
 ## Construire
-- `python build.py` valide `data/` avec `schemas/`, puis écrit `dist/` : `index.html` et ses photos. `--verifier` valide sans écrire.
+- `python build.py` valide `data/` avec `schemas/`, puis écrit `dist/` : `index.html` (anglais), `fr/index.html` (français) et les photos. Une traduction manquante arrête la construction. `--verifier` valide sans écrire.
 - Python 3.12 ou plus récent, avec `jsonschema`. Ni React, ni serveur, ni base de données.
 - Polices : Google Fonts. Bibliothèques : cdnjs ou jsDelivr (`/npm/`). Aucun autre appel extérieur.
 
@@ -17,7 +17,9 @@ Site statique public de veille sur l'IA, mis à jour chaque semaine dans Claude 
 - **Dépôt public :** aucune clé, aucune donnée personnelle, aucun article recopié d'un autre site.
 
 ## Langue et ton
-- L'application s'écrit d'abord en anglais (`LANGUE` dans `build.py`). Une fois finie, elle sera traduite en français, avec les mêmes identifiants.
+- Tout s'écrit d'abord en anglais dans `data/`, puis se traduit : `python langues.py --a-traduire`, remplir `collecte/a_traduire.json` selon `agents/consignes/traducteur.md`, `python langues.py --integrer`. Traductions : `data/fr/` et `src/fr.json`. La clé est la phrase anglaise : la modifier remet le texte à traduire.
+- Titres français nominaux, jamais une question ni « Ce que… », « Pourquoi… », « Comment… » (consigne de l'utilisateur).
+- Un libellé d'interface passe toujours par `dit("English text", valeur)`, avec `{0}` pour la valeur.
 - Avant d'écrire un texte affiché : appliquer le skill Humanizer (`outils/regles/humanizer.md`). Phrases ordinaires, verbes simples, ni formule de fin, ni « not X but Y », ni triade, ni tiret.
 - Ne jamais dicter au visiteur son temps : aucune durée, aucun programme de séance, aucun temps de lecture.
 
@@ -47,7 +49,7 @@ Site statique public de veille sur l'IA, mis à jour chaque semaine dans Claude 
 
 ## Système visuel
 Base : `src/styles/00-base.css`. L'esprit est celui d'un site d'information, jamais d'un tableau de bord.
-- **Couleurs** (variables CSS) : `--nav` bleu nuit, `--accent` bleu des liens et du menu, `--hi` jaune (un seul accent : ce qui est actif ou compte), `--ink` texte, `--grey` secondaire, `--panel` fond de figure, `--line` filets, `--r1` à `--r5` rampe de données (clair = faible), `--vide` sans données. Aucune autre couleur, sauf dans les photos.
+- **Couleurs** (variables CSS) : `--nav` bleu nuit, `--accent` bleu des liens et du menu (plus foncé à l'essai depuis le 2027-01-01), `--hi` jaune (un seul accent : ce qui est actif ou compte), `--ink` texte, `--grey` secondaire, `--panel` fond de figure, `--line` filets, `--r1` à `--r5` rampe de données (clair = faible), `--vide` sans données. Aucune autre couleur, sauf dans les photos.
 - **Police** : Libre Franklin. Titres 800, serrés ; texte 17 à 19 px ; 15 px au moins pour les lignes secondaires.
 - **Barre latérale** : capsule blanche détachée du bord, icônes et texte bleus, page ouverte en jaune, rétractable (choix de l'utilisateur, 2027-01-01).
 - **Photos** : 680 px au plus sous un titre, 16/9. Aucun crédit dessus. Le carrousel de l'accueil occupe environ 80 % de l'écran.
@@ -60,6 +62,6 @@ Base : `src/styles/00-base.css`. L'esprit est celui d'un site d'information, jam
 ## Écrire une page
 - Un fichier `src/pages/<id>.js` inscrit `PAGES.<id> = { html: () => "…", pret(zone) {…} }` et, s'il y a un détail, `DETAILS.<fichier> = x => "…"`. La page reçoit `id="page-<id>"`. Styles propres dans `src/styles/<id>.css`, toujours préfixés par `#page-<id>` ou une classe propre.
 - Tous les fichiers partagent une seule portée : entourer les constantes propres à une page de `{ }`. Exemple complet : `src/pages/semaine.js`.
-- Outils disponibles (`00-outils.js`, `20-carte-ia.js`) : `D` (données), `$`, `$$`, `ech`, `jour`, `par(fichier, id)`, `publies(f)`, `prevus(f)`, `blocsPrevus(page)`, `nom(x)`, `photo(p)`, `figure(schema)`, `ligneSources(x, lies)`, `suite(xs, titre)`, `trait`, `garde`, `carteIA(zone, options)`.
+- Outils disponibles (`00-outils.js`, `20-carte-ia.js`) : `D` (données), `$`, `$$`, `ech`, `jour`, `par(fichier, id)`, `publies(f)`, `prevus(f)`, `blocsPrevus(page)`, `nom(x)`, `photo(p)`, `figure(schema)`, `ligneSources(x, lies)`, `suite(xs, titre)`, `trait`, `garde`, `dit(texte, …)`, `FR`, `LOCALE`, `pourcent(v)`, `carteIA(zone, options)`.
 - Un lien `#identifiant` d'une nouveauté, d'une fiche ou d'un modèle ouvre son détail.
 - Photos libres : `python -I outils/photo_commons.py 1920 <dossier> "Titre exact sur Commons.jpg|nom"` ; lecture d'une page web enregistrée : `python -I outils/texte.py fichier.html 0 20000`.

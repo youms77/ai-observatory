@@ -12,9 +12,10 @@
 - **Relecture demandée** pour la première semaine réelle (lot 3). Retirer cette ligne ensuite.
 - Collecte du 2027-01-01 : 20 sujets en attente de tri dans `collecte/sujets.json`, sur l'ordinateur seulement.
 - **Site complété sur la branche `completer`, pas encore en ligne.** L'utilisateur relit, puis dit « publie » : suivre la fin de `.claude/skills/complete-le-site/SKILL.md`. Bilan et décisions à relire : `pilotage/completion.md`.
-- Restent « Planned » : la fiche `plusieurs-agents` (brouillon corrigé, à relire une dernière fois) et quatre éléments remis à plus tard dans `pilotage/plan-completion.md`.
+- Plus aucun élément « Planned ». Deux cartes retirées : rapport du Forum économique mondial, bilan du mois (raisons dans `pilotage/plan-completion.md`).
+- Site en anglais et en français (`langues.py`, `data/fr/`, `src/fr.json`). Bleu plus foncé à l'essai : commit `811371c`.
+- À la première mise à jour : Gemini 4 Carbon (Google) figure dans le classement Arena mais pas dans la page Models ; vérifier.
 - Tri : l'utilisateur choisit lui-même ce qu'il garde, au ressenti. Proposer varié, ne pas deviner son métier.
-- Traduction française après les retours sur l'anglais.
 
 ## Lots de la V2
 | Lot | Résultat | État |
@@ -23,6 +24,7 @@
 | 1 | Collecte et doublons | Fait : 20 sujets, puis 0 à la seconde exécution |
 | 2 | Procédure « mets à jour », publication contrôlée, site en ligne | Fait, pas encore essayée sur une vraie semaine |
 | Compléter | 33 fiches et leurs questions, 6 mesures, page AI agents, page Models, quiz qui se souvient, état des sources | Fait sur `completer`, à publier |
+| Français | Version française complète, bouton de langue, traduction contrôlée à chaque construction | Fait sur `completer`, à publier |
 | 3 à 6 | Voir `passage-v2/PROMPT_V2.md` | À faire |
 
 **Décisions de la V2 (2027-01-01)**
@@ -38,6 +40,9 @@
 | Dix sujets par semaine au plus | Demande de l'utilisateur, qui en garde quelques-uns |
 | Photos en fichiers à part dans `dist/images/` | La page de 6 Mo aurait grossi chaque semaine |
 | La vérification porte sur l'empreinte du texte exact | Un texte retouché après coup ne peut pas passer |
+
+| La traduction a pour clé la phrase anglaise | Un texte modifié redevient « à traduire » : le français ne peut pas rester en retard |
+| Titres français nominaux, style sobre | Consignes de rédaction de l'utilisateur : `agents/consignes/traducteur.md` |
 
 ## Lots de la V1
 | Lot | Résultat | Exécutant | État |

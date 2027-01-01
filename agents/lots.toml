@@ -57,9 +57,9 @@ blocs = ["echecs-documentes", "securite", "adoption", "comparaison-outils"]
 titre = "La page Models"
 blocs = ["modeles-ouverts", "evolution-des-prix"]
 
-# Hors des lots, avec la raison
+# Traités hors des lots
 [hors-lots]
-titre = "Pas maintenant"
-blocs = ["bilan-mensuel", "comparaison-par-tache"]
-nouvelles = ["gpt-6-3-astra-sortie", "wef-emploi-2027"]
-raisons = { bilan-mensuel = "il faut un mois de nouveautés", comparaison-par-tache = "Artificial Analysis se lit à la main", gpt-6-3-astra-sortie = "annonce du 11 décembre, déjà traitée dans Models", wef-emploi-2027 = "le site refuse les robots : lecture à la main" }
+titre = "Traités à part"
+blocs = ["comparaison-par-tache"]
+nouvelles = ["gpt-6-3-astra-sortie"]
+raisons = { comparaison-par-tache = "publiée le 2027-01-01 avec les votes d'Arena", gpt-6-3-astra-sortie = "publiée le 2027-01-01" }
