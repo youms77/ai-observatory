@@ -10,7 +10,7 @@ Site statique public de veille sur l'IA, mis à jour chaque semaine dans Claude 
 
 ## Mettre à jour
 - **« Mets à jour » = suivre `.claude/skills/mets-a-jour/SKILL.md`, du début à la mise en ligne.**
-- **« Complète le site » = suivre `.claude/skills/complete-le-site/SKILL.md`** : remplit les éléments « Planned » sur la branche `completer`, sans rien mettre en ligne avant le « publie » de l'utilisateur.
+- **« Lance le plan » ou « complète le site » = suivre `.claude/skills/complete-le-site/SKILL.md`** : remplit les éléments « Planned » sur la branche `completer`, sans rien mettre en ligne avant le « publie » de l'utilisateur.
 - Outils : `python -m agents --help`. Tests : `python -m unittest discover tests`. Consignes des rôles : `agents/consignes/`. Sources : `agents/sources.toml`.
 - Ne jamais écrire une nouveauté directement dans `data/` : passer par `--preparer`, le sous-agent `verificateur`, puis `--publier`.
 - Un envoi sur `main` met le site public en ligne : https://youms77.github.io/ai-observatory/

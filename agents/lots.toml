@@ -46,8 +46,8 @@ titre = "Nouvelles mesures sur la carte"
 indicateurs = ["recherche-par-habitant", "investissement", "energie", "usage-entreprises"]
 
 [monde-2]
-titre = "Statistique spatiale et deux mesures à confirmer"
-indicateurs = ["analyse-spatiale", "preparation-etats", "opinion-publique"]
+titre = "Deux mesures à confirmer"
+indicateurs = ["preparation-etats", "opinion-publique"]
 
 [agents]
 titre = "La page AI agents"

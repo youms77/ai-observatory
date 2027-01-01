@@ -32,6 +32,7 @@
 | Articles complets, maquettes et `dist/` hors du dépôt | Droits d'auteur ; `dist/` se refabrique |
 | Commits avec l'adresse masquée de GitHub | Dépôt public |
 | Page « My archive » : sujets gardés par semaine, suppression possible, toute la semaine par défaut | Demande de l'utilisateur ; remplace « Past weeks » |
+| Pas d'indice de Moran ni de carte LISA | Demande de l'utilisateur : aucune matrice de voisinage propre à l'IA |
 | Dix sujets par semaine au plus | Demande de l'utilisateur, qui en garde quelques-uns |
 | Photos en fichiers à part dans `dist/images/` | La page de 6 Mo aurait grossi chaque semaine |
 | La vérification porte sur l'empreinte du texte exact | Un texte retouché après coup ne peut pas passer |

@@ -1,6 +1,6 @@
 ---
 name: complete-le-site
-description: Remplit tous les éléments encore « Planned » de l'AI Observatory, lot par lot, avec des sous-agents, sans solliciter l'utilisateur avant le contrôle final. À utiliser quand il dit « complète le site », « remplis le site », « termine l'application », ou « continue » pendant ce travail ; et pour « publie » à la fin.
+description: Remplit tous les éléments encore « Planned » de l'AI Observatory, lot par lot, avec des sous-agents, sans solliciter l'utilisateur avant le contrôle final. À utiliser quand il dit « lance le plan », « complète le site », « remplis le site », « termine l'application », ou « continue » pendant ce travail ; et pour « publie » à la fin.
 ---
 
 # Compléter le site

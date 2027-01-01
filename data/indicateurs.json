@@ -218,26 +218,5 @@
       "source_envisagee": "To be chosen",
       "frequence": "Every year"
     }
-  },
-  {
-    "id": "analyse-spatiale",
-    "statut": "prevu",
-    "cree_le": "2027-01-01",
-    "maj_le": "2027-01-01",
-    "nom": "Spatial analysis",
-    "question": "Do neighboring countries look alike?",
-    "representation": "carte_lisa",
-    "sources": [],
-    "historique": [
-      {
-        "date": "2027-01-01",
-        "changement": "Created"
-      }
-    ],
-    "prevu": {
-      "contenu": "Moran's index and a map of local clusters, computed from one indicator at a time.",
-      "source_envisagee": "Computed in Python from the data on this page",
-      "frequence": "With the second version"
-    }
   }
 ]
