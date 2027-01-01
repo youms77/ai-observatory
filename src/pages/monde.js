@@ -1,7 +1,9 @@
-// AI around the world : planisphère (Equal Earth), un indicateur à la fois
+// AI around the world : un indicateur à la fois, sur une carte colorée, avec des cercles, en barres ou en points.
+// Le champ « affichage » d'un indicateur porte ses seuils, son unité et ses phrases ; sans lui, ce sont ceux de l'usage de l'IA générative.
 {
-  const SEUILS = [10, 15, 25, 35], CLASSES = ["Under 10%", "10 to 15%", "15 to 25%", "25 to 35%", "35% and over"];
-  const classe = v => SEUILS.filter(s => v >= s).length + 1;
+  const DEFAUT = { seuils: [10, 15, 25, 35], classes: ["Under 10%", "10 to 15%", "15 to 25%", "25 to 35%", "35% and over"], apres: "%", phrase: "of people aged 15 to 64 used generative AI.", ensemble: "economies", colonne: "Share",
+    egalite: "It may be a regional average." };
+  const nombre = (v, a) => (a.avant ?? "") + (+v).toLocaleString("en-US", { maximumFractionDigits: a.decimales ?? 1, minimumFractionDigits: a.decimales ?? 0 }) + (a.apres ?? "");
   const ordinal = n => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
   const pct = v => (+v >= 1 ? (+v).toFixed(1) : +v >= .01 ? (+v).toFixed(2) : "under 0.01") + "%";
   const milliers = n => (+n).toLocaleString("en-US");
@@ -13,19 +15,47 @@
 ${suite(prevus("indicateurs"), "Other measures to come")}`,
   pret(zone) {
     const boutons = $$(".choix button", zone);
-    const montre = id => { choix = id; boutons.forEach(b => b.setAttribute("aria-pressed", b.dataset.i === id)); dessine($("#vue", zone), par("indicateurs", id)); };
+    const montre = id => { choix = id; boutons.forEach(b => b.setAttribute("aria-pressed", b.dataset.i === id)); (FORMES[par("indicateurs", id).representation] ?? dessine)($("#vue", zone), par("indicateurs", id)); };
     boutons.forEach(b => b.onclick = () => montre(b.dataset.i));
     montre(choix);
   } };
 
+  const entete = ind => `<h2>${ech(ind.question)}</h2>${ind.avertissement ? `<p class="avert">${ech(ind.avertissement)}</p>` : ""}`;
+  const mesure = ind => `<details><summary>How this was measured</summary><dl>${[["Definition", "definition"], ["Population", "population"], ["Period", "periode"], ["Method", "methode"], ["Coverage", "couverture"], ["Limits", "limites"]]
+    .map(([t, k]) => `<dt>${t}</dt><dd>${ech(ind[k])}</dd>`).join("")}</dl></details>`;
+  const texte = (ind, tableau) => `<div class="texte"><p>${ech(ind.commentaire)}</p>${mesure(ind)}
+<details><summary>All the figures in a table</summary><div class="tableau"><table><caption>${ech(ind.nom)}, ${ech(ind.unite)}</caption>${tableau}</table></div></details>
+${ligneSources(ind)}</div>`;
+
+  /* Barres (une par zone, avec l'année de comparaison au-dessous) et points (un par pays, sur une règle de 0 à 100 %) */
+  const FORMES = {
+    barres(z, ind) {
+      const a = ind.affichage, ls = D.valeurs[ind.fichier_valeurs], max = Math.max(...ls.flatMap(l => [+l.avant, +l.valeur]));
+      const barre = (v, an, genre) => `<div class="barre-m ${genre}"><span>${an}</span><i><i style="width:${Math.max(v / max * 100, .4)}%"></i></i><b>${nombre(v, a)}</b></div>`;
+      z.innerHTML = `${entete(ind)}<figure class="barres-m">${ls.map(l => `<div class="zone-m${l.genre === "monde" ? " monde-m" : ""}"><strong>${ech(l.nom)}</strong><div>${barre(l.valeur, a.annees[1], "apres")}${barre(l.avant, a.annees[0], "avant")}</div></div>`).join("")}</figure>
+${texte(ind, `<thead><tr><th scope="col">Place</th><th scope="col">${a.annees[0]}</th><th scope="col">${a.annees[1]}</th></tr></thead><tbody>${ls.map(l => `<tr><th scope="row">${ech(l.nom)}</th><td>${nombre(l.avant, a)}</td><td>${nombre(l.valeur, a)}</td></tr>`).join("")}</tbody>`)}`;
+    },
+    points(z, ind) {
+      const a = ind.affichage, ls = D.valeurs[ind.fichier_valeurs];
+      z.innerHTML = `${entete(ind)}<figure class="points-m"><div class="regle" aria-hidden="true">${[0, 25, 50, 75, 100].map(v => `<span style="left:${v}%">${v}%</span>`).join("")}</div>
+  <ol>${ls.map(l => `<li${l.genre === "monde" ? ' class="monde-m"' : ""}><strong>${ech(l.pays)}</strong><span class="rail"><i style="left:${l.valeur}%"></i></span><b>${nombre(l.valeur, a)}</b></li>`).join("")}</ol></figure>
+${texte(ind, `<thead><tr><th scope="col">Country</th><th scope="col">${ech(a.colonne)}</th></tr></thead><tbody>${ls.map(l => `<tr><th scope="row">${ech(l.pays)}</th><td>${nombre(l.valeur, a)}</td></tr>`).join("")}</tbody>`)}`;
+    },
+  };
+  /* Fond d'Europe : les pays sans code reçoivent leur nom comme identifiant */
+  const fondEurope = () => { const f = D.valeurs["valeurs/fond-europe.json"]; return { ...f, ue: [], pays: f.pays.map(p => ({ code: p.code || "x-" + p.nom, nom: p.nom, d: p.d, c: p.centre })) }; };
+
   function dessine(z, ind) {
-    const f = D.valeurs["valeurs/fond-monde.json"], lignes = D.valeurs[ind.fichier_valeurs], cercles = ind.representation === "cercles";
+    const a = ind.affichage ?? DEFAUT, seule = a.zone === "europe", lignes = D.valeurs[ind.fichier_valeurs], cercles = ind.representation === "cercles";
+    const classe = v => a.seuils.filter(s => v >= s).length + 1;
+    const f = seule ? fondEurope() : { ...D.valeurs["valeurs/fond-monde.json"] };
+    if (!cercles) { const connus = new Set(f.pays.map(p => p.code)); f.pays = [...f.pays, ...lignes.filter(l => l.code !== "WLD" && !connus.has(l.code)).map(l => ({ code: l.code, nom: l.pays }))]; } // trop petits pour la carte : dans la liste seulement
     const val = Object.fromEntries(lignes.map(l => [l.code, l])), rangs = lignes.filter(l => l.code !== "WLD");
     const ue = new Set(f.ue), forme = Object.fromEntries(f.pays.map(p => [p.code, p]));
     const pays = [...f.pays].sort((a, b) => a.nom.localeCompare(b.nom));
     const ligne = c => val[cercles && ue.has(c) ? "EU27" : c];
     const etiquette = p => { const l = ligne(p.code); if (!l) return `${p.nom}: no ${cercles ? "separate figure" : "data"}`;
-      return cercles ? `${ue.has(p.code) ? p.nom + " (European Union)" : p.nom}: ${pct(l.part)}` : `${p.nom}: ${l.valeur}%`; };
+      return cercles ? `${ue.has(p.code) ? p.nom + " (European Union)" : p.nom}: ${pct(l.part)}` : `${p.nom}: ${nombre(l.valeur, a)}`; };
     const fond = p => cercles ? (ue.has(p.code) ? "r2" : "vide") : val[p.code] ? "r" + classe(+val[p.code].valeur) : "vide";
     const attrs = p => `data-c="${p.code}" role="button" tabindex="-1" aria-label="${ech(etiquette(p))}"`;
     // rayon proportionnel à la racine de la part : la surface suit la part
@@ -33,32 +63,28 @@ ${suite(prevus("indicateurs"), "Other measures to come")}`,
     const centre = l => l.code === "EU27" ? f.centre_ue : forme[l.code].c;
     const carte = f.pays.filter(p => p.d).map(p => `<path class="pays" d="${p.d}" fill="var(--${fond(p)})" ${attrs(p)}/>`).join("")
       // très petits pays, absents du tracé : un point
-      + f.pays.filter(p => !p.d && (cercles || val[p.code])).map(p => `<circle class="point" cx="${p.c[0]}" cy="${p.c[1]}" r="${cercles ? 3 : 5}" fill="var(--${cercles ? "vide" : fond(p)})" ${attrs(p)}/>`).join("");
+      + f.pays.filter(p => !p.d && p.c && (cercles || val[p.code])).map(p => `<circle class="point" cx="${p.c[0]}" cy="${p.c[1]}" r="${cercles ? 3 : 5}" fill="var(--${cercles ? "vide" : fond(p)})" ${attrs(p)}/>`).join("");
     const disques = cercles ? rangs.map(l => `<circle class="disque" cx="${centre(l)[0]}" cy="${centre(l)[1]}" r="${rayon(+l.part).toFixed(2)}" data-d="${l.code}"/>`).join("") : "";
 
-    z.innerHTML = `<h2>${ech(ind.question)}</h2><p class="avert">${ech(ind.avertissement)}</p>
+    z.innerHTML = `${entete(ind)}
 <figure class="monde">
-  <svg class="globe" viewBox="0 0 ${f.largeur} ${f.hauteur}" role="group" aria-label="World map: ${ech(ind.nom)}. Use the arrow keys to move between countries and Enter to open one.">${carte}<g class="marque-choix"></g><g>${disques}</g></svg>
+  <svg class="globe" viewBox="0 0 ${f.largeur} ${f.hauteur}" role="group" aria-label="${seule ? "Map of Europe" : "World map"}: ${ech(ind.nom)}. Use the arrow keys to move between countries and Enter to open one.">${carte}<g class="marque-choix"></g><g>${disques}</g></svg>
   <div class="cle">${cercles
     ? `<span>Circle area follows the share</span><svg class="tailles" aria-hidden="true"></svg><span><i style="background:var(--r2)"></i>European Union, one circle</span>`
-    : CLASSES.map((t, i) => `<span><i style="background:var(--r${i + 1})"></i>${t}</span>`).join("") + `<span><i style="background:var(--vide)"></i>No data</span>`}</div>
+    : a.classes.map((t, i) => `<span><i style="background:var(--r${i + 1})"></i>${t}</span>`).join("") + `<span><i style="background:var(--vide)"></i>No data</span>`}</div>
   <span class="bulle" hidden></span>
 </figure>
 <div class="pied"><label>Find a country <select><option value="">Choose…</option>${pays.map(p => `<option value="${p.code}">${ech(p.nom)}</option>`).join("")}</select></label>
   <div class="fiche" aria-live="polite"></div></div>
-<div class="texte"><p>${ech(ind.commentaire)}</p>
-<details><summary>How this was measured</summary><dl>${[["Definition", "definition"], ["Population", "population"], ["Period", "periode"], ["Method", "methode"], ["Coverage", "couverture"], ["Limits", "limites"]]
-    .map(([t, k]) => `<dt>${t}</dt><dd>${ech(ind[k])}</dd>`).join("")}</dl></details>
-<details><summary>All the figures in a table</summary><div class="tableau"><table><caption>${ech(ind.nom)}, ${ech(ind.unite)}</caption>
-<thead><tr><th scope="col">Rank</th><th scope="col">${cercles ? "Destination" : "Country"}</th><th scope="col">Share</th></tr></thead>
-<tbody>${rangs.map(l => `<tr><td>${l.rang}</td><th scope="row">${ech(l.pays)}</th><td>${cercles ? pct(l.part) : l.valeur + "%"}</td></tr>`).join("")}</tbody></table></div></details>
-${ligneSources(ind)}</div>`;
+${texte(ind, `
+<thead><tr><th scope="col">Rank</th><th scope="col">${cercles ? "Destination" : "Country"}</th><th scope="col">${ech(a.colonne)}</th></tr></thead>
+<tbody>${rangs.map(l => `<tr><td>${l.rang}</td><th scope="row">${ech(l.pays)}</th><td>${cercles ? pct(l.part) : nombre(l.valeur, a)}</td></tr>`).join("")}</tbody>`)}`;
 
     const svg = $(".globe", z), fiche = $(".fiche", z), liste = $("select", z), marque = $(".marque-choix", z);
     const elements = Object.fromEntries($$("[data-c]", svg).map(e => [e.dataset.c, e]));
     const ordre = pays.map(p => p.code).filter(c => elements[c]);
     let courant = ordre[0]; elements[courant].setAttribute("tabindex", "0");
-    const entoure = c => (cercles && ue.has(c) ? f.ue : [c]).map(k => { const p = forme[k]; if (!p) return "";
+    const entoure = c => (cercles && ue.has(c) ? f.ue : [c]).map(k => { const p = forme[k]; if (!p || !p.d && !p.c) return "";
       return p.d ? `<path d="${p.d}"/>` : `<circle cx="${p.c[0]}" cy="${p.c[1]}" r="8"/>`; }).join("");
     const ouvre = c => {
       const p = forme[c], l = ligne(c), membre = cercles && ue.has(c);
@@ -68,8 +94,8 @@ ${ligneSources(ind)}</div>`;
         <p>of the computing power delivered since 2022. ${ordinal(+l.rang)} of ${rangs.length} destinations with a separate figure.</p>
         <p class="petit">About ${milliers(l.h100e)} H100e, with a range from ${milliers(l.bas)} to ${milliers(l.haut)}.</p>`;
       else { const memes = rangs.filter(x => x.valeur === l.valeur).length - 1;
-        h += `<p class="chiffre">${l.valeur}%</p><p>of people aged 15 to 64 used generative AI. ${ordinal(+l.rang)} of ${rangs.length} economies. The world figure is ${val.WLD.valeur}%.</p>
-        ${memes >= 4 ? `<p class="petit">${memes} other countries have exactly this figure. It may be a regional average.</p>` : ""}`; }
+        h += `<p class="chiffre">${nombre(l.valeur, a)}</p><p>${ech(a.phrase)} ${ordinal(+l.rang)} of ${rangs.length} ${ech(a.ensemble)}.${a.reference ? " " + ech(a.reference) : val.WLD ? ` The world figure is ${nombre(val.WLD.valeur, a)}.` : ""}</p>
+        ${a.egalite && memes >= 4 ? `<p class="petit">${memes} other countries have exactly this figure. ${ech(a.egalite)}</p>` : ""}`; }
       fiche.innerHTML = h; marque.innerHTML = entoure(c); liste.value = c;
     };
     const foyer = c => { elements[courant].setAttribute("tabindex", "-1"); courant = c; elements[c].setAttribute("tabindex", "0"); elements[c].focus(); };

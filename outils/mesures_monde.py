@@ -6,10 +6,9 @@ Exemple : python outils/mesures_monde.py
 """
 import json
 
-from carte_monde import A2, BRUT, ecrire_csv, lire_csv
+from carte_monde import BRUT, ecrire_csv, lire_csv
 
 JOUR = "2027-01-01"
-EUROSTAT = {"EL": "GR", "UK": "GB"}  # codes propres à Eurostat
 
 
 def classer(lignes):
@@ -44,13 +43,13 @@ def entreprises():
             i = i * n + (ordre[k][geo] if k == "geo" else ordre[k].get(fixe.get(k), 0))
         v = d["value"].get(str(i))
         if v is not None and geo not in ("EU27_2020", "EA"):
-            sortie.append({"code": A2[EUROSTAT.get(geo, geo)] if EUROSTAT.get(geo, geo) in A2 else {"MT": "MLT"}[geo], "pays": nom, "valeur": v})
+            sortie.append({"code": geo, "pays": nom, "valeur": v})  # codes d'Eurostat, ceux de fond-europe.json
     return classer(sortie)
 
 
 def barres(nom, avant, apres, noms, echelle=1):
     v = {(e, a): x for e, _, a, x in owid(nom)}
-    lignes = [{"nom": affiche, "avant": round(v[e, avant] / echelle, 2), "valeur": round(v[e, apres] / echelle, 2), "genre": "monde" if e == "World" else "zone"} for e, affiche in noms.items()]
+    lignes = [{"nom": affiche, "avant": round(v[e, avant] / echelle, 1), "valeur": round(v[e, apres] / echelle, 1), "genre": "monde" if e == "World" else "zone"} for e, affiche in noms.items()]
     return sorted(lignes, key=lambda l: (l["genre"] == "monde", -l["valeur"]))
 
 

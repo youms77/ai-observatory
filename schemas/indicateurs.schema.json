@@ -66,6 +66,68 @@
       "fichier_valeurs": {
         "type": "string",
         "pattern": "^valeurs/[a-z0-9-]+\\.csv$"
+      },
+      "affichage": {
+        "type": "object",
+        "description": "seuils, unité et phrases propres à une mesure",
+        "additionalProperties": false,
+        "properties": {
+          "seuils": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "$ref": "commun.schema.json#/$defs/texte"
+            },
+            "minItems": 5,
+            "maxItems": 5
+          },
+          "avant": {
+            "$ref": "commun.schema.json#/$defs/texte"
+          },
+          "apres": {
+            "$ref": "commun.schema.json#/$defs/texte"
+          },
+          "decimales": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "phrase": {
+            "$ref": "commun.schema.json#/$defs/texte"
+          },
+          "ensemble": {
+            "$ref": "commun.schema.json#/$defs/texte"
+          },
+          "colonne": {
+            "$ref": "commun.schema.json#/$defs/texte"
+          },
+          "reference": {
+            "$ref": "commun.schema.json#/$defs/texte"
+          },
+          "egalite": {
+            "type": "string"
+          },
+          "zone": {
+            "enum": [
+              "europe"
+            ]
+          },
+          "annees": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
       }
     },
     "additionalProperties": false,

@@ -116,45 +116,106 @@
   },
   {
     "id": "investissement",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "nom": "Investment",
-    "question": "Where does private money for AI go?",
+    "question": "Where private money for AI companies goes",
     "representation": "barres",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Our World in Data, private investment in AI (data from Quid and the AI Index Report 2026)",
+        "url": "https://ourworldindata.org/grapher/private-investment-in-artificial-intelligence",
+        "date_publication": "2026-04-20",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "unite": "billions of US dollars at 2021 prices",
+    "fichier_valeurs": "valeurs/investissement.csv",
+    "avertissement": "The source gives figures for the United States, China, Europe as a whole and the world. It has no figure for other countries, so this measure is not on a map.",
+    "commentaire": "AI companies in the United States raised about $241 billion from private investors in 2025, 83% of the world total. That is two and a half times the American figure for 2024. Europe raised $17.6 billion and China $10.4 billion. China had reached $25.9 billion in 2021 before its figure fell. One very large deal can push a year up, so a jump from one year to the next may come from a few companies.",
+    "definition": "Money that private investors put into AI companies that are not listed on a stock exchange and raised more than $1.5 million.",
+    "population": "Privately held AI companies.",
+    "periode": "2024 and 2025.",
+    "methode": "Quid, a data company, finds AI firms from keywords and industry labels, and the figures appear in the AI Index Report. Our World in Data converts them into dollars of 2021 with the American consumer price index, so that inflation does not blur the comparison.",
+    "couverture": "Three areas and the world total. The rest of the world is included in the total only.",
+    "limites": "What large listed companies spend on their own AI research and data centers is left out, and so is public money. Total spending on AI is therefore higher. Some companies may be labeled as AI by mistake.",
+    "affichage": {
+      "annees": [
+        2024,
+        2025
+      ],
+      "avant": "$",
+      "apres": " billion",
+      "decimales": 1
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Private investment in AI by country, as bars.",
-      "source_envisagee": "Stanford AI Index",
-      "frequence": "Every year"
-    }
+    ]
   },
   {
     "id": "recherche-par-habitant",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "nom": "Research per person",
-    "question": "Where is AI research done?",
+    "question": "AI research papers for every million people",
     "representation": "carte_coloree",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Our World in Data, AI publications per million people (data from CSET)",
+        "url": "https://ourworldindata.org/grapher/scholarly-publications-on-artificial-intelligence-per-million-people",
+        "date_publication": "2026-04-27",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "unite": "AI publications per million people, 2024",
+    "fichier_valeurs": "valeurs/recherche-par-habitant.csv",
+    "avertissement": "Only papers with a title or summary in English are counted, so countries that publish in their own language look less active than they are.",
+    "commentaire": "Singapore had 765 AI papers for every million people in 2024, about fifteen times the world figure of 52. Switzerland (371) and Denmark (368) come well ahead of the United States (147), China (82) and India (36). Vatican City is at the top of the table with 1,972. Read the smallest places with care, since each paper adds more than one to the figure when fewer than a million people live there. In 35 of the 181 countries, the figure is below 2.",
+    "definition": "The number of scholarly publications about AI in 2024 with at least one author working in the country, divided by the population in millions. Journal articles, conference papers, working papers and preprints (papers shared before review) all count.",
+    "population": "Scholarly publications about AI with a title or abstract in English.",
+    "periode": "2024.",
+    "methode": "The Center for Security and Emerging Technology (CSET) sorts papers with machine learning models trained on the subject labels of arXiv, an open library of papers. A paper with authors in several countries counts once for each of them. Our World in Data then divides the totals by population.",
+    "couverture": "181 countries. The smallest ones are missing from the map and appear in the list and the table.",
+    "limites": "Chinese research is only partly covered, because many Chinese journals are not in the sources CSET uses. The figure counts papers and does not judge their quality. An author is placed in the country of their institution, whatever their nationality.",
+    "affichage": {
+      "seuils": [
+        2,
+        10,
+        40,
+        150
+      ],
+      "classes": [
+        "Under 2",
+        "2 to 10",
+        "10 to 40",
+        "40 to 150",
+        "150 and over"
+      ],
+      "decimales": 1,
+      "phrase": "AI publications per million people in 2024.",
+      "ensemble": "countries",
+      "colonne": "Papers per million",
+      "egalite": ""
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "AI publications and patents for each inhabitant.",
-      "source_envisagee": "Stanford AI Index and OECD",
-      "frequence": "Every year"
-    }
+    ]
   },
   {
     "id": "opinion-publique",
@@ -179,44 +240,111 @@
   },
   {
     "id": "usage-entreprises",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "nom": "Use by companies",
-    "question": "What share of companies use AI?",
+    "question": "Share of companies that use AI, in Europe",
     "representation": "carte_coloree",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Eurostat, enterprises using AI technologies by size class (isoc_e_aits)",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table",
+        "date_publication": "2026-12-15",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "1 in 3 EU businesses used AI in 2026 (Eurostat)",
+        "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+        "date_publication": "2026-12-15",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "unite": "% of companies with at least 10 people, 2026",
+    "fichier_valeurs": "valeurs/usage-entreprises.csv",
+    "avertissement": "This map covers Europe only. Eurostat publishes figures for the European Union and some of its neighbors.",
+    "commentaire": "In Denmark and the Netherlands, 58.8% of companies with at least 10 people used AI in 2026. Finland (55.1%) and Belgium (50.3%) are also above half. Germany is at 36.9%, France at 31.3% and Italy at 29.5%. The figure for the whole European Union is 32.5%. Romania and Albania come last with 12.0% each.",
+    "definition": "The share of companies that use at least one AI technology, such as text analysis, speech recognition, image recognition, or software that writes text or makes pictures.",
+    "population": "Companies with at least 10 people in manufacturing, energy and water, construction, trade, transport, hotels and restaurants, media, computing and most services to businesses. Farming, mining, finance, schools, hospitals and public administration are not covered.",
+    "periode": "2026.",
+    "methode": "Eurostat publishes the results of company surveys country by country.",
+    "couverture": "33 countries. Malta is too small for the map and appears in the list and the table.",
+    "limites": "A company with one small tool counts as much as one that uses AI all day. The figure does not say how much AI is used or what it brings.",
+    "affichage": {
+      "zone": "europe",
+      "seuils": [
+        15,
+        25,
+        35,
+        45
+      ],
+      "classes": [
+        "Under 15%",
+        "15 to 25%",
+        "25 to 35%",
+        "35 to 45%",
+        "45% and over"
+      ],
+      "apres": "%",
+      "phrase": "of companies with at least 10 people used AI in 2026.",
+      "ensemble": "countries",
+      "reference": "The figure for the European Union is 32.5%.",
+      "egalite": ""
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Share of companies that use AI, where official surveys exist.",
-      "source_envisagee": "Eurostat and OECD",
-      "frequence": "Every year"
-    }
+    ]
   },
   {
     "id": "energie",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "nom": "Energy",
-    "question": "How much electricity does AI need?",
-    "representation": "carte_coloree",
-    "sources": [],
+    "question": "How much of the electricity goes to data centers?",
+    "representation": "barres",
+    "sources": [
+      {
+        "titre": "Our World in Data, share of electricity used by data centers (data from the IEA and Ember)",
+        "url": "https://ourworldindata.org/grapher/data-centers-share-electricity-demand",
+        "date_publication": "2026-06-30",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "unite": "% of electricity demand",
+    "fichier_valeurs": "valeurs/energie.csv",
+    "avertissement": "Data centers also run video streaming, messaging and online storage. The source cannot separate the part used by AI.",
+    "commentaire": "Data centers used about 1.5% of the world's electricity in 2025, up from 1.0% in 2020. In the United States the share went from 2.6% to 4.9% over the same years. Europe is at 1.9% and China at 1.1%. In Africa and in Central and South America it is still below 0.3%. The source publishes these figures for large regions and for only two countries, so they are shown as bars.",
+    "definition": "The electricity consumed by data centers, cooling included, divided by all the electricity demand of the country or region.",
+    "population": "All data centers, whether or not they run AI.",
+    "periode": "2020 and 2025.",
+    "methode": "Our World in Data divides the consumption of data centers estimated by the International Energy Agency (IEA) by the electricity demand published by Ember, a research group on energy.",
+    "couverture": "Six regions as the IEA defines them, the United States, China and the world. The United States is also part of North America, and China part of Asia Pacific.",
+    "limites": "The IEA gives no total for Eurasia, which includes Russia. A regional share can hide large differences between neighboring countries.",
+    "affichage": {
+      "annees": [
+        2020,
+        2025
+      ],
+      "apres": "%",
+      "decimales": 1
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Electricity used by data centers, by country or region.",
-      "source_envisagee": "To be chosen",
-      "frequence": "Every year"
-    }
+    ]
   }
 ]
