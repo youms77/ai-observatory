@@ -1,0 +1,4 @@
+{"heure": "2027-01-01T09:31:27+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "fiches", "element": "biais-et-equite"}}
+{"heure": "2027-01-01T09:31:27+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "test", "element": "q-score-de-credit"}}
+{"heure": "2027-01-01T09:31:27+00:00", "niveau": "info", "etape": "publication", "message": "publié", "details": {"rubrique": "test", "element": "q-biais-et-equite"}}
+{"heure": "2027-01-01T09:31:27+00:00", "niveau": "alerte", "etape": "vérification", "message": "refusé", "details": {"rubrique": "fiches", "element": "score-de-credit", "ecarts": ["sections, « What goes into one number » : le texte dit « FICO is a US company », aucune des lectures ne dit que FICO est une entreprise américaine (la page myFICO ne le précise pas ; Hardt et al. disent seulement que les scores FICO sont très utilisés aux États-Unis)"]}}

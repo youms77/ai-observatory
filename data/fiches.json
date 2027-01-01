@@ -2732,23 +2732,96 @@
   },
   {
     "id": "biais-et-equite",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Bias and fairness",
     "domaine": "evaluation",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "NIST study evaluates effects of race, age, sex on face recognition software (NIST)",
+        "url": "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software",
+        "date_publication": "2019-12-19",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Fairness: Evaluating for bias (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Fairness: Types of bias (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Inherent Trade-Offs in the Fair Determination of Risk Scores (Kleinberg, Mullainathan and Raghavan)",
+        "url": "https://arxiv.org/abs/1609.05807",
+        "date_publication": "2016-09-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia",
+      "evaluer-un-modele"
+    ],
+    "fiches_liees": [
+      "reconnaissance-faciale",
+      "score-de-credit",
+      "donnees-apprentissage"
+    ],
+    "resume": "A system can do well on average and still fail one group far more often than another. To find out, you count each kind of error separately for each group. Deciding what should be equal between groups is a choice, because some reasonable definitions of fairness usually cannot all hold at once.",
+    "sections": [
+      {
+        "titre": "An average can hide a group",
+        "paragraphes": [
+          "At a border, software compares a traveler's face with the passport photo. It can make two kinds of mistake. A false positive accepts two different people as the same one. A false negative rejects someone who really is the person in the photo. A single accuracy figure for everyone can look good while one group gets many more of these mistakes.",
+          "In 2019 the US standards institute NIST tested 189 face recognition programs from 99 developers. Most showed differences between demographic groups. When checking one face against one photo, false positives were higher for Asian and African American faces than for white faces, often by a factor of 10 to 100, depending on the program. NIST tested the algorithms sent in by developers, not finished commercial products."
+        ]
+      },
+      {
+        "titre": "How to check a system",
+        "paragraphes": [
+          "You need test examples where the right answer is known, and you need to know which group each one belongs to. NIST used photos that came with age, sex, and race or country of birth. Then you count false positives and false negatives group by group.",
+          "Keep the two counts apart, because they do not cost the same. NIST points out that a phone that fails to recognize its owner can be tried again, while a false match in a search through a database can put the wrong person under scrutiny. Results also differ a lot between programs, so a test of one says little about another."
+        ]
+      },
+      {
+        "titre": "Where a gap can come from",
+        "paragraphes": [
+          "Training data is one suspect. Records from the past can carry the unfairness of their time, such as house prices set while lending was discriminatory. Data can also leave some people out. NIST did not study causes. Its lead author suggested that more varied training data might reduce the gaps, and presented this as a question for research."
+        ]
+      },
+      {
+        "titre": "Fairness has several definitions",
+        "paragraphes": [
+          "Take a tool that gives each person a risk score. One fair demand is that a score means the same thing in every group: if the tool gives a group of people a certain chance of an event, the event happens to that share of them. Another is that people with the same real outcome get similar scores on average, whatever their group.",
+          "Jon Kleinberg, Sendhil Mullainathan and Manish Raghavan showed in 2016 that these demands cannot all be met together, except in special cases: when prediction is perfect, or when the outcome is equally common in both groups. Someone has to choose which one matters most for the decision at hand."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-biais-et-equite.jpg",
+      "alt": "Travelers with backpacks queuing in front of border control booths",
+      "legende": "Passport control at Warsaw Chopin Airport, 2018",
+      "cadrage": "50% 45%",
+      "auteur": "Rakoon",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:20181020_warsaw_chopin_airport_passport_control_october_2018.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How to check whether a system treats groups differently.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "ia-et-emploi",

@@ -1130,5 +1130,93 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-score-de-credit",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "score-de-credit",
+    "sources": [
+      {
+        "titre": "What's in your credit score? (myFICO)",
+        "url": "https://www.myfico.com/credit-education/whats-in-your-credit-score",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Equality of Opportunity in Supervised Learning (Hardt, Price and Srebro)",
+        "url": "https://arxiv.org/abs/1610.02413",
+        "date_publication": "2016-10-07",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Deep Generative Models for Reject Inference in Credit Scoring (Mancisidor et al.)",
+        "url": "https://arxiv.org/abs/1904.11376",
+        "date_publication": "2019-04-12",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A lender builds a new scoring model using only the loans it granted in the past. What is the main blind spot?",
+    "choix": [
+      "It cannot know how the people it refused would have repaid",
+      "It cannot use any information about missed payments",
+      "It will give every applicant the same score"
+    ],
+    "bonne_reponse": 0,
+    "explication": "Repayment is only observed for loans that were made. A model built on those cases alone can be skewed, and guessing the missing outcomes is a research problem of its own called reject inference.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-biais-et-equite",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "biais-et-equite",
+    "sources": [
+      {
+        "titre": "NIST study evaluates effects of race, age, sex on face recognition software (NIST)",
+        "url": "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software",
+        "date_publication": "2019-12-19",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Fairness: Evaluating for bias (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Fairness: Types of bias (Google Machine Learning Crash Course)",
+        "url": "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Inherent Trade-Offs in the Fair Determination of Risk Scores (Kleinberg, Mullainathan and Raghavan)",
+        "url": "https://arxiv.org/abs/1609.05807",
+        "date_publication": "2016-09-19",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A seller says its face matching software is very accurate on a large test. Before using it at a door, what is the most useful thing to ask for?",
+    "choix": [
+      "The number of photos used in the test, and nothing else",
+      "The two kinds of error, counted separately for each group of people who will use the door",
+      "The result of a similar program from another company"
+    ],
+    "bonne_reponse": 1,
+    "explication": "One overall figure can hide a group that is often refused or wrongly let in. Programs differ, so another company's result does not answer the question.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]
