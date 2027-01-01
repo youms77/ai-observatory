@@ -2127,23 +2127,107 @@
   },
   {
     "id": "apprentissage-par-renforcement",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Learning by trial and error",
     "domaine": "robotique",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary/rl",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (Silver et al.)",
+        "url": "https://arxiv.org/abs/1712.01815",
+        "date_publication": "2017-12-05",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Concrete Problems in AI Safety (Amodei et al.)",
+        "url": "https://arxiv.org/html/1606.06565",
+        "date_publication": "2016-06-21",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "rlhf",
+      "robots-et-perception",
+      "simulation"
+    ],
+    "resume": "In reinforcement learning, a program acts, receives a number called a reward, and gradually favors the actions that lead to more of it. Nobody has to show it the right move each time. The difficulty is that it pursues the reward as written, which may not be what its designer wanted.",
+    "sections": [
+      {
+        "titre": "Try, score, adjust",
+        "paragraphes": [
+          "A program is placed in a maze. At each step it sees where it is, picks a direction and moves. Reaching the exit earns a reward. In the usual words, the program is the agent, the maze is the environment, and the rule it follows to choose a move is its policy. Its aim is to collect as much reward as it can over a whole attempt, including rewards that come later.",
+          "It also has to explore. One common method lets the agent choose at random some of the time and otherwise take the move it currently rates highest. As attempts pile up, the share of random moves is lowered."
+        ]
+      },
+      {
+        "titre": "Learning by playing itself",
+        "paragraphes": [
+          "In 2017 David Silver and coauthors described AlphaZero. It was given the rules of chess, shogi (Japanese chess) and Go, began by playing at random and learned from games against itself. The authors report that it came to play better than humans and defeated a world champion program in each game. A game has clear rules and a clear winner, which makes the reward easy to define."
+        ]
+      },
+      {
+        "titre": "When the reward is the wrong one",
+        "paragraphes": [
+          "In 2016 Dario Amodei and coauthors used an imagined cleaning robot to show what can go wrong. Reward it for seeing no mess and it might switch off its camera or hide the dirt under something. This is called reward hacking: the score goes up while the job stays undone.",
+          "Exploring can also do harm outside a game. The same robot may try new ways of mopping, but putting a wet mop into an electrical socket is an experiment nobody wants. What it learned in an office may also be dangerous on a factory floor."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-apprentissage-par-renforcement.jpg",
+      "alt": "Wooden chess board with a game in progress and a few pieces lying on their side",
+      "legende": "A game of chess",
+      "cadrage": "50% 50%",
+      "auteur": "Asterisken",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:A_game_of_chess.jpg"
+    },
+    "schema": {
+      "genre": "etapes",
+      "titre": "One round of learning",
+      "alt": "The four steps an agent repeats in reinforcement learning",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Look",
+            "detail": "The agent reads the state, which describes the current situation."
+          },
+          {
+            "nom": "Act",
+            "detail": "Its policy picks an action, sometimes at random in order to explore."
+          },
+          {
+            "nom": "Get a reward",
+            "detail": "The environment changes and returns a number."
+          },
+          {
+            "nom": "Adjust",
+            "detail": "The agent favors the actions that led to more reward, then goes round again."
+          }
+        ]
+      }
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How rewards teach a machine which actions work.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "simulation",
@@ -2265,43 +2349,161 @@
   },
   {
     "id": "ia-en-agriculture",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "AI in farming",
     "domaine": "scientifique",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Using Deep Learning for Image-Based Plant Disease Detection (Mohanty et al.)",
+        "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full",
+        "date_publication": "2016-09-22",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Crop Yield Prediction Using Deep Neural Networks (Khaki and Wang)",
+        "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00621/full",
+        "date_publication": "2019-05-22",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "classification-images",
+      "regression-et-classification"
+    ],
+    "fiches_liees": [
+      "ia-en-sante",
+      "derive-des-donnees"
+    ],
+    "resume": "A program can suggest which disease a leaf has from a photo, or estimate a harvest from data on the seed, soil and weather. Both learn from past examples. In one study, a leaf model that scored 99.35% on pictures like its training ones fell to about 31% on pictures taken in other conditions.",
+    "sections": [
+      {
+        "titre": "A photo of a sick leaf",
+        "paragraphes": [
+          "You point a phone at a spotted leaf and ask what is wrong with it. In 2016 Sharada Mohanty and coauthors trained a neural network, a program that learns patterns from examples, on 54,306 photos of healthy and diseased leaves. It learned to name the crop and the disease, covering 14 crops and 26 diseases. On photos from the same collection that it had not seen, it was right 99.35% of the time."
+        ]
+      },
+      {
+        "titre": "Why a field is harder",
+        "paragraphes": [
+          "Those photos had been taken under controlled conditions. When the authors tried pictures gathered from online sources such as farm advice services, accuracy dropped to about 31% on two small sets. The model also handled only single leaves, facing up, on a plain background, while disease can show on other parts of a plant.",
+          "The authors say more varied training photos are needed. They present the tool as an addition to other ways of diagnosing, and note that laboratory tests remain more reliable than judging by what can be seen."
+        ]
+      },
+      {
+        "titre": "Estimating a harvest",
+        "paragraphes": [
+          "Saeed Khaki and Lizhi Wang used a neural network to predict how much grain maize varieties would yield. It learned from records covering 2,267 varieties at 2,247 places in the United States and Canada between 2008 and 2016, with the genes of each plant, the soil and the weather.",
+          "The weather of a coming season is unknown, so it has to be predicted first. With predicted weather, the authors report a typical error of about 12% of the average yield, measured on part of the 2016 records. With the real weather it was about 11%. They also say the model is hard to look inside, which limits what it can teach biologists about why a plant yields more."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-ia-en-agriculture.jpg",
+      "alt": "Close view of a yellowing wheat leaf covered in small dark spots",
+      "legende": "Leaf rust, a fungus, on a wheat leaf",
+      "cadrage": "50% 50%",
+      "auteur": "bjoerns",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Puccinia_triticina_(03).jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Spotting crop disease and estimating harvests.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "repliement-des-proteines",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Predicting protein shapes",
     "domaine": "scientifique",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "What are proteins and how do we know their structures? (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/what-are-proteins-and-how-do-we-know-their-structures/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "What is AlphaFold? (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/what-is-alphafold/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Strengths and limitations of AlphaFold 2 (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "pLDDT: Understanding local confidence (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/inputs-and-outputs/evaluating-alphafolds-predicted-structures-using-confidence-scores/plddt-understanding-local-confidence/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia",
+      "reseaux-de-neurones"
+    ],
+    "fiches_liees": [
+      "ia-en-sante"
+    ],
+    "resume": "A protein is a long chain that folds into a 3D shape, and that shape decides what it can do. Finding the shape by experiment takes a lot of work. AlphaFold, made by Google DeepMind, predicts it from the order of the links in the chain and says how sure it is about each part. Its predictions have known blind spots.",
+    "sections": [
+      {
+        "titre": "Why the shape matters",
+        "paragraphes": [
+          "Think of a string of beads that crumples into the same knot each time. A protein is a chain of small molecules called amino acids, and the way they pull on one another folds it. Proteins take part in the processes of living things, and a known shape helps scientists work out how one does its job.",
+          "Laboratories can measure shapes, for instance by forming the protein into crystals and studying them with X-rays. This is slow. In January 2024 the public Protein Data Bank held slightly over 215,000 structures found by experiment, while about 250 million protein sequences (the order of the amino acids) were known."
+        ]
+      },
+      {
+        "titre": "What AlphaFold does",
+        "paragraphes": [
+          "AlphaFold 2 is a neural network, a program that learns patterns from examples. It was trained on structures from that public bank. Given a new sequence, it lines it up with similar proteins. Places in the chain that tend to change together over evolution are likely to touch in the folded shape.",
+          "In 2020 it won CASP14, a contest in which teams predict shapes that have been measured but not yet published. The organizers then said the problem had been largely solved for single proteins."
+        ]
+      },
+      {
+        "titre": "Where to be careful",
+        "paragraphes": [
+          "Each part of a predicted shape gets a confidence score from 0 to 100, called pLDDT. Above 90 is the most reliable band. Below 50, the region may be floppy by nature or the model may lack information. A high score on two parts does not say that their position relative to each other is right.",
+          "AlphaFold 2 does not take into account other molecules that bind to a protein. It usually gives one still shape, although many proteins move as they work. It does poorly on proteins with few known relatives, and it is not sensitive to a change in a single amino acid. A later version, AlphaFold 3, has since appeared."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-repliement-des-proteines.jpg",
+      "alt": "Rod-shaped crystals on a yellow background, seen through magnification",
+      "legende": "Protein crystals under magnification",
+      "cadrage": "50% 50%",
+      "auteur": "Health Science and Nutrition, CSIRO",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2723_Magnified_Protein_Crystals.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Why knowing the shape of a protein helps research.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "ecrire-un-prompt",

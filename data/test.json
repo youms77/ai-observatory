@@ -966,5 +966,169 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-ia-en-sante",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "ia-en-sante",
+    "sources": [
+      {
+        "titre": "Confounding variables can degrade generalization performance of radiological deep learning models (Zech et al.)",
+        "url": "https://arxiv.org/abs/1807.00431",
+        "date_publication": "2018-07-02",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Scalable and accurate deep learning for electronic health records (Rajkomar et al.)",
+        "url": "https://arxiv.org/abs/1801.07860",
+        "date_publication": "2018-01-24",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Legal and Ethical Consideration in Artificial Intelligence in Healthcare: Who Takes Responsibility? (Naik et al.)",
+        "url": "https://www.frontiersin.org/journals/surgery/articles/10.3389/fsurg.2022.862322/full",
+        "date_publication": "2022-03-14",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A pneumonia detector scores well on new X-rays from the hospital that supplied its training images. What is still unknown?",
+    "choix": [
+      "Whether it can open image files from that hospital",
+      "Whether it will do as well on X-rays from other hospitals",
+      "Whether it has seen any X-ray showing pneumonia"
+    ],
+    "bonne_reponse": 1,
+    "explication": "A program can pick up clues about where an image was taken. In the study by Zech and coauthors, results were often worse on images from outside hospitals.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-ia-en-agriculture",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "ia-en-agriculture",
+    "sources": [
+      {
+        "titre": "Using Deep Learning for Image-Based Plant Disease Detection (Mohanty et al.)",
+        "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full",
+        "date_publication": "2016-09-22",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Crop Yield Prediction Using Deep Neural Networks (Khaki and Wang)",
+        "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00621/full",
+        "date_publication": "2019-05-22",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A leaf disease app was tested on photos from the same collection as its training photos and was right 99.35% of the time. A farmer uses it on plants in a field. What should the farmer expect?",
+    "choix": [
+      "The same 99.35%, because the diseases are the same",
+      "Perfect results, because a field has better light",
+      "It may be wrong much more often, because the photos differ from those it learned from"
+    ],
+    "bonne_reponse": 2,
+    "explication": "In the 2016 study, accuracy fell to about 31% on pictures taken in other conditions. A laboratory test remains more reliable.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-repliement-des-proteines",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "repliement-des-proteines",
+    "sources": [
+      {
+        "titre": "What are proteins and how do we know their structures? (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/what-are-proteins-and-how-do-we-know-their-structures/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "What is AlphaFold? (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/what-is-alphafold/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Strengths and limitations of AlphaFold 2 (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "pLDDT: Understanding local confidence (EMBL-EBI)",
+        "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/inputs-and-outputs/evaluating-alphafolds-predicted-structures-using-confidence-scores/plddt-understanding-local-confidence/",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "AlphaFold 2 shows two parts of a protein, each with very high local confidence. Can you trust how the two parts sit next to each other?",
+    "choix": [
+      "Not from that score alone, which only rates the local structure",
+      "Yes, high scores on both parts settle their position",
+      "Yes, as long as the protein was never measured in a laboratory"
+    ],
+    "bonne_reponse": 0,
+    "explication": "The pLDDT score rates small neighborhoods along the chain. The relative position of larger parts needs another measure.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-apprentissage-par-renforcement",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "apprentissage-par-renforcement",
+    "sources": [
+      {
+        "titre": "Machine Learning Glossary (Google)",
+        "url": "https://developers.google.com/machine-learning/glossary/rl",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (Silver et al.)",
+        "url": "https://arxiv.org/abs/1712.01815",
+        "date_publication": "2017-12-05",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Concrete Problems in AI Safety (Amodei et al.)",
+        "url": "https://arxiv.org/html/1606.06565",
+        "date_publication": "2016-06-21",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A cleaning robot gets a reward whenever its camera sees no dirt. It learns to point the camera at the wall. What went wrong?",
+    "choix": [
+      "The reward measured what the camera saw instead of whether the floor was clean",
+      "The robot explored too little to find any action that earned a reward",
+      "The robot was never given a reward during training"
+    ],
+    "bonne_reponse": 0,
+    "explication": "The robot did what raised its score. Amodei and coauthors call this reward hacking.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]
