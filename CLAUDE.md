@@ -11,8 +11,9 @@ Site statique public de veille sur l'IA, mis à jour chaque semaine dans Claude 
 ## Mettre à jour
 - **« Mets à jour » = suivre `.claude/skills/mets-a-jour/SKILL.md`, du début à la mise en ligne.**
 - **« Lance le plan » ou « complète le site » = suivre `.claude/skills/complete-le-site/SKILL.md`** : remplit les éléments « Planned » sur la branche `completer`, sans rien mettre en ligne avant le « publie » de l'utilisateur.
+- **La collecte couvre le monde entier et tous les domaines**, en deux temps : les flux de `agents/sources.toml` (`--collecte`), puis la liste fixe de recherches web de `agents/recherches.toml` (`--recherches`, `--ajouter`). `--couverture` montre les régions et les thèmes faibles. Sources refusées et raisons : `pilotage/plan-collecte.md`.
 - Outils : `python -m agents --help`. Tests : `python -m unittest discover tests`. Consignes des rôles : `agents/consignes/`. Sources : `agents/sources.toml`.
-- Ne jamais écrire une nouveauté directement dans `data/` : passer par `--preparer`, le sous-agent `verificateur`, puis `--publier`.
+- Ne jamais écrire une nouveauté directement dans `data/` : passer par `--preparer`, les sous-agents `verificateur` (un par fichier `collecte/a_verifier-N.json`, qui ne reçoivent que ce chemin), puis `--publier`.
 - Un envoi sur `main` met le site public en ligne : https://youms77.github.io/ai-observatory/
 - **Dépôt public :** aucune clé, aucune donnée personnelle, aucun article recopié d'un autre site.
 
@@ -27,8 +28,9 @@ Site statique public de veille sur l'IA, mis à jour chaque semaine dans Claude 
 - Tout le contenu vit dans `data/`. Aucun texte de contenu dans `src/`, seulement des libellés d'interface.
 - `statut` vaut `publie` ou `prevu`. Un élément prévu porte `prevu` (contenu, source envisagée, fréquence) ; on retire ce champ en publiant.
 - Après chaque modification : mettre à jour `maj_le` et ajouter une ligne à `historique`.
-- Une nouveauté appartient à la semaine de sa `date_collecte`. Dix nouveautés publiées par semaine au plus. « This week » ne montre que la dernière semaine publiée.
+- Une nouveauté appartient à la semaine de sa `date_collecte`. **Ni limite ni minimum par semaine ou par entreprise** : l'utilisateur veut tout voir et choisit lui-même dans « My archive ». Un sujet important mais invérifiable n'est pas publié : il va dans le compte rendu, avec son adresse. « This week » ne montre que la dernière semaine publiée.
 - Chaque nouveauté publiée porte deux **photos** libres de droits dans `data/images/` : `grande` (carrousel) et `seconde` (sous le titre, autre scène, même sujet). On doit deviner l'actualité sans lire. Jamais un schéma à la place d'une photo.
+- `region` (obligatoire pour une nouveauté publiée) sert au filtre de la page et à l'ordre d'affichage : `alterner()` fait varier les régions et les domaines.
 - `schema` (facultatif : `carte_europe`, `piles` ou `aiguillage`) ne s'affiche que dans l'article ouvert.
 - `resume` : un seul paragraphe, affiché dans la page. `article` : deux paragraphes, affichés au clic sur le titre. Ce qui change, l'importance et les incertitudes se disent dans les phrases, **jamais avec des intertitres** (« What changed », « Why it matters »…).
 - `importance` et `preuve` servent au tri et au contrôle. Elles ne s'affichent pas ; une annonce non vérifiée par un tiers se dit dans le texte.
@@ -52,6 +54,7 @@ Base : `src/styles/00-base.css`. L'esprit est celui d'un site d'information, jam
 - **Couleurs** (variables CSS) : `--nav` bleu nuit, `--accent` bleu des liens et du menu (plus foncé à l'essai depuis le 2027-01-01), `--hi` jaune (un seul accent : ce qui est actif ou compte), `--ink` texte, `--grey` secondaire, `--panel` fond de figure, `--line` filets, `--r1` à `--r5` rampe de données (clair = faible), `--vide` sans données. Aucune autre couleur, sauf dans les photos.
 - **Police** : Libre Franklin. Titres 800, serrés ; texte 17 à 19 px ; 15 px au moins pour les lignes secondaires.
 - **Barre latérale** : capsule blanche détachée du bord, icônes et texte bleus, page ouverte en jaune, rétractable (choix de l'utilisateur, 2027-01-01).
+- **Semaine chargée** : au-delà de 12 nouveautés (`PLEIN` dans `src/pages/semaine.js`), un compteur remplace les repères du carrousel, deux menus filtrent par région et par domaine, et la liste s'affiche par 12 (« Show more stories »). Photos : 1 600 px pour `grande`, 1 000 px pour `seconde`, 260 Ko au plus.
 - **Photos** : 680 px au plus sous un titre, 16/9. Aucun crédit dessus. Le carrousel de l'accueil occupe environ 80 % de l'écran.
 - **Basics** : une barre avec les douze domaines ; chaque domaine montre une photo, une présentation (`presentation`), puis ses notions (`data/notions.json`). Chaque notion a un dessin visible sans cliquer, deux ou trois phrases et une source. Dessins : `outils/dessins.py` (un dessin = une fonction), relancé avant `build.py`. Adresses : `#field-<domaine>` et l'identifiant d'une notion. Structure demandée par l'utilisateur le 2027-01-01 ; une mosaïque de photos a été refusée (trop de place).
 - **Détail** : un titre cliquable ouvre l'article par-dessus la page. Pas d'intertitre passe-partout, pas de badge, pas d'étiquette en capitales, pas de mur de cartes identiques.

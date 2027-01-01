@@ -4,7 +4,7 @@
 - **L'interface.** La V2 n'y touche pas : elle écrit dans `data/`, puis `build.py` fabrique la page.
 - **Les schémas.** `schemas/` refuse tout fichier mal formé. C'est le contrat entre les agents et le site.
 - **Le ton.** Anglais simple, règles de `outils/regles/humanizer.md`, aucun intertitre passe-partout, aucune durée affichée. La version française viendra ensuite (`LANGUE` dans `build.py`).
-- **Une nouveauté** = un titre, deux photos libres de droits, un paragraphe (`resume`), deux paragraphes au clic (`article`), un schéma facultatif. Dix par semaine au plus.
+- **Une nouveauté** = un titre, deux photos libres de droits, un paragraphe (`resume`), deux paragraphes au clic (`article`), un schéma facultatif. Aucune limite par semaine depuis le 2027-01-01.
 - **Une notion de Basics** (`notions.json`) = un dessin, deux ou trois phrases, une source, et le lien vers sa fiche (`fiche`). Les 40 notions sont déjà écrites ; il reste à écrire les fiches. Une fiche publiée exige une photo (`image`), et la notion affiche alors seule « Read the article ».
 - **Un élément prévu** devient publié en changeant `statut` et en retirant `prevu`. Une source doit avoir été ouverte.
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | 1. Collecte | Code, `--collecte` | Lit les flux et les API. Note chaque échec. |
 | 2. Doublons | Code | Écarte les adresses déjà vues et les titres presque identiques. |
-| 3. Tri | Claude : trieur | Garde dix sujets au plus et dit pourquoi en une phrase. |
+| 3. Tri | Claude : trieur | Écarte seulement ce que liste `agents/consignes/trieur.md` et dit pourquoi en une phrase. |
 | 4. Lecture | Code, `--lire`, ou navigateur | Enregistre le texte de chaque source. |
 | 5. Rédaction | Claude : rédacteur | Écrit le titre, le résumé et l'article. |
 | 6. Photos | Code, choix de Claude | Cherche sur Wikimedia Commons, garde auteur et licence. |

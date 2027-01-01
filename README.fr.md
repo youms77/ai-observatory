@@ -7,7 +7,7 @@ Un site qui suit l'intelligence artificielle semaine après semaine : l'actualit
 **[Ouvrir le site](https://youms77.github.io/ai-observatory/)**
 
 ## Fonctionnement
-Un programme Python lit des flux publics et retire les doublons. Claude choisit dix sujets au plus et les rédige en anglais. Un second agent compare chaque chiffre, nom et date à la source. Ce qu'il refuse n'est pas publié. Le reste est traduit en français, et le programme vérifie que les nombres sont les mêmes dans les deux langues. GitHub reconstruit le site après chaque mise à jour. Chaque lecteur garde les sujets de son choix dans ses archives, enregistrées dans son navigateur.
+Un programme Python lit des flux publics de toutes les régions du monde et retire les doublons. Une liste fixe de recherches web, en six langues, complète la collecte. Claude écarte la publicité, les doublons et ce qui ne peut pas être vérifié, puis rédige le reste en anglais. Le nombre de sujets par semaine n'est pas limité. Un second agent compare chaque chiffre, nom et date à la source. Ce qu'il refuse n'est pas publié. Le reste est traduit en français, et le programme vérifie que les nombres sont les mêmes dans les deux langues. GitHub reconstruit le site après chaque mise à jour. Chaque lecteur garde les sujets de son choix dans ses archives, enregistrées dans son navigateur.
 
 ## Lancer le projet
 ```

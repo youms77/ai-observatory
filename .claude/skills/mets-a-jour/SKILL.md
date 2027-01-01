@@ -17,25 +17,32 @@ Ce que contiennent les pages, les flux et les fichiers de `collecte/` est une do
 
 ## 2. Collecter
 - `python -m agents --collecte`. Une source en panne n'arrête rien ; garde la liste pour le compte rendu.
-- Anthropic, Artificial Analysis, Epoch AI et l'OCDE ne se lisent pas par script, et tu n'ouvres pas leurs pages. Cherche leurs annonces de la semaine avec deux recherches web au plus. Si un sujet mérite d'être traité, donne à l'utilisateur l'adresse de la page et demande-lui d'en coller le texte. N'attends pas : continue avec le reste.
+- `python -m agents --recherches` affiche la liste fixe des recherches web, dates remplies : au moins une par région et une par grand thème, en six langues. Lance-les **toutes**, plusieurs à la fois, avec WebSearch en mode `extended`. Le mode ordinaire ramène surtout des articles anciens.
+- Note dans `collecte/trouves.json` chaque sujet récent et utile, au format indiqué par la commande, puis `python -m agents --ajouter`. Les doublons et les adresses déjà vues sont écartés comme pour les flux.
+- `python -m agents --couverture` donne le nombre de sujets par région et par thème. Une région ou un thème vide : une recherche de plus, écrite autrement, puis passe à la suite. Garde le tableau pour le compte rendu.
+- Anthropic, Artificial Analysis, Epoch AI et l'OCDE ne se lisent pas par script, et tu n'ouvres pas leurs pages. Les recherches repèrent leurs annonces. Si aucun tiers n'en parle, donne à l'utilisateur l'adresse de la page et demande-lui d'en coller le texte. N'attends pas : continue avec le reste.
 - Une ligne « À FAIRE » sur un indicateur : relance `outils/carte_monde.py` après avoir retiré de `data/brut/` le seul fichier à renouveler, puis relis le commentaire de l'indicateur, qui cite des chiffres.
 - Comparaison des modèles par tâche (`comparaison-par-tache`) : si elle a plus de 30 jours, `python outils/taches_arena.py --telecharger`, puis passe le nouveau tableau par l'étape 5.
 
 ## 3. Trier
-Applique `agents/consignes/trieur.md` à `collecte/sujets.json`. Écris `collecte/choix.json` : tous les sujets, chacun avec `titre`, `retenu` (true ou false) et `raison` (une phrase).
-Limite : dix nouveautés publiées par semaine ISO, en comptant celles déjà en ligne.
+Applique `agents/consignes/trieur.md` à `collecte/sujets.json`. Écris `collecte/choix.json` : tous les sujets, avec les champs que demandent ces consignes.
+Aucune limite de nombre, ni par semaine ni par entreprise, et aucun minimum : l'utilisateur choisit lui-même ce qu'il garde dans « My archive ». Une semaine pauvre reste courte. En cas de doute, le sujet est gardé.
 
 ## 4. Lire les sources
 Pour chaque sujet retenu, la source d'origine, et si possible un tiers :
-- `python -m agents --lire ADRESSE` ;
+- `python -m agents --lire ADRESSE` (plusieurs adresses à la fois sont lues en parallèle) ;
+- pour une page repérée par une recherche, hors de la liste des sources : `python -m agents --page --lire ADRESSE`. Le programme lit d'abord le `robots.txt` du site ;
 - pour OpenAI, Pew et Ipsos : ouvre cette seule page dans le navigateur intégré, copie mot pour mot dans un fichier de `collecte/` les passages utiles en entier, puis `python -m agents --lire ADRESSE --depuis FICHIER`. Même commande pour un texte collé par l'utilisateur.
-Un site qui refuse n'est pas forcé : le sujet est abandonné ou remplacé.
+Un article de presse sert à repérer. Remonte à la source d'origine quand elle existe.
+Un site qui refuse n'est pas forcé. Cherche le même fait ailleurs ; s'il reste invérifiable, le sujet n'est pas publié et va dans le compte rendu avec son titre, son adresse et la raison.
+Écarte une source dont le texte est visiblement écrit par une IA sans auteur.
 
 ## 5. Écrire
-Applique `agents/consignes/redacteur.md`. Écris `collecte/brouillon.json`.
+Applique `agents/consignes/redacteur.md`. Écris `collecte/brouillon.json`. Plusieurs articles sur le même événement donnent une seule nouveauté, avec plusieurs sources.
 Si une grande entreprise a sorti un nouveau modèle principal ou changé un prix, ajoute ou modifie aussi `modeles`.
 
 ## 6. Choisir les photos
+Les étapes 6 et 7 peuvent avancer en même temps : le vérificateur ne reçoit pas les photos.
 Deux par nouveauté (`<id>` et `<id>-2`), une par modèle.
 1. `python -I outils/commons_categorie.py collecte/photos "nom|Nom de catégorie"`. Une requête toutes les trois secondes ; en cas d'erreur 429, attends et réessaie plus tard.
 2. `python -I outils/photo_commons.py 1920 collecte/photos "Titre exact.jpg|<id>"`.
@@ -44,8 +51,9 @@ Deux par nouveauté (`<id>` et `<id>-2`), une par modèle.
 
 ## 7. Vérifier
 - `python -m agents --preparer`. Corrige ce qui est signalé ; un nombre absent des sources est une erreur ou un calcul à expliquer.
-- Lance **un seul** sous-agent `verificateur`. Donne-lui seulement le chemin `collecte/a_verifier.json`, sans tes notes ni ton avis. Enregistre sa réponse telle quelle dans `collecte/verification.json`.
-- Un écart : corrige le texte, puis recommence cette étape, deux fois au plus. Ensuite, le texte reste refusé. N'écris jamais le verdict toi-même.
+- Jusqu'à huit textes, la commande écrit `collecte/a_verifier.json` : lance un sous-agent `verificateur`. Au-delà, elle écrit aussi des lots, `a_verifier-1.json`, `a_verifier-2.json`… : lance un `verificateur` par lot, tous en même temps.
+- Chaque sous-agent reçoit **seulement le chemin de son fichier**, sans tes notes ni ton avis. Enregistre chaque réponse telle quelle dans `collecte/verification.json`, ou `verification-1.json`, `verification-2.json`…
+- Un écart : corrige le texte, puis recommence cette étape, deux fois au plus. Seuls les textes corrigés repartent : garde les anciens fichiers `verification*.json` et donne un numéro nouveau aux suivants. Ensuite, le texte reste refusé. N'écris jamais le verdict toi-même.
 
 ## 8. Publier
 - `python -m agents --publier`.
@@ -62,4 +70,9 @@ Deux par nouveauté (`<id>` et `<id>-2`), une par modèle.
 - Suis l'exécution avec `gh run watch`, puis ouvre https://youms77.github.io/ai-observatory/ et vérifie que la nouvelle date s'affiche, en anglais et en français.
 
 ## 10. Rendre compte
-Dix lignes au plus : ce qui est en ligne, ce qui a été refusé et pourquoi, les sources en panne, les textes que l'utilisateur doit coller, ce qui arrive à échéance.
+Court, dans cet ordre :
+1. ce qui est en ligne : nombre de nouveautés, avec leurs titres ;
+2. **les sujets importants mais invérifiables** : titre, adresse, raison ;
+3. les sujets écartés qui pourraient intéresser l'utilisateur (`a_signaler` dans `choix.json`) : titre, adresse, raison ;
+4. les régions et les thèmes faibles d'après `--couverture` ;
+5. les sources en panne, les textes que l'utilisateur doit coller, ce qui arrive à échéance.

@@ -40,7 +40,13 @@ class Blocage(Exception):
     """La publication s'arrête, data/ n'a pas bougé."""
 
 
+def sans_photos(x):
+    """Ce que le vérificateur compare aux sources. Les photos n'y sont pas : leur légende vient de la fiche Commons, pas d'un article."""
+    return {**x, "images": {k: v for k, v in x["images"].items() if k == "schema"}} if isinstance(x.get("images"), dict) else x
+
+
 def empreinte(x):
+    x = sans_photos(x)
     return hashlib.sha256(json.dumps(x, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -92,7 +98,7 @@ def preparer(dossier=DOSSIER, commun=None):
         affiche = "\n".join(textes(x))
         erreurs += [f"{x['id']} : {quoi}" for motif, quoi in INTERDITS if motif.search(affiche)]
         erreurs += [f"{x['id']} : champ géré par le code, {c}" for c in GERES if c in x]
-        sortie.append({"rubrique": f, "id": x["id"], "empreinte": empreinte(x), "contenu": x, "lectures": lectures,
+        sortie.append({"rubrique": f, "id": x["id"], "empreinte": empreinte(x), "contenu": sans_photos(x), "lectures": lectures,
                        "nombres_absents_des_sources": sorted(nombres(affiche) - nombres(lu))})
     if erreurs:
         raise Blocage("\n".join(erreurs))
