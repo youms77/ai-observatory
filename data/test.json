@@ -172,5 +172,157 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-donnees-apprentissage",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "donnees-apprentissage",
+    "sources": [
+      {
+        "titre": "Datasets: Data characteristics (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Fairness: Types of bias (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A team predicts sales of a new product by surveying only the people who bought it. The survey answers contain no errors. What can still go wrong?",
+    "choix": [
+      "Nothing, since every answer is correct",
+      "The model knows nothing about people who chose something else",
+      "The model will only accept new surveys as input"
+    ],
+    "bonne_reponse": 1,
+    "explication": "Correct rows can still give a lopsided picture. The people who bought a competitor are missing, which is called coverage bias.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-reseaux-de-neurones",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "reseaux-de-neurones",
+    "sources": [
+      {
+        "titre": "Neural networks: Nodes and hidden layers (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Neural networks: Activation functions (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Neural networks: Training using backpropagation (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "Someone builds a network with many layers where each neuron only multiplies and adds. What can it learn?",
+    "choix": [
+      "Any shape of relationship, thanks to the number of layers",
+      "Only straight-line relationships",
+      "Nothing, because a network needs images"
+    ],
+    "bonne_reponse": 1,
+    "explication": "Multiplying and adding, repeated, still gives a straight-line relationship. An activation function between layers lets the network learn bends.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-regression-et-classification",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "regression-et-classification",
+    "sources": [
+      {
+        "titre": "Linear regression (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Thresholds and the confusion matrix (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Accuracy, recall, precision, and related metrics (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A disease affects 1 person in 100. A test tool answers 'healthy' for everyone. How should you read its 99% accuracy?",
+    "choix": [
+      "It is a very good tool",
+      "It finds none of the sick people",
+      "It is wrong about most healthy people"
+    ],
+    "bonne_reponse": 1,
+    "explication": "It is right for the 99 healthy people and misses the sick one. Recall, the share of real cases caught, is zero.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
+  },
+  {
+    "id": "q-derive-des-donnees",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "derive-des-donnees",
+    "sources": [
+      {
+        "titre": "Production ML systems: Monitoring pipelines (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Introduction to Model Monitoring (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "A model has not been edited since its launch, yet its predictions have become worse. What is a likely explanation?",
+    "choix": [
+      "The data it receives no longer looks like its training data",
+      "The weights wear out each time the model is used",
+      "The training examples were deleted after launch"
+    ],
+    "bonne_reponse": 0,
+    "explication": "The model stays as it was while the world moves. Comparing recent data with the training data is one way to spot it.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]

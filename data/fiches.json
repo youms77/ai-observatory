@@ -474,43 +474,182 @@
   },
   {
     "id": "donnees-apprentissage",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Training data",
     "domaine": "fondements",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Datasets: Data characteristics (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Fairness: Types of bias (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "surapprentissage",
+      "biais-et-equite",
+      "evaluer-un-modele"
+    ],
+    "resume": "Training data is the set of examples a model learns from. To predict house prices, each example might be one house with its size, its age and the price it sold for. The model picks up whatever patterns these examples contain, including their mistakes and gaps.",
+    "sections": [
+      {
+        "titre": "A table of examples",
+        "paragraphes": [
+          "Picture a spreadsheet. Each row is one house. Most columns describe it, and programmers call these features. One column holds the answer the model should learn to give, here the price, and it is called the label. Training data can also be text, images, sound or video.",
+          "Size matters, and no single number fits every task. Google's course says a few dozen examples may be enough for a simple problem, while a trillion may be too few for another."
+        ]
+      },
+      {
+        "titre": "Errors in the rows",
+        "paragraphes": [
+          "Real tables are messy. Someone forgets to type the age of a house. A server uploads the same records twice. An extra digit slips into a price, or a photo of an oak gets labeled as a maple. A model trained on such rows learns from the errors too.",
+          "Google's course advises fixing or removing incomplete examples before training. A missing value can also be filled in with a reasonable guess, such as the average. The course suggests marking those guesses so the model can tell them apart from real values."
+        ]
+      },
+      {
+        "titre": "When the examples are skewed",
+        "paragraphes": [
+          "A dataset can be free of typing errors and still give a distorted picture. Suppose a company surveys the buyers of its new product to predict future sales. People who chose a competitor are never asked, so the model knows nothing about them. This is called coverage bias.",
+          "The past can be the problem as well. Google gives the example of home prices from the 1960s, which reflect the discriminatory lending of that decade. A model trained on them can repeat it. Google's course asks people who check a dataset to look for any source of bias that could skew the predictions."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-donnees-apprentissage.jpg",
+      "alt": "Aisle between tall wooden shelves filled with labeled boxes",
+      "legende": "Labeled boxes of dried plants in a herbarium",
+      "cadrage": "50% 50%",
+      "auteur": "DIST Lyon1",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Collection_Herbiers.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "What a model learns from, and what happens when those examples are skewed.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "reseaux-de-neurones",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Neural networks",
     "domaine": "fondements",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Neural networks: Nodes and hidden layers (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Neural networks: Activation functions (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Neural networks: Training using backpropagation (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "donnees-apprentissage"
+    ],
+    "fiches_liees": [
+      "surapprentissage",
+      "puces-graphiques",
+      "classification-images"
+    ],
+    "resume": "A neural network is a program built from many small calculators, called neurons, arranged in layers. Each neuron multiplies the numbers it receives by weights, adds them up and passes the result to the next layer. Training sets the weights by using examples.",
+    "sections": [
+      {
+        "titre": "What one neuron does",
+        "paragraphes": [
+          "Take three numbers that describe a house: its size, its age and its number of rooms. A neuron multiplies each one by its own weight, which says how much that number counts and in which direction. It adds the three results, then adds one more number called the bias.",
+          "In Google's teaching example, three inputs feed a layer of four neurons, and those four feed a single output. The layer in the middle is called a hidden layer. This tiny network already has 21 numbers to set, counting weights and biases."
+        ]
+      },
+      {
+        "titre": "Why there is a bend in the middle",
+        "paragraphes": [
+          "Multiplying and adding can only describe straight-line relationships, and stacking more layers of it changes nothing. Many things in the world bend. So each neuron sends its total through a second step called an activation function.",
+          "A common one is called ReLU. It turns any negative total into zero and leaves positive totals as they are. With this step between layers, a network can learn far more complicated relationships."
+        ]
+      },
+      {
+        "titre": "How the weights get set",
+        "paragraphes": [
+          "At the start of Google's exercise the weights are random. Training compares the network's output with the right answer in each example and adjusts the weights to shrink the error. The usual method is called backpropagation, which works out how each weight should change.",
+          "Training can go wrong. Some neurons can get stuck sending out zero, and in deep networks the first layers may learn very slowly. A network can also fit its training examples too closely and then do poorly on new ones. Google's course also notes that a neural network is not always the better choice."
+        ]
+      }
+    ],
+    "schema": {
+      "genre": "etapes",
+      "titre": "From inputs to learning",
+      "alt": "The four steps a neural network goes through with one training example",
+      "donnees": {
+        "etapes": [
+          {
+            "nom": "Take the inputs",
+            "detail": "The numbers that describe one example enter the first layer."
+          },
+          {
+            "nom": "Calculate layer by layer",
+            "detail": "Each neuron weighs, adds and applies its activation function."
+          },
+          {
+            "nom": "Compare",
+            "detail": "The output is set against the right answer."
+          },
+          {
+            "nom": "Adjust the weights",
+            "detail": "Backpropagation changes them so the error gets smaller."
+          }
+        ]
+      }
+    },
+    "image": {
+      "fichier": "images/fiche-reseaux-de-neurones.jpg",
+      "alt": "Red cables linking sockets on the panel of an old computer",
+      "legende": "The wiring panel of an analog computer, where cables set what is connected to what",
+      "cadrage": "50% 50%",
+      "auteur": "Don DeBold from San Jose, CA, USA",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Analog_Computer_patch_panel_(5900042053).jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "How many small calculations add up to a system that recognizes patterns.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "surapprentissage",
@@ -819,23 +958,83 @@
   },
   {
     "id": "regression-et-classification",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Regression and classification",
     "domaine": "predictifs",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Linear regression (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Thresholds and the confusion matrix (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Accuracy, recall, precision, and related metrics (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "donnees-apprentissage"
+    ],
+    "fiches_liees": [
+      "score-de-credit",
+      "evaluer-un-modele",
+      "derive-des-donnees"
+    ],
+    "resume": "These are two common jobs for a model that predicts. Regression gives a number, such as how far a car can go on a gallon of fuel. Classification picks a category, such as whether an email is spam. The two are judged in different ways.",
+    "sections": [
+      {
+        "titre": "A line through the points",
+        "paragraphes": [
+          "Google's course starts with cars. Heavier cars tend to travel fewer miles on a gallon of fuel. Draw a straight line through the known cars and you can read off a guess for a new one. In the course's example, a car weighing 4,000 pounds gets about 15.6 miles per gallon.",
+          "Training means finding the line that keeps the guesses close to the measured values. With more facts about each car, such as its horsepower, the model gives each fact its own weight. A straight line works only when the relationship is roughly straight."
+        ]
+      },
+      {
+        "titre": "From a score to a yes or no",
+        "paragraphes": [
+          "A spam filter often produces a number first, for instance 0.75, meaning a 75% chance that the email is spam. Someone then chooses a cut-off, called a threshold. Emails scoring above it go to the spam folder.",
+          "Moving the threshold trades one mistake for another. Set it high and fewer real messages are thrown out, but more spam reaches the inbox. Set it low and the reverse happens. The right place depends on which mistake costs more."
+        ]
+      },
+      {
+        "titre": "When a high score misleads",
+        "paragraphes": [
+          "Accuracy is the share of answers a classifier gets right. Suppose only 1 case in 100 is the thing you are looking for. A model that always answers no is right 99% of the time and finds none of them.",
+          "For rare cases, people also look at recall, which is the share of real positives the model catches. For that lazy model it is zero."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-regression-et-classification.jpg",
+      "alt": "Two people putting letters into rows of wooden pigeonholes",
+      "legende": "Sorting mail in Finland in 1972",
+      "cadrage": "50% 50%",
+      "auteur": "Hannu Lindroos / Helsingin Sanomat",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Posti-Finland-assorting-1972.jpg"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Predicting a number compared with predicting a category.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "score-de-credit",
@@ -859,23 +1058,76 @@
   },
   {
     "id": "derive-des-donnees",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Data drift",
     "domaine": "predictifs",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Production ML systems: Monitoring pipelines (Google)",
+        "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Introduction to Model Monitoring (Google Cloud)",
+        "url": "https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "donnees-apprentissage"
+    ],
+    "fiches_liees": [
+      "surveiller-une-application",
+      "evaluer-un-modele",
+      "regression-et-classification"
+    ],
+    "resume": "Data drift happens when what a model receives in use moves away from what it was trained on. A model that estimates how much a customer will spend may learn from last year's habits. Habits change, and its estimates can get worse although nobody touched the program.",
+    "sections": [
+      {
+        "titre": "The model stays, the customers move",
+        "paragraphes": [
+          "A trained model is a snapshot. It learned which facts about a customer went with high or low spending at the time the examples were collected. Google Cloud's documentation notes that as habits change, the facts that predict spending change too.",
+          "A gap can also exist from the first day. If the data is prepared one way for training and another way in daily use, the model receives something it never learned from. Google calls this training-serving skew."
+        ]
+      },
+      {
+        "titre": "How teams notice it",
+        "paragraphes": [
+          "One way is to compare two piles of data: the training examples, or an earlier period of use, and what arrived recently. Software measures how different the spread of values is, for example the share of each product type. Above a limit set by the team, it sends an alert. Google Cloud says the next step is to evaluate the model again or retrain it."
+        ]
+      },
+      {
+        "titre": "What is harder to see",
+        "paragraphes": [
+          "Checking whether the predictions are still right is harder, because new cases often arrive without the correct answer attached. Google's course suggests having people label some of them. A spam filter can be compared with what users report as spam.",
+          "An average can also hide trouble. A model may score well overall and badly for one region, so it helps to track important groups separately. Google also advises recording how long ago the model was last retrained and raising an alert past a set age. Changes can be sudden or slow, and monitoring has to catch both."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-derive-des-donnees.jpg",
+      "alt": "Fallen rocks below a crumbling cliff on a beach",
+      "legende": "The cliff at West Runton in England after part of it came down",
+      "cadrage": "50% 50%",
+      "auteur": "Stavros1 at English Wikipedia",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:West_Runton_Beach_13_January_2007_(1).JPG"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Why predictions get worse when the world changes.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "memoire-des-agents",
