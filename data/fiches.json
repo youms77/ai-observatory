@@ -2816,23 +2816,89 @@
   },
   {
     "id": "puces-graphiques",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Graphics chips",
     "domaine": "infrastructures",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "The Hardware Lottery, summary page (Sara Hooker)",
+        "url": "https://arxiv.org/abs/2009.06489",
+        "date_publication": "2020-09-14",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "The Hardware Lottery (Sara Hooker)",
+        "url": "https://arxiv.org/html/2009.06489v2",
+        "date_publication": "2020-09-14",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM (Narayanan et al.)",
+        "url": "https://arxiv.org/html/2104.04473v5",
+        "date_publication": "2021-04-09",
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Introduction to Cloud TPU (Google Cloud)",
+        "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia",
+      "reseaux-de-neurones"
+    ],
+    "fiches_liees": [
+      "energie-des-centres",
+      "cout-d-une-requete"
+    ],
+    "resume": "A graphics processing unit, or GPU, was first built to draw images for video games and films. It runs many simple calculations side by side. Training a neural network is largely that kind of work, so researchers put these chips to a new use in the 2000s.",
+    "sections": [
+      {
+        "titre": "A chip made for games",
+        "paragraphes": [
+          "Sara Hooker tells this story in a 2020 essay. Graphics chips appeared in the 1970s as helpers for video games and animation. An ordinary processor, the CPU, is the general-purpose chip that runs your computer. A GPU is far better at splitting simple operations into pieces that run at the same time.",
+          "A neural network is a program made of layers of numbers, and much of its work is multiplying large grids of numbers, called matrix multiplication. That job splits well. Hooker gives an example. A 2012 Google paper used 16,000 CPU cores (a core is one processing unit inside a chip) to learn to spot cats in pictures. A paper published a year later solved the same task with two CPU cores and four GPUs."
+        ]
+      },
+      {
+        "titre": "One chip is not enough",
+        "paragraphes": [
+          "A GPU has its own memory, and it is limited. In 2021, researchers from NVIDIA (which sells GPUs), Stanford University and Microsoft wrote that large language models do not fit even on a server holding several GPUs. The model and the work have to be divided among many chips.",
+          "Dividing has a cost. If it is done carelessly, chips spend much time sending data to each other or waiting for one another. The authors ran training steps for a model with 1 trillion parameters (the adjustable numbers inside it) on 3,072 GPUs, and each chip reached 52% of its theoretical top speed. That is their own measurement. They only estimated how long the full training would take."
+        ]
+      },
+      {
+        "titre": "Other chips, and a catch",
+        "paragraphes": [
+          "Google designs its own chips for AI, called TPUs, short for tensor processing units. Its documentation suggests CPUs for quick experiments and small models, and TPUs for large models dominated by matrix work. It says TPUs are a poor fit for programs that often branch, meaning take one path or another depending on a value.",
+          "Hooker argues that chips tuned for today's methods make other ideas more expensive to try. She cites capsule networks, an unusual design for reading images, which ran reasonably well on CPUs and poorly on GPUs and TPUs."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-puces-graphiques.jpg",
+      "alt": "A long graphics card with three black fans, on a white background",
+      "legende": "A GeForce RTX 2080 graphics card made by MSI",
+      "auteur": "Jacek Halicki",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_(3).jpg",
+      "cadrage": "50% 50%"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "Why chips made for images now train AI models.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "cout-d-une-requete",
@@ -2946,23 +3012,76 @@
   },
   {
     "id": "energie-des-centres",
-    "statut": "prevu",
+    "statut": "publie",
     "cree_le": "2027-01-01",
     "maj_le": "2027-01-01",
     "titre": "Energy and data centers",
     "domaine": "infrastructures",
-    "sources": [],
+    "sources": [
+      {
+        "titre": "Energy and AI: energy demand from AI (IEA)",
+        "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Measuring the environmental impact of delivering AI at Google Scale (Elsworth et al.)",
+        "url": "https://arxiv.org/html/2508.15734v1",
+        "date_publication": "2025-08-21",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "prerequis": [
+      "carte-de-l-ia"
+    ],
+    "fiches_liees": [
+      "puces-graphiques",
+      "cout-d-une-requete"
+    ],
+    "resume": "AI models are trained and run mostly in data centers, buildings full of computers that need electricity to work and to stay cool. The International Energy Agency (IEA) estimates that all data centers used about 1.5% of the world's electricity in 2024, for AI and everything else, and projects just under 3% by 2030.",
+    "sections": [
+      {
+        "titre": "Where the electricity goes",
+        "paragraphes": [
+          "When you send a question to a chatbot, computers in a data center do the work. The IEA says servers, the computers that process and store data, take around 60% of a modern center's electricity on average. Cooling takes about 7% in the most efficient very large sites and more than 30% in less efficient company ones.",
+          "The agency puts the 2024 total at about 415 terawatt-hours, and a terawatt-hour is a billion kilowatt-hours. In its central scenario the figure reaches about 945 in 2030, and this is a projection. It expects fast growth in accelerated servers, which carry extra chips for heavy calculation, and ties that growth mainly to AI. By 2035 its other scenarios run from about 700 to more than 1,700, depending on how quickly AI spreads, how efficient it gets and what holds construction back."
+        ]
+      },
+      {
+        "titre": "What one question uses",
+        "paragraphes": [
+          "Google measured its own Gemini assistant and reported in 2025 that the median text question, the one in the middle of the range, used 0.24 watt-hours in May of that year. It put the water used at 0.26 milliliters, about five drops. These are the company's own figures about its own system.",
+          "The method matters. Google's count includes the computers kept idle in reserve and the cooling. The same authors also tried a narrower method, which counts only the AI chips at work in the most efficient tenth of the data centers. It gave 0.10 watt-hours. Their study leaves out training the model, and also the reader's own device."
+        ]
+      },
+      {
+        "titre": "A small share can still strain one place",
+        "paragraphes": [
+          "In the IEA's central scenario, data centers account for less than a tenth of the growth in world electricity demand up to 2030. Industry and electric cars are among the larger drivers.",
+          "The agency also warns that data centers tend to cluster in particular places, which can make them harder to connect to the power grid, the network of lines that carries electricity. It expects the United States and China to make up nearly 80% of the growth in data center use."
+        ]
+      }
+    ],
+    "image": {
+      "fichier": "images/fiche-energie-des-centres.jpg",
+      "alt": "Rows of large fans in metal frames on a roof, seen from above",
+      "legende": "Cooling equipment on top of a data center in Mesa, Arizona",
+      "auteur": "Rsparks3",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Data_center_cooling_tower.jpg",
+      "cadrage": "50% 50%"
+    },
     "historique": [
       {
         "date": "2027-01-01",
         "changement": "Created"
+      },
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
       }
-    ],
-    "prevu": {
-      "contenu": "The electricity and cooling that models need.",
-      "source_envisagee": "Original papers and official documentation",
-      "frequence": "Reviewed every quarter"
-    }
+    ]
   },
   {
     "id": "biais-et-equite",

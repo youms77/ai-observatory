@@ -18,9 +18,12 @@
 | fiches-5 | 3 fiches et 4 questions publiées ; `plusieurs-agents` reste « Planned » |
 | fiches-6 | 4 fiches et 4 questions publiées ; la fiche santé corrigée une fois |
 | fiches-7 | 4 fiches et 4 questions publiées ; trois fiches corrigées une fois |
+| fiches-8 | 4 fiches et 4 questions publiées ; deux fiches et une question corrigées une fois |
 
 **Test du vérificateur :** réussi du premier coup, cinq erreurs trouvées sur cinq (nombre, date, nom, cause inventée, affirmation d'éditeur).
 **Consommation du pilote :** rédacteur 69 000 tokens, chaque passage du vérificateur 30 000. Soit environ 130 000 par lot de deux fiches.
+**Consommation d'un lot de quatre fiches :** rédacteur 110 000 à 145 000, relectures 190 000 à 660 000 selon la longueur des sources.
+**Contrôle final :** un vérificateur neuf a relu deux fiches, une mesure et un bloc déjà publiés, sans trouver d'écart. Les 8 pages et toutes les fiches ont été parcourues à 1280 et 360 px.
 
 ## Restés « Planned »
 - `plusieurs-agents` (fiches-5) : refusée à la deuxième relecture pour un détail, le nombre d'institutions des auteurs d'une étude. Le texte corrigé attend dans `collecte/lots/fiches-5/brouillon.json` ; une relecture de plus suffirait.
@@ -39,6 +42,8 @@
 - Droit d'auteur : les règles de l'Union européenne, du Japon et du Royaume-Uni sont tirées du rapport américain de mai 2025, pas des lois elles-mêmes. Les jugements rendus depuis ne sont pas couverts ; la fiche le dit.
 
 ## Points fragiles
+- Plusieurs notions de la V1 citent des sites que le projet n'ouvre pas par script (NVIDIA, OMS, Anthropic). Elles n'ont pas été relues pendant ce travail.
+- Les prix des modèles et des outils sont datés du 1er janvier 2027 : à revoir à chaque mise à jour.
 - La page des tarifs de Gemini CLI ne disait pas que le service était fermé aux particuliers. C'est le vérificateur qui l'a signalé : une source officielle peut être périmée.
 - fiches-1 repose presque uniquement sur les cours de Google. Certaines photos (neurones, dérive) illustrent l'idée de façon indirecte.
 - Deux vérificateurs lisant presque le même texte n'ont pas relevé les mêmes écarts : l'un a laissé passer un conseil sans source. Un texte accepté peut garder un petit écart.

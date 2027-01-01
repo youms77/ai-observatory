@@ -1426,5 +1426,41 @@
         "changement": "Published"
       }
     ]
+  },
+  {
+    "id": "q-energie-des-centres",
+    "statut": "publie",
+    "cree_le": "2027-01-01",
+    "maj_le": "2027-01-01",
+    "fiche_liee": "energie-des-centres",
+    "sources": [
+      {
+        "titre": "Energy and AI: energy demand from AI (IEA)",
+        "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+        "date_publication": null,
+        "date_consultation": "2027-01-01"
+      },
+      {
+        "titre": "Measuring the environmental impact of delivering AI at Google Scale (Elsworth et al.)",
+        "url": "https://arxiv.org/html/2508.15734v1",
+        "date_publication": "2025-08-21",
+        "date_consultation": "2027-01-01"
+      }
+    ],
+    "enonce": "One study gives two figures for the electricity a chatbot question uses on the same system: 0.10 and 0.24 watt-hours. What can explain it?",
+    "choix": [
+      "They come from two methods, which differ in what is counted and in which data centers are included",
+      "One of the two must have made an arithmetic error",
+      "Electricity is measured in different units in each country",
+      "The higher figure includes training the model from scratch"
+    ],
+    "bonne_reponse": 0,
+    "explication": "Google's researchers got both figures. The lower one counts only the AI chips at work, in the most efficient tenth of the data centers. The higher one adds the computers' other parts, machines waiting in reserve and overhead such as cooling. Neither includes training.",
+    "historique": [
+      {
+        "date": "2027-01-01",
+        "changement": "Published"
+      }
+    ]
   }
 ]
